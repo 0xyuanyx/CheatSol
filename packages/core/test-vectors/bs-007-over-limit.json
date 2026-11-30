@@ -1,0 +1,79 @@
+{
+  "id": "bs-007-over-limit",
+  "description": "1건 2,000 > 한도 1,500 (오늘 누적도 2,500으로 일일 한도 안)",
+  "applies_to": [
+    "solana"
+  ],
+  "request": {
+    "request_id": "B-S0-001",
+    "trade_id": "T-BS-001",
+    "created_by": "institution_agent",
+    "legs": [
+      {
+        "dir": "pay",
+        "asset": "USDC",
+        "amount": "2000",
+        "to": "MktB1111111111111111111111111111111111111111"
+      },
+      {
+        "dir": "receive",
+        "asset": "RWA-TBILL",
+        "amount": "10",
+        "to": "Vau1t22222222222222222222222222222222222222"
+      }
+    ],
+    "approval": {
+      "by": "market_b",
+      "bound_version": 3,
+      "bound_hash": "pol-v3-hash",
+      "expires_at": {
+        "unit": "slot",
+        "value": 350000200
+      }
+    }
+  },
+  "snapshot": {
+    "version_ref": {
+      "kind": "policy",
+      "version": 3,
+      "hash": "pol-v3-hash",
+      "source": "chain",
+      "status": "ACTIVE"
+    },
+    "terms": {
+      "allowed_assets": [
+        "USDC"
+      ],
+      "counterparties": [
+        "MktB1111111111111111111111111111111111111111"
+      ],
+      "max_per_tx": "1500",
+      "daily_limit": "3000",
+      "receiver": "Vau1t22222222222222222222222222222222222222",
+      "receive_assets": [
+        "RWA-TBILL"
+      ]
+    },
+    "usage": {
+      "daily_spent": "500"
+    },
+    "settled": {
+      "request_ids": []
+    },
+    "read_at": {
+      "chain": "solana",
+      "slot": 350000100
+    }
+  },
+  "now": {
+    "slot": 350000100
+  },
+  "expect": {
+    "verdict": "BLOCK",
+    "reasons": [
+      "OVER_LIMIT"
+    ],
+    "first": "OVER_LIMIT",
+    "enforcement": "chain_atomic"
+  }
+}

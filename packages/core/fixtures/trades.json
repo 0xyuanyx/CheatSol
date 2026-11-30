@@ -1,0 +1,12 @@
+[
+  {
+    "trade_id": "T-SOL-001",
+    "chain": "solana",
+    "current_version": 2,
+    "latest_state": "SETTLED",
+    "request_count": 2,
+    "settled": true,
+    "updated_at": "2026-12-02T01:14:00.000Z",
+    "title": "RWA 국채 토큰 10개 매수, 정책 변경 후 옛 승인 차단"
+  }
+]

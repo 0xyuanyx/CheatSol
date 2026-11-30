@@ -1,0 +1,53 @@
+[
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0001",
+    "state": "REQUESTED",
+    "at": "2026-12-02T01:03:00.000Z"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0001",
+    "state": "APPROVED",
+    "at": "2026-12-02T01:03:00.000Z"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0001",
+    "state": "SUBMITTED",
+    "at": "2026-12-02T01:12:00.000Z",
+    "tx_hash": "5demoa1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0001",
+    "state": "BLOCKED",
+    "at": "2026-12-02T01:12:00.000Z"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0002",
+    "state": "REQUESTED",
+    "at": "2026-12-02T01:13:00.000Z"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0002",
+    "state": "APPROVED",
+    "at": "2026-12-02T01:13:00.000Z"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0002",
+    "state": "SUBMITTED",
+    "at": "2026-12-02T01:14:00.000Z",
+    "tx_hash": "5demoa2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "trade_id": "T-SOL-001",
+    "request_id": "R-0002",
+    "state": "SETTLED",
+    "at": "2026-12-02T01:14:00.000Z",
+    "tx_hash": "5demoa2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+]

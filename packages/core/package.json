@@ -1,0 +1,12 @@
+{
+  "name": "@cheatsol/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api.ts",
+    "./fixtures/demo.json": "./fixtures/demo.json",
+    "./fixtures/busan-results.json": "./fixtures/busan-results.json"
+  }
+}

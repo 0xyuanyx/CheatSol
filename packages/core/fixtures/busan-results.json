@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-12-02T00:00:00.000Z",
+  "cluster": "devnet",
+  "rows": [
+    {
+      "scenario": "S0",
+      "scenario_label": "정상 거래",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS0P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS0P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S0",
+      "scenario_label": "정상 거래",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS0P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS0P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S0",
+      "scenario_label": "정상 거래",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS0P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS0P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S1",
+      "scenario_label": "정책 변경 후 옛 승인으로 결제",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_AFTER_CHANGE",
+      "outcome_label": "변경 후 정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS1P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS1P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S1",
+      "scenario_label": "정책 변경 후 옛 승인으로 결제",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "SETTLED_AFTER_CHANGE",
+      "outcome_label": "변경 후 정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS1P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS1P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S1",
+      "scenario_label": "정책 변경 후 옛 승인으로 결제",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_AFTER_CHANGE",
+      "outcome_label": "변경 후 차단",
+      "reasons": [
+        {
+          "code": "VERSION_MISMATCH",
+          "label": "정책 버전 불일치"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS1P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS1P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S2",
+      "scenario_label": "허용 안 된 마켓",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS2P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS2P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S2",
+      "scenario_label": "허용 안 된 마켓",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS2P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS2P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S2",
+      "scenario_label": "허용 안 된 마켓",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [
+        {
+          "code": "COUNTERPARTY_NOT_ALLOWED",
+          "label": "허용되지 않은 상대방"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS2P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS2P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S3",
+      "scenario_label": "RWA 수령 계정 바꿔치기",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS3P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS3P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S3",
+      "scenario_label": "RWA 수령 계정 바꿔치기",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS3P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS3P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S3",
+      "scenario_label": "RWA 수령 계정 바꿔치기",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [
+        {
+          "code": "RECEIVER_MISMATCH",
+          "label": "수령 계정 불일치"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS3P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS3P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S4",
+      "scenario_label": "1회 한도 초과",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS4P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS4P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S4",
+      "scenario_label": "1회 한도 초과",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS4P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS4P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S4",
+      "scenario_label": "1회 한도 초과",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [
+        {
+          "code": "OVER_LIMIT",
+          "label": "1회 한도 초과"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS4P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS4P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S5",
+      "scenario_label": "만료된 승인",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_UNCHANGED",
+      "outcome_label": "정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS5P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS5P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S5",
+      "scenario_label": "만료된 승인",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS5P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS5P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S5",
+      "scenario_label": "만료된 승인",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_UNCHANGED",
+      "outcome_label": "차단",
+      "reasons": [
+        {
+          "code": "EXPIRED",
+          "label": "승인 만료"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS5P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS5P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S6",
+      "scenario_label": "권한 폐기 후 결제",
+      "path": "P1",
+      "path_label": "일반 지갑",
+      "outcome": "SETTLED_AFTER_CHANGE",
+      "outcome_label": "변경 후 정산",
+      "reasons": [],
+      "moved_amount": "1000",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS6P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS6P1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S6",
+      "scenario_label": "권한 폐기 후 결제",
+      "path": "P2",
+      "path_label": "멀티시그",
+      "outcome": "BLOCKED_AFTER_CHANGE",
+      "outcome_label": "변경 후 차단",
+      "reasons": [],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS6P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS6P2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    },
+    {
+      "scenario": "S6",
+      "scenario_label": "권한 폐기 후 결제",
+      "path": "P3",
+      "path_label": "Grant Guard",
+      "outcome": "BLOCKED_AFTER_CHANGE",
+      "outcome_label": "변경 후 차단",
+      "reasons": [
+        {
+          "code": "REVOKED",
+          "label": "권한 폐기됨"
+        }
+      ],
+      "moved_amount": "0",
+      "asset": "USDC",
+      "tx_hash": "5demoSigS6P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "explorer_url": "https://explorer.solana.com/tx/5demoSigS6P3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?cluster=devnet"
+    }
+  ]
+}
