@@ -1,0 +1,29 @@
+{
+  "name": "cheatsol-drill-backend",
+  "version": "0.1.0",
+  "description": "Solana incident response drill backend (Squads v4 on LiteSVM)",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "tsx --test test/*.test.ts",
+    "rehearsal": "tsx scripts/rehearsal.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "@sqds/multisig": "^2.1.4",
+    "bs58": "^6.0.0",
+    "litesvm": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
