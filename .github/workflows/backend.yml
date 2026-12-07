@@ -27,6 +27,7 @@ jobs:
           ulimit -a
           sha256sum fixtures/squads-program.so
           node -e "const {LiteSVM}=require('litesvm');console.log('load');const s=new LiteSVM();console.log('new');const w=require('@solana/web3.js');s.addProgramFromFile(new w.PublicKey('SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf'),'fixtures/squads-program.so');console.log('prog');const k=w.Keypair.generate();console.log(s.airdrop(k.publicKey,10n**9n)?.toString().slice(0,80));console.log(s.getBalance(k.publicKey));" || true
+          npx tsx scripts/diag.ts || true
           npx tsx scripts/rehearsal.ts || true
       - run: npm test
       - run: npm run rehearsal
