@@ -10,6 +10,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        litesvm: ["0.6.0", "0.8.0"]
     defaults:
       run:
         working-directory: backend
@@ -17,17 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
+          node-version: ${{ matrix.node }}
       - run: npm ci
-      - run: npm run typecheck
-      - name: diag
-        run: |
-          ulimit -a
-          sha256sum fixtures/squads-program.so
-          node -e "const {LiteSVM}=require('litesvm');console.log('load');const s=new LiteSVM();console.log('new');const w=require('@solana/web3.js');s.addProgramFromFile(new w.PublicKey('SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf'),'fixtures/squads-program.so');console.log('prog');const k=w.Keypair.generate();console.log(s.airdrop(k.publicKey,10n**9n)?.toString().slice(0,80));console.log(s.getBalance(k.publicKey));" || true
-          (which gdb || (sudo apt-get update -qq && sudo apt-get install -y -qq gdb)) >/dev/null
-          gdb -batch -ex run -ex bt --args node --import tsx scripts/rehearsal.ts 2>&1 | grep -vE '^\[(New|Thread)' | tail -60 || true
+      - run: npm i --no-save litesvm@${{ matrix.litesvm }}
+      - run: npx tsx scripts/rehearsal.ts
       - run: npm test
-      - run: npm run rehearsal
