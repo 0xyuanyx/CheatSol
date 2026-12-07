@@ -8,6 +8,8 @@ Squads 공동 지갑의 자동화 키 사고 대응 훈련 백엔드. 세션마�
 
 ## 실행
 
+Node 24 이상 권장. GitHub 러너의 Node 22에서는 LiteSVM 실행 중 V8 GC가 `std::bad_alloc`로 죽는 경우가 있었음.
+
 ```sh
 cd backend
 npm install
