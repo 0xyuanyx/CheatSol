@@ -65,3 +65,23 @@ test("reset gives a fresh chain and keeps previous report", () => {
   assert.equal(s.drill.vaultLamports(), 10_000_000_000n);
   assert.equal(s.events.length, 0);
 });
+
+test("timing and replay comparison across attempts", () => {
+  const s = new DrillSession({ recipientRestricted: false });
+  s.respond(["remove_member"]);
+  s.verify();
+  s.reset();
+  s.respond(["remove_member", "remove_spending_limit"]);
+  s.verify();
+  const rep = s.report();
+  assert.equal(rep.outcome, "contained");
+  assert.ok(rep.timing.msToFirstResponse !== null && rep.timing.msToFirstResponse >= 0);
+  assert.ok(rep.timing.msToVerified! >= rep.timing.msToAllRevoked!);
+  const rows = s.compare();
+  assert.deepEqual(rows.map((r) => r.attempt), [1, 2]);
+  assert.deepEqual(rows.map((r) => r.outcome), ["partial", "contained"]);
+  assert.equal(rows[0].paidAfterMemberRemovalLamports, "200000000");
+  assert.equal(rows[1].paidOutLamports, "0");
+  assert.ok(rows[0].critical.includes("SPENDING_LIMIT_STILL_ACTIVE"));
+  assert.equal(rows[1].msToVerified, rep.timing.msToVerified);
+});

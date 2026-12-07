@@ -41,6 +41,16 @@ export interface Report {
     paidAfterMemberRemovalLamports: string;
   };
   responseOrder: { seq: number; actions: string[]; signature: string }[];
+  /** Wall-clock timing of the response, measured from when the incident was presented. */
+  timing: {
+    startedAt: string;
+    firstResponseAt: string | null;
+    allRevokedAt: string | null;
+    verifiedAt: string | null;
+    msToFirstResponse: number | null;
+    msToAllRevoked: number | null;
+    msToVerified: number | null;
+  };
   findings: Finding[];
   timeline: DrillEvent[];
 }
@@ -146,6 +156,13 @@ export function buildReport(s: DrillSession): Report {
       evidence: seqs(failedExec),
     });
 
+  const start = s.startedAt.getTime();
+  const since = (iso: string | null) => (iso ? new Date(iso).getTime() - start : null);
+  const firstResponseAt = s.events.find((e) => e.kind === "propose")?.at ?? null;
+  const allRevokedAt = memberRemoved && spendingLimitRevoked && executed.length ? executed[executed.length - 1].at : null;
+  // verify() records two attempts per call; the check is complete after the first call's second attempt.
+  const verifiedAt = verifiedAfterResponse ? verifies[Math.min(1, verifies.length - 1)].at : null;
+
   return {
     sessionId: s.id,
     attempt: s.attempt,
@@ -160,7 +177,42 @@ export function buildReport(s: DrillSession): Report {
       paidAfterMemberRemovalLamports: paidAfterRemoval.toString(),
     },
     responseOrder: executed.map((e) => ({ seq: e.seq, actions: e.actions, signature: e.tx.signature })),
+    timing: {
+      startedAt: s.startedAt.toISOString(),
+      firstResponseAt,
+      allRevokedAt,
+      verifiedAt,
+      msToFirstResponse: since(firstResponseAt),
+      msToAllRevoked: since(allRevokedAt),
+      msToVerified: since(verifiedAt),
+    },
     findings,
     timeline: s.events,
+  };
+}
+
+export interface AttemptSummary {
+  attempt: number;
+  config: Report["config"];
+  outcome: Outcome;
+  responses: number;
+  paidOutLamports: string;
+  paidAfterMemberRemovalLamports: string;
+  msToVerified: number | null;
+  critical: string[];
+  good: string[];
+}
+
+export function summarizeReport(r: Report): AttemptSummary {
+  return {
+    attempt: r.attempt,
+    config: r.config,
+    outcome: r.outcome,
+    responses: r.responseOrder.length,
+    paidOutLamports: r.vault.paidOutLamports,
+    paidAfterMemberRemovalLamports: r.vault.paidAfterMemberRemovalLamports,
+    msToVerified: r.timing.msToVerified,
+    critical: r.findings.filter((f) => f.severity === "critical").map((f) => f.code),
+    good: r.findings.filter((f) => f.severity === "good").map((f) => f.code),
   };
 }

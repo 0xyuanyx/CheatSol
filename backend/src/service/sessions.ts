@@ -17,7 +17,7 @@ import {
   type TxResult,
 } from "../chain/drill.js";
 import type { TxError } from "../chain/errors.js";
-import { buildReport, type Report } from "./report.js";
+import { buildReport, summarizeReport, type Report } from "./report.js";
 
 export class HttpError extends Error {
   constructor(
@@ -78,6 +78,8 @@ export class DrillSession {
   readonly id = randomUUID();
   readonly createdAt = new Date();
   updatedAt = new Date();
+  /** When the incident was presented for the current attempt (creation or last reset). */
+  startedAt = new Date();
   attempt = 1;
   config: DrillConfig;
   drill: SquadsDrill;
@@ -204,6 +206,7 @@ export class DrillSession {
     this.proposals.clear();
     this.attempt += 1;
     this.updatedAt = new Date();
+    this.startedAt = new Date();
   }
 
   // ------------------------------------------------------------ reads
@@ -233,12 +236,18 @@ export class DrillSession {
       proposals: [...this.proposals.values()].map((p) => ({ ...p, onChain: this.drill.readProposal(p.index) })),
       events: this.events,
       createdAt: this.createdAt.toISOString(),
+      startedAt: this.startedAt.toISOString(),
       updatedAt: this.updatedAt.toISOString(),
     };
   }
 
   report(): Report {
     return buildReport(this);
+  }
+
+  /** One row per attempt (previous ones from history, then the current one) for replay comparison. */
+  compare() {
+    return [...this.history, this.report()].map(summarizeReport);
   }
 }
 

@@ -63,6 +63,7 @@ route("POST", "/api/sessions/:id/reset", ({ params, body, store }) => {
 
 route("GET", "/api/sessions/:id/report", ({ params, store }) => store.get(params.id).report());
 route("GET", "/api/sessions/:id/history", ({ params, store }) => store.get(params.id).history);
+route("GET", "/api/sessions/:id/compare", ({ params, store }) => store.get(params.id).compare());
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];

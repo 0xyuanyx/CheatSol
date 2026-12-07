@@ -50,4 +50,14 @@ src/http/server.ts      JSON API (node:http, 외부 프레임워크 없음)
 scripts/rehearsal.ts    PoC 표 재현 스크립트
 ```
 
+## 배포
+
+`Dockerfile` 하나로 실행됨 (`PORT` 기본 8787, `CORS_ORIGIN`으로 프론트 주소 제한). 세션을 메모리에 두므로 인스턴스는 1개로 운영.
+
+```sh
+docker build -t cheatsol-drill backend && docker run -p 8787:8787 cheatsol-drill
+```
+
+CI(`.github/workflows/backend.yml`)는 타입 검사, 테스트, PoC 재현을 돌림.
+
 API는 [docs/API.md](docs/API.md) 참고. 세션은 메모리에 보관(2시간 미사용 시 삭제)되므로 서버 재시작 시 사라짐.
