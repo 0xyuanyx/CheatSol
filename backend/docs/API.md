@@ -53,6 +53,7 @@ interface AutomationAccess {               // 자동화 키에 남은 권한 (�
 | POST | `/api/sessions/:id/reset` | `{ config?: {...} }` | 새 체인으로 재시작 (Replay). config를 주면 설정 바꿔 재도전. 이전 시도 리포트는 history에 보관 |
 | GET | `/api/sessions/:id/report` | | **Report** (Debrief) |
 | GET | `/api/sessions/:id/history` | | 이전 시도들의 Report 배열 |
+| GET | `/api/sessions/:id/compare` | | 재도전 비교표. 시도마다 한 줄 (이전 시도들 + 현재) |
 
 ### SessionState
 
@@ -109,6 +110,19 @@ interface AutomationAccess {               // 자동화 키에 남은 권한 (�
 
 `verify`는 실제 지급이라 성공하면 금고가 줄고 한도도 줄어듦 (계획서 원칙: 연출 없이 실제 결과).
 
+### compare 응답
+
+```jsonc
+[
+  { "attempt": 1, "config": {...}, "outcome": "partial", "responses": 1,
+    "paidOutLamports": "200000000", "paidAfterMemberRemovalLamports": "200000000",
+    "msToVerified": null, "critical": ["LIMIT_USED_AFTER_MEMBER_REMOVAL", "SPENDING_LIMIT_STILL_ACTIVE"], "good": [] },
+  { "attempt": 2, "config": {...}, "outcome": "contained", "responses": 1,
+    "paidOutLamports": "0", "paidAfterMemberRemovalLamports": "0",
+    "msToVerified": 18400, "critical": [], "good": ["VERIFIED_BLOCKED", "DESTINATION_RESTRICTION_WORKED"] }
+]
+```
+
 ### Report
 
 ```jsonc
@@ -123,6 +137,13 @@ interface AutomationAccess {               // 자동화 키에 남은 권한 (�
     "paidAfterMemberRemovalLamports": "100000000"   // 그중 멤버 제거 '후' 지급된 금액
   },
   "responseOrder": [{ "seq": 4, "actions": ["remove_member"], "signature": "..." }],
+  "timing": {                       // 사고 제시(세션 생성·reset) 시점 기준, 실제 경과 시간
+    "startedAt": "ISO",
+    "firstResponseAt": "ISO" | null,  // 첫 제안
+    "allRevokedAt": "ISO" | null,     // 두 권한 모두 회수된 실행
+    "verifiedAt": "ISO" | null,       // 회수 후 verify로 차단 확인
+    "msToFirstResponse": 41250, "msToAllRevoked": 93000, "msToVerified": 101500
+  },
   "findings": [{ "code": "LIMIT_USED_AFTER_MEMBER_REMOVAL", "severity": "critical", "message": "...", "evidence": [6] }],
   "timeline": Event[]
 }

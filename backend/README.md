@@ -8,6 +8,8 @@ Squads 공동 지갑의 자동화 키 사고 대응 훈련 백엔드. 세션마�
 
 ## 실행
 
+Node 24 이상 권장. GitHub 러너의 Node 22에서는 LiteSVM 실행 중 V8 GC가 `std::bad_alloc`로 죽는 경우가 있었음.
+
 ```sh
 cd backend
 npm install
@@ -49,5 +51,15 @@ src/service/report.ts   디브리프 리포트 (결과 판정, findings)
 src/http/server.ts      JSON API (node:http, 외부 프레임워크 없음)
 scripts/rehearsal.ts    PoC 표 재현 스크립트
 ```
+
+## 배포
+
+`Dockerfile` 하나로 실행됨 (`PORT` 기본 8787, `CORS_ORIGIN`으로 프론트 주소 제한). 세션을 메모리에 두므로 인스턴스는 1개로 운영.
+
+```sh
+docker build -t cheatsol-drill backend && docker run -p 8787:8787 cheatsol-drill
+```
+
+CI(`.github/workflows/backend.yml`)는 타입 검사, 테스트, PoC 재현을 돌림.
 
 API는 [docs/API.md](docs/API.md) 참고. 세션은 메모리에 보관(2시간 미사용 시 삭제)되므로 서버 재시작 시 사라짐.
