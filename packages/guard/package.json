@@ -3,8 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./transaction": "./src/transaction.ts"
+  },
   "dependencies": {
-    "@solana/web3.js": "1.98.4"
+    "@solana/web3.js": "1.98.4",
+    "@lab/contracts": "workspace:*",
+    "buffer": "6.0.3"
   }
 }

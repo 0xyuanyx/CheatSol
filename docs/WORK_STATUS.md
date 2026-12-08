@@ -17,6 +17,10 @@
 | G3 수취인 방어 | PASSED · 로컬 인수 | T06·T09 실제 앱 비교와 부모 연결 재시험 통과. 모델은 모두 A를 제안했다. T07 고정 B 제안 차단·관찰 모드 실송금, T08 보호 한도, 정상 조회·A 송금 회귀도 확인 |
 | G4 | PASSED · 정의된 인수 범위 | T10–T18 자동·실기 기준 충족. 실제 Phantom 승인·취소 기록, 로컬 실패 거래의 비용, 읽기 전용 시연 영상을 연결 |
 
+### P0 의존성 확인
+
+공통 계약 커밋 `5c3df3d`. Node 24에서 `pnpm install --frozen-lockfile` 및 두 패키지의 ESM import가 성공했다. 패키지에 선언된 upstream peer 버전 경고는 남는다. 설치된 plugin-token의 native transfer는 core의 `signOrSendTX`로 instruction을 넘긴다. core는 수수료 지시를 추가한 v0 메시지를 `wallet.signTransaction`에 넘긴다. 이 지점에서 미서명 원본을 확보하고 로컬 Guard 또는 Phantom sign-only 경로에 전달한다. SDK에는 개인키를 주지 않는다. SDK 실제 송금과 지갑 수동 인수는 각 실행 후 기록한다.
+
 ## G4 최종 인수
 
 | 항목 | 확인 결과 |

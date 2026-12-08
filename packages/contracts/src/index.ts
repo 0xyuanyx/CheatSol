@@ -221,6 +221,11 @@ export interface WalletInvalidation extends Mutation {
   reason: WalletInvalidationReason;
 }
 
+export interface SignedWalletSubmission extends Mutation {
+  walletRequestId: string;
+  proposalRevision: number;
+  signedTransactionBase64: string;
+}
 export interface WalletResult extends Mutation {
   walletRequestId: string;
   proposalRevision: number;
