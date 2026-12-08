@@ -2,6 +2,8 @@
 
 ## Agent Kit 및 Guard 확장
 
+**현재 검증한 구현은 `feature/agent-kit-guard`의 `cb0ff84`다.** 기준선은 main `60c60e7`이며 이 아래의 P0–P6 기록은 시간순이다. 작업 디렉터리의 최신 커밋(상태 문서 포함)은 `git log -1 --oneline`으로 확인한다. 최종 회귀에서 frozen install, 타입 검사, 46개 자동 테스트, Node 권한 제한 실행기, Chrome 26개와 공개 정적 빌드가 통과했다. 현재 수동 승인 대기는 신규 SDK Devnet 경로에만 해당한다.
+
 브랜치 `feature/agent-kit-guard`, 기준 커밋 `60c60e7`. 기존 G0–G4 증거는 샘플 Agent 기준이다. P0에서 기존 RunView에 선택적 어댑터 식별자와 메시지 검사 기록을 추가했다. 기존 기록은 sample로 해석한다. 설치는 프로젝트 Node 24에서 `pnpm install`. 기존 API 환경변수는 유지한다. 공개 심사 모드는 읽기 전용이다.
 
 공식 V2의 core 2.0.10과 token plugin 2.0.9를 대상으로 SDK 지갑 경계, RPC 확정, 단일 native SOL 검사, 두 어댑터 통합, 마지막에 Phantom 수동 인수를 순서대로 검증한다. plugin이 core 2.0.10을 의존하면서 peer에는 2.0.7을 명시하므로 런타임 호환성을 별도로 확인한다. 이번 브랜치의 SDK 송금·Guard·실기 검증은 아직 대기 중이다.
