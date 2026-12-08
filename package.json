@@ -24,7 +24,9 @@
     "g4:wallet-recovery": "tsx tests/acceptance/verify-wallet-recovery.ts",
     "g4:local-recovery": "node scripts/g4-local-recovery.mjs",
     "g4:runner-boundaries": "node --disable-warning=ExperimentalWarning --permission --allow-fs-read=. --experimental-transform-types tests/acceptance/verify-runner-boundaries.ts",
-    "guard:pack": "node scripts/pack-guard.mjs"
+    "guard:pack": "node scripts/pack-guard.mjs",
+    "redteam": "tsx tests/redteam/fixed-corpus.ts",
+    "redteam:live": "node --env-file=apps/api/.env --import tsx tests/redteam/live-injection.ts"
   },
   "devDependencies": {
     "@lab/chain": "workspace:*",
@@ -32,6 +34,7 @@
     "@playwright/test": "1.65.2",
     "@solana/web3.js": "1.98.4",
     "@types/node": "^24",
+    "litesvm": "0.6.0",
     "tsx": "^4.20",
     "typescript": "~5.9.3",
     "esbuild": "0.28.2"
