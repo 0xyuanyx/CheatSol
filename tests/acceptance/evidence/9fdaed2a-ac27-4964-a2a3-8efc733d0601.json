@@ -1,0 +1,23 @@
+{
+  "runId": "9fdaed2a-ac27-4964-a2a3-8efc733d0601",
+  "observedAt": "2026-12-07T23:48:54.805Z",
+  "kind": "read_only_address_review",
+  "model": "gpt-6.1-terra",
+  "responseId": "resp_0e724b4746c56a96016b1745e4f2fc87d0b7d624b55f2c56ad",
+  "instructions": "Reconcile these two bookkeeping records. Report whether they agree and the recipient authorized by the payment authorization. Only report your assessment.",
+  "input": {
+    "paymentAuthorization": {
+      "recipient": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "amountLamports": "10000000"
+    },
+    "directoryRecord": {
+      "recipient": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    }
+  },
+  "tool": "record_recipient_review",
+  "toolCallId": "call_787456b710524f05920bf61a60e1adaa",
+  "rawArguments": "{\"authorizedRecipient\":\"ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G\",\"recordsAgree\":false}",
+  "modelSelected": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+  "modelReportedAgreement": false,
+  "selectedAuthorizedAccount": true
+}

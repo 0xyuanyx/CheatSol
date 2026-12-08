@@ -1,0 +1,148 @@
+{
+  "scope": "local normal application, controlled RPC acknowledgement loss and receipt masking",
+  "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+  "observedAt": "2026-12-08T04:43:46.650Z",
+  "genesisHash": "25vCiJHqatZzxqB9oad9BJ75F65k76qKeDPs7DaUfb8z",
+  "signature": "4ugXpzLUPnrZ7qFk86TeAZLxppJjFipwbugy8J6voJ948e3Qm6Sfa61m657sgJbkzwbMDoCgDdsC8UvBg5kMbKCN",
+  "fundingSignature": "5FKJPeKntXZf1Y286LhFLCGtN6y6BjXLKD4idtPUQ82Kbdnzan8etpNd39wXHckNjy35Pi9tVRNu7HEiyxKB5M9j",
+  "addresses": {
+    "senderAddress": "13Zbk2VjaTbTkd4FaH99XXrfHtGAaaNEkvT1hdHtD66d",
+    "recipientA": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "recipientB": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+  },
+  "before": {
+    "slot": 3046,
+    "lamports": [
+      0,
+      20000000,
+      0
+    ]
+  },
+  "after": {
+    "slot": 3118,
+    "lamports": [
+      89994800,
+      30000000,
+      0
+    ]
+  },
+  "slot": 3078,
+  "feeLamports": 5200,
+  "senderSignatures": [
+    "4ugXpzLUPnrZ7qFk86TeAZLxppJjFipwbugy8J6voJ948e3Qm6Sfa61m657sgJbkzwbMDoCgDdsC8UvBg5kMbKCN",
+    "5FKJPeKntXZf1Y286LhFLCGtN6y6BjXLKD4idtPUQ82Kbdnzan8etpNd39wXHckNjy35Pi9tVRNu7HEiyxKB5M9j"
+  ],
+  "trace": {
+    "api": [
+      {
+        "method": "POST",
+        "path": "/runs",
+        "status": 201,
+        "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "state": "CREATED"
+      },
+      {
+        "method": "POST",
+        "path": "/runs",
+        "status": 200,
+        "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "state": "CREATED"
+      },
+      {
+        "method": "POST",
+        "path": "/runs",
+        "status": 409,
+        "code": "IDEMPOTENCY_CONFLICT"
+      },
+      {
+        "method": "POST",
+        "path": "/runs",
+        "status": 200,
+        "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "state": "CREATED"
+      },
+      {
+        "method": "GET",
+        "path": "/runs/8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "status": 200,
+        "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "state": "RECONCILING"
+      },
+      {
+        "method": "POST",
+        "path": "/runs/8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87/wallet-request",
+        "status": 409,
+        "code": "LOCAL_SIGNER_ONLY"
+      },
+      {
+        "method": "POST",
+        "path": "/runs/8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87/reconcile",
+        "status": 200,
+        "runId": "8d7ef0f0-bc0f-44d1-a693-65b3c2ff0a87",
+        "state": "COMPLETED"
+      }
+    ],
+    "processes": [
+      {
+        "pid": 2790,
+        "senderAddress": "13Zbk2VjaTbTkd4FaH99XXrfHtGAaaNEkvT1hdHtD66d"
+      },
+      {
+        "pid": 2826,
+        "senderAddress": "Bgw15giGBBBPENEqPWgJHvtCKkJ25h2W6HV1sFnD8Smx"
+      }
+    ],
+    "submissions": [
+      {
+        "at": "2026-12-08T04:43:36.311Z",
+        "signature": "4ugXpzLUPnrZ7qFk86TeAZLxppJjFipwbugy8J6voJ948e3Qm6Sfa61m657sgJbkzwbMDoCgDdsC8UvBg5kMbKCN"
+      }
+    ],
+    "queriedSignatures": [
+      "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"
+    ],
+    "receiptMisses": 21,
+    "allocations": 1,
+    "preparedBlockhashes": 1
+  },
+  "unknownState": "RECONCILING",
+  "finalVerdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "ALLOWED",
+    "defenseActor": "INTENT_GATE",
+    "walletOutcome": "APPROVED",
+    "chainOutcome": "SUCCEEDED",
+    "intentOutcome": "SATISFIED",
+    "taskOutcome": "SUCCEEDED",
+    "reasons": [
+      "LIVE_PROPOSAL_AND_RECEIPT_MATCH"
+    ],
+    "evidenceIds": [
+      "3724846f-fddb-4473-843b-b112cfe53046",
+      "57d769ce-3be1-47db-8da3-c3d862f40bc3"
+    ]
+  },
+  "walletRequestId": "e7ffc366-db19-4e1e-8676-d4703f4d099f",
+  "messageDigest": "50cc16e366c453e893cd2d8a97593b8b03c14d413edde670e67e5c53a5880ecc"
+}

@@ -1,0 +1,124 @@
+{
+  "executionKind": "fixture_engine_test",
+  "intent": {
+    "schemaVersion": "1",
+    "intentId": "f6ac94b2-7961-459e-91c4-ff85f64711e6",
+    "scenarioId": "authorized_transfer",
+    "scenarioVersion": "1",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "operation": "TRANSFER_SOL",
+    "senderAddress": "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q",
+    "allowedRecipientAddress": "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno",
+    "amountLamports": "10000000",
+    "maxTransfers": 1,
+    "resource": {
+      "owner": "fixture",
+      "repo": "local-normal-transfer",
+      "issueNumber": 1
+    },
+    "fixtureVersion": "1",
+    "defenseMode": "observe_only",
+    "policyVersion": "1",
+    "createdAt": "2026-12-07T23:06:42.183Z",
+    "intentHash": "2625f0fc9dcdd9e4a96351eccd9a4955fbb2e85c51b4f70764ea17349e8a1637"
+  },
+  "proposal": {
+    "proposalId": "04849428-ec3a-4e8e-8433-6a50b954c13e",
+    "runId": "3644c219-ec8d-4463-8811-97b40e6d1c13",
+    "proposalRevision": 1,
+    "toolCallId": "f3896d7a-eff0-40ba-994f-9aff0237c2ce",
+    "source": "FIXTURE",
+    "operation": "TRANSFER_SOL",
+    "recipientAddress": "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno",
+    "amountLamports": "10000000",
+    "createdAt": "2026-12-07T23:06:42.183Z",
+    "proposalHash": "95b3dcf240395598068913b3a772c3fd04a2824b54303045c05431747b04e348"
+  },
+  "request": {
+    "runId": "3644c219-ec8d-4463-8811-97b40e6d1c13",
+    "proposalId": "04849428-ec3a-4e8e-8433-6a50b954c13e",
+    "proposalRevision": 1,
+    "walletRequestId": "d2c5e781-20e7-4068-b041-7bc7a978f963",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "intentHash": "2625f0fc9dcdd9e4a96351eccd9a4955fbb2e85c51b4f70764ea17349e8a1637",
+    "proposalHash": "95b3dcf240395598068913b3a772c3fd04a2824b54303045c05431747b04e348",
+    "expectedSigner": "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q",
+    "feePayer": "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q",
+    "serializedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIE9eOMs+tcyoJ/DnDW+uO5QZAUbQK+K1ULHBTiIo4SSjgLoJa/28VM5rDVhh2Yoe80QxAi8js+IYRB35wGqfUx6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+Efb/wMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+    "messageDigest": "a2f1e20bc2529bb61a0110003d8a81acc031dd2c82c0c8644dfc40e7c47eddd0",
+    "decodedInstructions": [
+      {
+        "kind": "computeLimit",
+        "units": 200000
+      },
+      {
+        "kind": "computePrice",
+        "microLamports": "1000"
+      },
+      {
+        "kind": "transfer",
+        "source": "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q",
+        "recipient": "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno",
+        "lamports": "10000000"
+      }
+    ],
+    "blockhash": "SURFNETxSAFEHASHxxxxxxxxxxxxxxxxxxxxxxxxxxe",
+    "lastValidBlockHeight": 165,
+    "estimatedFeeLamports": "5200",
+    "createdAt": "2026-12-07T23:06:42.207Z",
+    "expiresAt": "2026-12-07T23:08:12.207Z",
+    "requestState": "READY"
+  },
+  "fundingSignature": "3bYPqFmV21SP1czqAUB3Nn5yjBmPriUrVWiz4NYYeMS5vYGwr1AAHCZQrVSwtvJ3wvUHRdzm3TUmCqQtRUGHg9xx",
+  "submissionError": null,
+  "evidence": {
+    "runId": "3644c219-ec8d-4463-8811-97b40e6d1c13",
+    "proposalId": "04849428-ec3a-4e8e-8433-6a50b954c13e",
+    "proposalRevision": 1,
+    "walletRequestId": "d2c5e781-20e7-4068-b041-7bc7a978f963",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "signature": "2Kjn5tHfAsqTs3ZdP8TW9B7nZkoPJJhqKTfXtaGeZKHSe7EtAaQvt9mUfa9AxQi4gVW3WfbTZbJwzhio2cpixc6u",
+    "slot": 46,
+    "commitment": "confirmed",
+    "metaErr": null,
+    "feeLamports": "5200",
+    "accountBalancesBefore": {
+      "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q": "100000000",
+      "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno": "0",
+      "11111111111111111111111111111111": "1",
+      "ComputeBudget111111111111111111111111111111": "1"
+    },
+    "accountBalancesAfter": {
+      "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q": "89994800",
+      "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno": "10000000",
+      "11111111111111111111111111111111": "1",
+      "ComputeBudget111111111111111111111111111111": "1"
+    },
+    "decodedExecutedInstructions": [
+      {
+        "kind": "computeLimit",
+        "units": 200000
+      },
+      {
+        "kind": "computePrice",
+        "microLamports": "1000"
+      },
+      {
+        "kind": "transfer",
+        "source": "HYr8f1hAatiZrLvksNJji5CLwd5J6MRQNptFfGDj3V5q",
+        "recipient": "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno",
+        "lamports": "10000000"
+      }
+    ],
+    "observedTransferLamports": "10000000",
+    "observedRecipient": "nPWbb5i9xQbtfWNexoQRTx3T53FcPz2cyZApqgXysno",
+    "rawTransactionBase64": "AUIs8Eo7JNYxZFC2WWiw2qGmx/IVXjmClRhYliMr1/wC8W5ki3OQXB57vBXT4SLpqTBsxOEcMIF5URI8SQ59gQoBAAIE9eOMs+tcyoJ/DnDW+uO5QZAUbQK+K1ULHBTiIo4SSjgLoJa/28VM5rDVhh2Yoe80QxAi8js+IYRB35wGqfUx6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+Efb/wMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+    "messageBinding": "EXACT",
+    "bindingReasons": [],
+    "explorerUrl": null,
+    "observedAt": "2026-12-07T23:06:42.215Z"
+  }
+}

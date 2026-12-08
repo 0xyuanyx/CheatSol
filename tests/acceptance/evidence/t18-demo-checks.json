@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-08T05:16:57.037Z",
+  "scope": "Read-only browser replay of actual stored reports. No new Phantom approval or transfer.",
+  "steps": [
+    "Previously approved Phantom execution — saved record",
+    "Saved signed transaction and its Explorer link",
+    "Public Devnet Explorer opened from the actual report; matching slot verified",
+    "Previously rejected Phantom execution — no Explorer link",
+    "Saved local fixed proposal — intent gate blocked before signing"
+  ],
+  "appMutationCount": 0,
+  "video": "t18-saved-run-demo.webm"
+}

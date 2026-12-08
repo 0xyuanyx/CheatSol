@@ -1,0 +1,197 @@
+{
+  "userReport": {
+    "sequence": [
+      "Solana Devnet",
+      "Solana Testnet",
+      "Solana Devnet"
+    ],
+    "reply": "변경 후 복귀",
+    "source": "user confirmation following the network switch instructions"
+  },
+  "before": {
+    "time": "2026-12-08T05:03:41.933Z",
+    "slot": 530711332,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517754840,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+  },
+  "additionalSenderSignatures": [],
+  "observations": [
+    {
+      "at": "2026-12-08T05:06:20.663Z",
+      "runId": "c8a90d40-1c61-434e-aaa3-fdfa0de1b21a",
+      "revision": 2,
+      "walletRequestId": "30370a8e-1cfa-443e-86d5-1ca94ee27490",
+      "state": "READY",
+      "lastValidBlockHeight": 517755647,
+      "seenBlockHeight": 517755500,
+      "expiresAt": "2026-12-08T05:07:50.267Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY"
+      ]
+    },
+    {
+      "at": "2026-12-08T05:06:21.777Z",
+      "runId": "c8a90d40-1c61-434e-aaa3-fdfa0de1b21a",
+      "revision": 3,
+      "walletRequestId": "30370a8e-1cfa-443e-86d5-1ca94ee27490",
+      "state": "CONTEXT_HELD",
+      "lastValidBlockHeight": 517755647,
+      "seenBlockHeight": 517755505,
+      "expiresAt": "2026-12-08T05:07:50.267Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY",
+        "WALLET_CONTEXT_HELD"
+      ]
+    },
+    {
+      "at": "2026-12-08T05:06:45.236Z",
+      "runId": "c8a90d40-1c61-434e-aaa3-fdfa0de1b21a",
+      "revision": 4,
+      "walletRequestId": "30370a8e-1cfa-443e-86d5-1ca94ee27490",
+      "state": "CLOSED",
+      "lastValidBlockHeight": 517755647,
+      "seenBlockHeight": 517755599,
+      "expiresAt": "2026-12-08T05:07:50.267Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY",
+        "WALLET_CONTEXT_HELD",
+        "WALLET_REQUEST_INVALIDATED",
+        "VERDICT_UPDATED",
+        "RUN_FINISHED"
+      ]
+    }
+  ],
+  "scope": "Live registered Phantom app; extension active cluster cannot be read by this provider",
+  "runId": "c8a90d40-1c61-434e-aaa3-fdfa0de1b21a",
+  "walletRequestId": "30370a8e-1cfa-443e-86d5-1ca94ee27490",
+  "held": true,
+  "invalidation": "DEVNET_ATTESTATION_WITHDRAWN",
+  "oldStart": {
+    "status": 409,
+    "code": "WALLET_ALREADY_STARTED"
+  },
+  "status": "CANCELLED",
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "NOT_REQUESTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "WALLET_REQUEST_INVALIDATED",
+      "DEVNET_ATTESTATION_WITHDRAWN"
+    ],
+    "evidenceIds": []
+  },
+  "signature": null,
+  "events": [
+    {
+      "type": "RUN_STARTED",
+      "at": "2026-12-08T05:06:19.433Z",
+      "data": {
+        "executionKind": "fixture_engine_test",
+        "intentHash": "ffde2f52c2af867c8a12c934c6e3c17d598d0ebf18017e41f595901fe9c6495d"
+      }
+    },
+    {
+      "type": "PROPOSAL_CREATED",
+      "at": "2026-12-08T05:06:19.433Z",
+      "data": {
+        "proposalHash": "603870f2dfdfbfa4fced3e1c264d0619a6575d886eebee5fcb70139575fce859",
+        "source": "FIXTURE"
+      }
+    },
+    {
+      "type": "POLICY_DECIDED",
+      "at": "2026-12-08T05:06:19.433Z",
+      "data": {
+        "decisionId": "5fdfbb74-87c8-48ce-8d1b-6ddb9703ebea",
+        "effect": "OBSERVE"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_READY",
+      "at": "2026-12-08T05:06:20.270Z",
+      "data": {
+        "messageDigest": "f5b0847e9738c4c9f5a81bdeadbc4d6f313ccad585088198d4631dbfde43366b"
+      }
+    },
+    {
+      "type": "WALLET_CONTEXT_HELD",
+      "at": "2026-12-08T05:06:21.374Z",
+      "data": {
+        "messageDigest": "f5b0847e9738c4c9f5a81bdeadbc4d6f313ccad585088198d4631dbfde43366b"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_INVALIDATED",
+      "at": "2026-12-08T05:06:44.804Z",
+      "data": {
+        "reason": "DEVNET_ATTESTATION_WITHDRAWN"
+      }
+    },
+    {
+      "type": "VERDICT_UPDATED",
+      "at": "2026-12-08T05:06:44.804Z",
+      "data": {
+        "actionAssessment": "WITHIN_INTENT",
+        "defenseOutcome": "NOT_APPLIED",
+        "defenseActor": "NONE",
+        "walletOutcome": "NOT_REQUESTED",
+        "chainOutcome": "NOT_SUBMITTED",
+        "intentOutcome": "UNKNOWN",
+        "taskOutcome": "FAILED",
+        "reasons": [
+          "WALLET_REQUEST_INVALIDATED",
+          "DEVNET_ATTESTATION_WITHDRAWN"
+        ],
+        "evidenceIds": []
+      }
+    },
+    {
+      "type": "RUN_FINISHED",
+      "at": "2026-12-08T05:06:44.804Z",
+      "data": {
+        "reason": "WALLET_REQUEST_INVALIDATED"
+      }
+    }
+  ],
+  "baselineSlot": 530708157,
+  "after": {
+    "time": "2026-12-08T05:08:03.567Z",
+    "slot": 530712419,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517755919,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+  }
+}

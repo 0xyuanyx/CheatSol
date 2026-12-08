@@ -1,0 +1,11 @@
+# 프로젝트별 Codex 설정 예시 — 2026-12-08
+# 기존 .codex/config.toml이 있으면 필요한 설정만 병합한다.
+# ~/.codex/config.toml이나 기존 프로젝트 설정을 통째로 덮어쓰지 않는다.
+# 모델·샌드박스·승인 정책은 사용자의 기존 설정을 유지한다.
+
+[agents]
+enabled = true
+# 주 에이전트를 제외한 동시 하위 스레드 수.
+# 서비스/클라이언트/관리 정책의 실제 제한을 우회하지 않는다.
+max_concurrent_threads_per_session = 4
+

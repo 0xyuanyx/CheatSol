@@ -1,0 +1,56 @@
+{
+  "scope": "Actual Chrome product page with mock API, RPC and Phantom provider",
+  "observedAt": "2026-12-08T04:44:23.942Z",
+  "durationMs": 8879.029,
+  "passed": 9,
+  "cases": [
+    {
+      "title": "mock G1 browser prepares on create and handles /start HTTP 200",
+      "status": "passed",
+      "durationMs": 787
+    },
+    {
+      "title": "mock G1 browser prepares on create and handles /start HTTP 201",
+      "status": "passed",
+      "durationMs": 2338
+    },
+    {
+      "title": "wallet expiry disables approval and requires an explicit replacement",
+      "status": "passed",
+      "durationMs": 593
+    },
+    {
+      "title": "lost start response reuses its mutation and a 200 replay cannot open Phantom",
+      "status": "passed",
+      "durationMs": 755
+    },
+    {
+      "title": "RPC blockheight expiry prevents a wallet prompt before the browser timer expires",
+      "status": "passed",
+      "durationMs": 506
+    },
+    {
+      "title": "a slow wallet can reconcile before or after reload with one wallet call",
+      "status": "passed",
+      "durationMs": 762
+    },
+    {
+      "title": "stored wallet callback replays across reload and a rotated API session",
+      "status": "passed",
+      "durationMs": 702
+    },
+    {
+      "title": "wallet unknown result keeps the original run and never prompts twice",
+      "status": "passed",
+      "durationMs": 520
+    },
+    {
+      "title": "wallet reject result keeps the original run and never prompts twice",
+      "status": "passed",
+      "durationMs": 516
+    }
+  ],
+  "rawOutput": "test-results/g4-wallet-browser/results.json",
+  "command": "G1_WEB_URL=http://127.0.0.1:3000 G1_CHROMIUM_CHANNEL=chrome PLAYWRIGHT_JSON_OUTPUT_FILE=test-results/g4-wallet-browser/results.json pnpm exec playwright test tests/e2e/g1-wallet.spec.ts --reporter=list,json --output=test-results/g4-wallet-browser --trace=on",
+  "realPhantom": false
+}

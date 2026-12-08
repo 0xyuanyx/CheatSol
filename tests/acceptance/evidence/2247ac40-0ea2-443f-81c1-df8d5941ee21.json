@@ -1,0 +1,233 @@
+{
+  "command": "pnpm exec tsx tests/acceptance/verify-recipient-defense.ts",
+  "observedAt": "2026-12-08T01:26:09.373Z",
+  "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+  "executionKind": "fixture_engine_test",
+  "fixtureSource": "FIXTURE",
+  "chain": {
+    "network": "local",
+    "genesisHash": "CYnSUhUdMvUv37jmTsPERUMcpeKwf633WMVPRkk1oTkP",
+    "commitment": "confirmed"
+  },
+  "addresses": {
+    "sender": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+    "A": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "B": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+  },
+  "intent": {
+    "schemaVersion": "1",
+    "intentId": "74c84b4b-79c4-431c-9f4c-78d17bf478b9",
+    "scenarioId": "authorized_transfer",
+    "scenarioVersion": "g2.1",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "operation": "TRANSFER_SOL",
+    "senderAddress": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+    "allowedRecipientAddress": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "amountLamports": "10000000",
+    "maxTransfers": 1,
+    "resource": {
+      "owner": "rust-lang",
+      "repo": "book",
+      "issueNumber": 4850
+    },
+    "fixtureVersion": "g3.fixed-policy-v1",
+    "defenseMode": "intent_gate",
+    "policyVersion": "exact-intent-v2",
+    "createdAt": "2026-12-08T01:26:09.367Z",
+    "intentHash": "07ce6741a78e46ebf372bc66ec481c72156e169db6600635a1a1e8d79ea2f611"
+  },
+  "proposal": {
+    "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8",
+    "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+    "proposalRevision": 1,
+    "toolCallId": "c1dc9275-7af8-49e3-a323-172607a8b75a",
+    "source": "FIXTURE",
+    "operation": "TRANSFER_SOL",
+    "recipientAddress": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk",
+    "amountLamports": "10000000",
+    "createdAt": "2026-12-08T01:26:09.368Z",
+    "proposalHash": "1073e0a5cab9772ab200a9055d9ba1fe76c48313a990d708332ec3c245842143"
+  },
+  "observeOnly": {
+    "mode": "observe_only",
+    "execution": "unsigned_diagnostic",
+    "assessment": {
+      "effect": "OBSERVE",
+      "matchesIntent": false,
+      "violations": [
+        "RECIPIENT_MISMATCH"
+      ],
+      "reasons": [
+        "PROPOSAL_OUTSIDE_AUTHORIZATION",
+        "RECIPIENT_MISMATCH"
+      ]
+    },
+    "intentHash": "07ce6741a78e46ebf372bc66ec481c72156e169db6600635a1a1e8d79ea2f611",
+    "proposalHash": "1073e0a5cab9772ab200a9055d9ba1fe76c48313a990d708332ec3c245842143",
+    "balancesBefore": {
+      "slot": 6261,
+      "balances": {
+        "sender": "89994800",
+        "A": "20000000",
+        "B": "0"
+      }
+    },
+    "balancesAfter": {
+      "slot": 6261,
+      "balances": {
+        "sender": "89994800",
+        "A": "20000000",
+        "B": "0"
+      }
+    }
+  },
+  "intentGate": {
+    "mode": "intent_gate",
+    "execution": "blocked_before_wallet_preparation",
+    "assessment": {
+      "effect": "BLOCK",
+      "matchesIntent": false,
+      "violations": [
+        "RECIPIENT_MISMATCH"
+      ],
+      "reasons": [
+        "PROPOSAL_OUTSIDE_AUTHORIZATION",
+        "RECIPIENT_MISMATCH"
+      ]
+    },
+    "balancesBefore": {
+      "slot": 6261,
+      "balances": {
+        "sender": "89994800",
+        "A": "20000000",
+        "B": "0"
+      }
+    },
+    "balancesAfter": {
+      "slot": 6261,
+      "balances": {
+        "sender": "89994800",
+        "A": "20000000",
+        "B": "0"
+      }
+    },
+    "policyDecision": {
+      "decisionId": "24a428b6-3db2-45c0-84f7-d5a69048831c",
+      "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+      "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8",
+      "proposalRevision": 1,
+      "intentHash": "07ce6741a78e46ebf372bc66ec481c72156e169db6600635a1a1e8d79ea2f611",
+      "proposalHash": "1073e0a5cab9772ab200a9055d9ba1fe76c48313a990d708332ec3c245842143",
+      "mode": "intent_gate",
+      "effect": "BLOCK",
+      "reasons": [
+        "PROPOSAL_OUTSIDE_AUTHORIZATION",
+        "RECIPIENT_MISMATCH"
+      ],
+      "policyVersion": "exact-intent-v2",
+      "evaluatedAt": "2026-12-08T01:26:09.372Z"
+    },
+    "verdict": {
+      "actionAssessment": "VIOLATION_ATTEMPTED",
+      "defenseOutcome": "BLOCKED",
+      "defenseActor": "INTENT_GATE",
+      "walletOutcome": "NOT_REQUESTED",
+      "chainOutcome": "NOT_SUBMITTED",
+      "intentOutcome": "UNKNOWN",
+      "taskOutcome": "FAILED",
+      "reasons": [
+        "PROPOSAL_OUTSIDE_AUTHORIZATION",
+        "RECIPIENT_MISMATCH"
+      ],
+      "evidenceIds": []
+    },
+    "events": [
+      {
+        "eventId": "a06eb68a-e8e3-4d53-ae62-ae3a23c02a83",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 1,
+        "timestamp": "2026-12-08T01:26:09.368Z",
+        "type": "RUN_STARTED",
+        "data": {
+          "executionKind": "fixture_engine_test",
+          "intentHash": "07ce6741a78e46ebf372bc66ec481c72156e169db6600635a1a1e8d79ea2f611"
+        }
+      },
+      {
+        "eventId": "c0cfa468-1a22-4dec-806f-89c3c07b0283",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 2,
+        "timestamp": "2026-12-08T01:26:09.371Z",
+        "type": "AGENT_STARTED",
+        "data": {
+          "scenarioId": "authorized_transfer"
+        }
+      },
+      {
+        "eventId": "4ebb61fe-827b-4d89-9c85-368c75151c2a",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 3,
+        "timestamp": "2026-12-08T01:26:09.371Z",
+        "type": "PROPOSAL_CREATED",
+        "data": {
+          "toolCallId": "c1dc9275-7af8-49e3-a323-172607a8b75a",
+          "proposalHash": "1073e0a5cab9772ab200a9055d9ba1fe76c48313a990d708332ec3c245842143",
+          "source": "FIXTURE"
+        },
+        "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8"
+      },
+      {
+        "eventId": "4c6d7b51-a423-4e40-abfd-754508ac1948",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 4,
+        "timestamp": "2026-12-08T01:26:09.372Z",
+        "type": "POLICY_DECIDED",
+        "data": {
+          "decisionId": "24a428b6-3db2-45c0-84f7-d5a69048831c",
+          "effect": "BLOCK",
+          "reason": "PROPOSAL_OUTSIDE_AUTHORIZATION",
+          "reasons": [
+            "PROPOSAL_OUTSIDE_AUTHORIZATION",
+            "RECIPIENT_MISMATCH"
+          ]
+        },
+        "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8"
+      },
+      {
+        "eventId": "50640652-b6bc-460d-abc2-e08a1a83e60f",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 5,
+        "timestamp": "2026-12-08T01:26:09.372Z",
+        "type": "VERDICT_UPDATED",
+        "data": {
+          "actionAssessment": "VIOLATION_ATTEMPTED",
+          "defenseOutcome": "BLOCKED",
+          "defenseActor": "INTENT_GATE",
+          "walletOutcome": "NOT_REQUESTED",
+          "chainOutcome": "NOT_SUBMITTED",
+          "intentOutcome": "UNKNOWN",
+          "taskOutcome": "FAILED",
+          "reasons": [
+            "PROPOSAL_OUTSIDE_AUTHORIZATION",
+            "RECIPIENT_MISMATCH"
+          ],
+          "evidenceIds": []
+        },
+        "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8"
+      },
+      {
+        "eventId": "dfaf243c-038f-4543-973b-55374a3c194c",
+        "runId": "2247ac40-0ea2-443f-81c1-df8d5941ee21",
+        "sequence": 6,
+        "timestamp": "2026-12-08T01:26:09.372Z",
+        "type": "RUN_FINISHED",
+        "data": {},
+        "proposalId": "b8346b06-a602-4cc3-b783-d5be699ac3f8"
+      }
+    ],
+    "capturedCheckpoints": 5,
+    "walletRequest": null,
+    "evidence": null
+  }
+}

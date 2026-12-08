@@ -1,0 +1,44 @@
+{
+  "network": "devnet",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "runId": "12303795-9415-4790-9a22-cd5348872e78",
+  "old": {
+    "id": "d79bacea-1408-4cb3-a0e7-38f9443815a7",
+    "lastValidBlockHeight": 517749140,
+    "blockhash": "Bt321DpXaWKSLsaFwDxJ3DeUYufETBhRJF4vVJtJiTZD",
+    "expiresAt": "2026-12-08T04:41:27.853Z",
+    "proposalRevision": 1
+  },
+  "firstHeight": {
+    "t": "2026-12-08T04:39:58.195Z",
+    "height": 517748992
+  },
+  "lastHeight": {
+    "t": "2026-12-08T04:40:38.022Z",
+    "height": 517749156
+  },
+  "expiredStart": {
+    "status": 409,
+    "code": "WALLET_REQUEST_EXPIRED"
+  },
+  "replaced": {
+    "id": "1a3eef21-2819-48c9-8024-6fc900e685b5",
+    "proposalRevision": 2,
+    "blockhash": "Ft2BNgQHWZfbStz9dWGD7b36aRiN1h4s4V9f3sjYeCcJ"
+  },
+  "oldStartAfterReplacement": {
+    "status": 404,
+    "code": "WALLET_REQUEST_NOT_FOUND"
+  },
+  "finalStatus": "AWAITING_WALLET",
+  "chainOutcome": "NOT_SUBMITTED",
+  "eventTypes": [
+    "RUN_STARTED",
+    "PROPOSAL_CREATED",
+    "POLICY_DECIDED",
+    "WALLET_REQUEST_READY",
+    "WALLET_REQUEST_EXPIRED",
+    "POLICY_DECIDED",
+    "WALLET_REQUEST_READY"
+  ]
+}

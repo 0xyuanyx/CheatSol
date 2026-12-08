@@ -1,0 +1,12 @@
+{
+  "name": "@lab/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "7.71.0",
+    "@lab/contracts": "workspace:*"
+  },
+  "scripts": {},
+  "exports": "./src/run-agent.ts"
+}

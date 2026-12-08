@@ -1,0 +1,132 @@
+{
+  "scope": "Actual Chrome product page with mock API, RPC and traditional Phantom provider",
+  "observedAt": "2026-12-08T04:53:11.434Z",
+  "durationMs": 12005.472000000002,
+  "passed": 15,
+  "t10Passed": 6,
+  "cases": [
+    {
+      "title": "mock G1 browser prepares on create and handles /start HTTP 200",
+      "status": "passed",
+      "durationMs": 649,
+      "observations": [
+        "double click, HTTP 200: start/wallet/result = 1/0/0"
+      ]
+    },
+    {
+      "title": "mock G1 browser prepares on create and handles /start HTTP 201",
+      "status": "passed",
+      "durationMs": 2355,
+      "observations": [
+        "double click, HTTP 201: start/wallet/result = 1/1/1"
+      ]
+    },
+    {
+      "title": "wallet expiry disables approval and requires an explicit replacement",
+      "status": "passed",
+      "durationMs": 590,
+      "observations": [
+        "expiry counts prepare/start/wallet/result = 2/1/1/1; expired request starts = 0"
+      ]
+    },
+    {
+      "title": "lost start response restores the durable SIGNING request without opening Phantom",
+      "status": "passed",
+      "durationMs": 751,
+      "observations": [
+        "lost start counts start/wallet/reconcile = 1/0/1; one durable request"
+      ]
+    },
+    {
+      "title": "RPC blockheight expiry prevents a wallet prompt before the browser timer expires",
+      "status": "passed",
+      "durationMs": 494,
+      "observations": [
+        "RPC expiry counts prepare/start/wallet/result = 1/1/0/0; replacement requires explicit preparation"
+      ]
+    },
+    {
+      "title": "a slow wallet can reconcile before or after reload with one wallet call",
+      "status": "passed",
+      "durationMs": 751,
+      "observations": [
+        "slow wallet counts prepare/start/wallet/reconcile = 1/1/1/2; no replacement or result"
+      ]
+    },
+    {
+      "title": "stored wallet callback replays across reload and a rotated API session",
+      "status": "passed",
+      "durationMs": 695,
+      "observations": [
+        "callback counts prepare/start/wallet/result = 1/1/1/3; one result body across session rotation"
+      ]
+    },
+    {
+      "title": "wallet unknown result keeps the original run and never prompts twice",
+      "status": "passed",
+      "durationMs": 503,
+      "observations": [
+        "unknown counts prepare/start/wallet/result = 1/1/1/1; no signature"
+      ]
+    },
+    {
+      "title": "wallet reject result keeps the original run and never prompts twice",
+      "status": "passed",
+      "durationMs": 495,
+      "observations": [
+        "reject counts prepare/start/wallet/result = 1/1/1/1; no signature"
+      ]
+    },
+    {
+      "title": "T10 READY account switch permanently closes that request after returning and reloading",
+      "status": "passed",
+      "durationMs": 646,
+      "observations": [
+        "T10 account change and restore: prepare/invalidate/wallet = 1/1/0; same READY cannot be restored"
+      ]
+    },
+    {
+      "title": "T10 READY disconnect closes the request before a reconnect",
+      "status": "passed",
+      "durationMs": 503,
+      "observations": [
+        "T10 disconnect/reconnect: prepare/invalidate/wallet = 1/1/0"
+      ]
+    },
+    {
+      "title": "T10 silent network change does not masquerade as a network signal and focus loss retires READY",
+      "status": "passed",
+      "durationMs": 580,
+      "observations": [
+        "T10 silent provider fallback: focus loss reported WALLET_CONTEXT_UNVERIFIED; no inferred network event"
+      ]
+    },
+    {
+      "title": "T10 withdrawing Devnet confirmation retires READY even after checking again",
+      "status": "passed",
+      "durationMs": 649,
+      "observations": [
+        "T10 attestation withdrawn/re-checked: prepare/invalidate/wallet = 1/1/0"
+      ]
+    },
+    {
+      "title": "T10 account change after SIGNING retains the same request for reconciliation without a second popup",
+      "status": "passed",
+      "durationMs": 736,
+      "observations": [
+        "T10 SIGNING change: prepare/start/wallet/reconcile = 1/1/1/1; no invalidation, replacement, or result"
+      ]
+    },
+    {
+      "title": "T10 account change racing a granted start never opens Phantom",
+      "status": "passed",
+      "durationMs": 608,
+      "observations": [
+        "T10 account change during /start: prepare/start/wallet/result = 1/1/0/1; same request RECONCILING"
+      ]
+    }
+  ],
+  "rawOutput": "test-results/t10-wallet-browser/results.json",
+  "realPhantom": false,
+  "command": "G1_WEB_URL=http://127.0.0.1:3000 G1_CHROMIUM_CHANNEL=chrome PLAYWRIGHT_JSON_OUTPUT_FILE=test-results/t10-wallet-browser/results.json pnpm exec playwright test tests/e2e/g1-wallet.spec.ts --reporter=list,json --output=test-results/t10-wallet-browser --trace=on"
+}

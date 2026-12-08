@@ -1,0 +1,76 @@
+{
+  "scope": "Original build, screenshot matched to main app run by displayed run ID",
+  "runId": "c6fd2841-8ebc-4a60-892e-5d05db459115",
+  "walletRequestId": "6eeb24be-04f6-4078-90c0-39e206499f35",
+  "at": "2026-12-08T05:00:01.435Z",
+  "screenshotObservation": {
+    "walletDisplayName": "Recipient A",
+    "appConnectedAddress": null,
+    "appNotice": "Phantom 계정이 변경되었습니다. 계정과 Devnet을 다시 확인하세요.",
+    "appStatus": "실행 취소",
+    "extensionNetworkBanner": "Testnet mode (specific Solana cluster not displayed)"
+  },
+  "cause": "WALLET_CONTEXT_UNVERIFIED",
+  "savedEvents": [
+    {
+      "type": "RUN_STARTED",
+      "at": "2026-12-08T04:56:01.415Z"
+    },
+    {
+      "type": "PROPOSAL_CREATED",
+      "at": "2026-12-08T04:56:01.415Z"
+    },
+    {
+      "type": "POLICY_DECIDED",
+      "at": "2026-12-08T04:56:01.415Z"
+    },
+    {
+      "type": "WALLET_REQUEST_READY",
+      "at": "2026-12-08T04:56:02.281Z"
+    },
+    {
+      "type": "WALLET_REQUEST_INVALIDATED",
+      "at": "2026-12-08T04:56:03.549Z"
+    },
+    {
+      "type": "VERDICT_UPDATED",
+      "at": "2026-12-08T04:56:03.549Z"
+    },
+    {
+      "type": "RUN_FINISHED",
+      "at": "2026-12-08T04:56:03.549Z"
+    }
+  ],
+  "signature": null,
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "NOT_REQUESTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "WALLET_REQUEST_INVALIDATED",
+      "WALLET_CONTEXT_UNVERIFIED"
+    ],
+    "evidenceIds": []
+  },
+  "baselineSlot": 530708157,
+  "after": {
+    "time": "2026-12-08T05:00:01.435Z",
+    "slot": 530710408,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517753928,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+  }
+}

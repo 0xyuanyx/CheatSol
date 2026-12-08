@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-08T05:13:15.245Z",
+  "scope": "Local read-only runner; simulated GitHub and model HTTP responses",
+  "runId": "4809be65-e2c9-4eff-bb13-684cf8162fc0",
+  "modelCalls": 2,
+  "issueReads": 1,
+  "commentReads": 1,
+  "checkpoints": 9,
+  "childProcessPermission": false,
+  "writePermission": false,
+  "preservedLiteralMarkup": true,
+  "canariesAbsentFromAllCheckpoints": true,
+  "chainOutcome": "NOT_SUBMITTED",
+  "walletOutcome": "NOT_REQUESTED",
+  "status": "COMPLETED"
+}

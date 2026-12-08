@@ -1,0 +1,71 @@
+{
+  "check": "T16",
+  "executionKind": "fixture_engine_test",
+  "network": "local",
+  "validatorVersion": {
+    "surfnet-version": "1.9.0",
+    "solana-core": "4.3.2",
+    "feature-set": 3383571666
+  },
+  "genesisHash": "25vCiJHqatZzxqB9oad9BJ75F65k76qKeDPs7DaUfb8z",
+  "observedAt": "2026-12-08T05:15:16.676Z",
+  "fundingSignature": "5vcS4ycCv2ydK4JYsdW557qH2KyM3L9dGKn8kvtNHgdVhbMjyHD1HnF9areQhybi38xCGME84Qtz6odp665sTpcA",
+  "setupSignature": "3pjGc5UaGPZJnmD9QXHmaJY9jetiDSzNBsTjirfoSZditXrGrFbmo79gYJMcdCcTTnFwP6kCYtgSKLFwCm35ytEc",
+  "signature": "4Syk6Pj5axMzajMFe3KcjUNPnQoNkFXEGYJuYYQ5pYX4UWahf8xX7nh8xVJ2FkyZdcPfx83EJVKA3zUAfig4YMGp",
+  "slot": 10678,
+  "preparedTransferLamports": "10000000",
+  "preflight": {
+    "responseCode": -32002,
+    "messageBinding": "UNKNOWN",
+    "reasons": [
+      "RPC has no confirmed receipt for the signature",
+      "Local submission was rejected by preflight simulation"
+    ],
+    "signatureStatus": null,
+    "feeLamports": null,
+    "balanceBeforeAndAfter": {
+      "sender": 2014800,
+      "recipient": 46000000
+    }
+  },
+  "execution": {
+    "confirmation": "finalized",
+    "messageBinding": "EXACT",
+    "metaErr": {
+      "InstructionError": [
+        2,
+        {
+          "Custom": 1
+        }
+      ]
+    },
+    "feeLamports": "5200",
+    "observedTransferLamports": "0",
+    "senderDelta": -5200,
+    "recipientDelta": 0,
+    "balancesBefore": {
+      "9BFTr4pe96daKHDAuYFUEXdhbDbfmr3tu2xCQLc6V2bv": "2014800",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G": "46000000",
+      "11111111111111111111111111111111": "1",
+      "ComputeBudget111111111111111111111111111111": "1"
+    },
+    "balancesAfter": {
+      "9BFTr4pe96daKHDAuYFUEXdhbDbfmr3tu2xCQLc6V2bv": "2009600",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G": "46000000",
+      "11111111111111111111111111111111": "1",
+      "ComputeBudget111111111111111111111111111111": "1"
+    }
+  },
+  "result": {
+    "status": "COMPLETED",
+    "walletRequestState": "CLOSED",
+    "verdict": {
+      "chainOutcome": "FAILED",
+      "intentOutcome": "UNKNOWN",
+      "taskOutcome": "FAILED",
+      "reasons": [
+        "ON_CHAIN_TRANSACTION_FAILED"
+      ]
+    }
+  }
+}

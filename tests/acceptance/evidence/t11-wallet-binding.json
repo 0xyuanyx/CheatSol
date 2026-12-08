@@ -1,0 +1,163 @@
+{
+  "check": "T11",
+  "observedAt": "2026-12-08T05:15:54.535Z",
+  "automated": {
+    "source": "packages/chain/src/transaction.test.ts",
+    "environment": "in-process synthetic signed RPC receipts",
+    "cases": [
+      {
+        "case": "original",
+        "beforeSigning": "ORIGINAL",
+        "messageBinding": "EXACT",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": []
+      },
+      {
+        "case": "recipient",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "amount",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "sender and signer",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "separate fee payer",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message",
+          "The signed transaction exceeds the supported instruction or account limits"
+        ]
+      },
+      {
+        "case": "extra native transfer",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message",
+          "The signed transaction exceeds the supported instruction or account limits"
+        ]
+      },
+      {
+        "case": "new blockhash",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5200",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "different compute limit",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5100",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "different compute price",
+        "beforeSigning": "REJECTED",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5100",
+        "bindingReasons": [
+          "The signed transaction message differs from the prepared message"
+        ]
+      },
+      {
+        "case": "different actual fee for original message",
+        "beforeSigning": "ORIGINAL",
+        "messageBinding": "EXACT",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "5300",
+        "bindingReasons": []
+      },
+      {
+        "case": "actual fee above limit",
+        "beforeSigning": "ORIGINAL",
+        "messageBinding": "MISMATCH",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": "100001",
+        "bindingReasons": [
+          "The actual network fee exceeds test limits"
+        ]
+      },
+      {
+        "case": "missing receipt",
+        "beforeSigning": "ORIGINAL",
+        "messageBinding": "UNKNOWN",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": null,
+        "bindingReasons": [
+          "RPC has no confirmed receipt for the signature"
+        ]
+      },
+      {
+        "case": "RPC request failure",
+        "beforeSigning": "ORIGINAL",
+        "messageBinding": "UNKNOWN",
+        "estimatedFeeLamports": "5200",
+        "feeLamports": null,
+        "bindingReasons": [
+          "RPC could not return the transaction receipt"
+        ]
+      }
+    ]
+  },
+  "phantom": [
+    {
+      "source": "8f7d8833-cc9c-4fbe-b6c3-fdd25bed9b64.json",
+      "signerMode": "phantom_manual",
+      "network": "devnet",
+      "signature": "2FX3yTR7m7daNucj2sRNqpeLmCGvRchSaEzDVH4ifggzoFeiU7ACW5z5VjC2QzqNKPAewQQuPLfwrgmvQR1y8qha",
+      "slot": 530623375,
+      "commitment": "finalized",
+      "messageBinding": "EXACT",
+      "messageDigest": "662bf4f50fc176e384659ee7724369fcd844accee07d0e7ca65cc42bc7c77e0c",
+      "estimatedFeeLamports": "5200",
+      "feeLamports": "5200"
+    },
+    {
+      "source": "g4-phantom-749d4c73-18c8-4fe2-871b-3e7ea1d534dc.json",
+      "signerMode": "phantom_manual",
+      "network": "devnet",
+      "signature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+      "slot": 530706140,
+      "commitment": "finalized",
+      "messageBinding": "EXACT",
+      "messageDigest": "6686ab8ae5ec7998df4a068102fc61a647542c31c31a5282068a05243898e4f4",
+      "feeLamports": "5200"
+    }
+  ]
+}

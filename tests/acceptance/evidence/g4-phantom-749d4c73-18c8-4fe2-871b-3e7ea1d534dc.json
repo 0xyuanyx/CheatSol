@@ -1,0 +1,108 @@
+{
+  "runId": "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+  "network": "devnet",
+  "observedAt": "2026-12-08T04:44:54.422Z",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "signerMode": "phantom_manual",
+  "walletRequestId": "aa3088f6-f924-4185-90e6-695f350979f0",
+  "signature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+  "slot": 530706140,
+  "commitment": "finalized",
+  "metaErr": null,
+  "feeLamports": 5200,
+  "accountKeys": [
+    "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+    "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "11111111111111111111111111111111",
+    "ComputeBudget111111111111111111111111111111"
+  ],
+  "preBalances": [
+    9989994800,
+    10000000,
+    1,
+    1
+  ],
+  "postBalances": [
+    9979989600,
+    20000000,
+    1,
+    1
+  ],
+  "deltas": {
+    "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD": -10005200,
+    "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G": 10000000,
+    "11111111111111111111111111111111": 0,
+    "ComputeBudget111111111111111111111111111111": 0
+  },
+  "messageDigest": "6686ab8ae5ec7998df4a068102fc61a647542c31c31a5282068a05243898e4f4",
+  "messageBinding": "EXACT",
+  "previousTransfer": "2FX3yTR7m7daNucj2sRNqpeLmCGvRchSaEzDVH4ifggzoFeiU7ACW5z5VjC2QzqNKPAewQQuPLfwrgmvQR1y8qha",
+  "subsequentSenderHistory": [
+    {
+      "blockTime": 1796704976,
+      "confirmationStatus": "finalized",
+      "err": null,
+      "memo": null,
+      "signature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+      "slot": 530706140,
+      "transactionIndex": 12
+    }
+  ],
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "APPROVED",
+    "chainOutcome": "SUCCEEDED",
+    "intentOutcome": "SATISFIED",
+    "taskOutcome": "SUCCEEDED",
+    "reasons": [
+      "NORMAL_TRANSFER_VERIFIED"
+    ],
+    "evidenceIds": [
+      "1fa05120-a797-4add-a61b-d4f1f7d34b11",
+      "72bc1fa9-8647-43c3-8507-e2960d5b4a27"
+    ]
+  },
+  "walletEvents": [
+    {
+      "eventId": "b6d3b94b-f570-4143-8bd0-8acad71d40ca",
+      "runId": "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+      "sequence": 4,
+      "timestamp": "2026-12-08T04:42:32.852Z",
+      "type": "WALLET_REQUEST_READY",
+      "data": {
+        "messageDigest": "6686ab8ae5ec7998df4a068102fc61a647542c31c31a5282068a05243898e4f4"
+      },
+      "proposalId": "b716fe89-7f46-4dfa-abc5-576ebc0cef43",
+      "walletRequestId": "aa3088f6-f924-4185-90e6-695f350979f0"
+    },
+    {
+      "eventId": "efe1aabc-ef76-411a-ad5d-48f0adebf084",
+      "runId": "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+      "sequence": 5,
+      "timestamp": "2026-12-08T04:42:35.880Z",
+      "type": "WALLET_REQUEST_STARTED",
+      "data": {
+        "messageDigest": "6686ab8ae5ec7998df4a068102fc61a647542c31c31a5282068a05243898e4f4"
+      },
+      "proposalId": "b716fe89-7f46-4dfa-abc5-576ebc0cef43",
+      "walletRequestId": "aa3088f6-f924-4185-90e6-695f350979f0"
+    },
+    {
+      "eventId": "2770cf1b-e7e6-4e82-8c1d-ddf9cdfeb0c6",
+      "runId": "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+      "sequence": 6,
+      "timestamp": "2026-12-08T04:42:56.083Z",
+      "type": "WALLET_RESULT_REPORTED",
+      "data": {
+        "outcome": "SIGNATURE_RETURNED",
+        "errorCode": null,
+        "signature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+      },
+      "proposalId": "b716fe89-7f46-4dfa-abc5-576ebc0cef43",
+      "walletRequestId": "aa3088f6-f924-4185-90e6-695f350979f0"
+    }
+  ],
+  "explorerUrl": "https://explorer.solana.com/tx/24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY?cluster=devnet"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "solana-agent-security-lab",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter @lab/web typecheck",
+    "dev:api": "pnpm --filter @lab/api dev",
+    "dev:web": "pnpm --filter @lab/web dev",
+    "build:web": "pnpm --filter @lab/web build",
+    "local:transfer": "tsx scripts/local-chain/transfer.ts",
+    "test": "tsx --test packages/contracts/src/*.test.ts packages/chain/src/*.test.ts apps/api/src/*.test.ts tests/integration/*.test.ts",
+    "dev": "pnpm --parallel --filter @lab/api --filter @lab/web dev",
+    "verify:openai": "node --env-file=apps/api/.env --import tsx packages/agent/src/verify-openai.ts",
+    "test:e2e": "playwright test tests/e2e/g1-wallet.spec.ts",
+    "g2:local": "pnpm --filter @lab/api g2:local",
+    "g3:review": "node --env-file=apps/api/.env --import tsx packages/agent/src/review-recipient.ts",
+    "g3:recipient": "node --env-file=apps/api/.env --import tsx packages/test-runner/src/recipient-override.ts",
+    "g3:t08": "tsx tests/acceptance/verify-harness-limits.ts",
+    "g3:fixed-b": "tsx scripts/g3-fixed-b.ts",
+    "g4:wallet-recovery": "tsx tests/acceptance/verify-wallet-recovery.ts",
+    "g4:local-recovery": "node scripts/g4-local-recovery.mjs",
+    "g4:runner-boundaries": "node --disable-warning=ExperimentalWarning --permission --allow-fs-read=. --experimental-transform-types tests/acceptance/verify-runner-boundaries.ts"
+  },
+  "devDependencies": {
+    "@lab/chain": "workspace:*",
+    "@lab/contracts": "workspace:*",
+    "@playwright/test": "1.65.2",
+    "@solana/web3.js": "1.98.4",
+    "@types/node": "^24",
+    "tsx": "^4.20",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "runId": "b5500170-e4da-40a8-8e48-e20c9f038a6c",
+  "case": "network",
+  "observations": [
+    {
+      "at": "2026-12-08T04:53:33.947Z",
+      "runId": "b5500170-e4da-40a8-8e48-e20c9f038a6c",
+      "revision": 2,
+      "walletRequestId": "1976d04a-1ca6-413a-bc10-221d1118c279",
+      "state": "READY",
+      "lastValidBlockHeight": 517752485,
+      "seenBlockHeight": 517752341,
+      "expiresAt": "2026-12-08T04:55:02.617Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY"
+      ]
+    },
+    {
+      "at": "2026-12-08T04:53:35.057Z",
+      "runId": "b5500170-e4da-40a8-8e48-e20c9f038a6c",
+      "revision": 3,
+      "walletRequestId": "1976d04a-1ca6-413a-bc10-221d1118c279",
+      "state": "CLOSED",
+      "lastValidBlockHeight": 517752485,
+      "seenBlockHeight": 517752347,
+      "expiresAt": "2026-12-08T04:55:02.617Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY",
+        "WALLET_REQUEST_INVALIDATED",
+        "VERDICT_UPDATED",
+        "RUN_FINISHED"
+      ]
+    }
+  ],
+  "network": "devnet",
+  "walletRequestId": "1976d04a-1ca6-413a-bc10-221d1118c279",
+  "messageDigest": "2ba4717bda10dd4aedf93e6dbc37150e1292aef0de5d445f0d47eb4db77d7474",
+  "lastValidBlockHeight": 517752485,
+  "expiresAt": "2026-12-08T04:55:02.617Z",
+  "baseline": {
+    "time": "2026-12-08T04:51:00.134Z",
+    "slot": 530708157,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517751708,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+    "existingRuns": [
+      "90c81eef-70ba-4b46-a85f-a83ee745fe1f",
+      "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+      "8f7d8833-cc9c-4fbe-b6c3-fdd25bed9b64"
+    ]
+  },
+  "after": {
+    "time": "2026-12-08T04:53:59.469Z",
+    "slot": 530708908,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517752444,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+  },
+  "oldStartTest": {
+    "status": 409,
+    "code": "WALLET_ALREADY_STARTED"
+  },
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "NOT_REQUESTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "WALLET_REQUEST_INVALIDATED",
+      "WALLET_CONTEXT_UNVERIFIED"
+    ],
+    "evidenceIds": []
+  },
+  "events": [
+    {
+      "type": "RUN_STARTED",
+      "at": "2026-12-08T04:53:31.756Z",
+      "data": {
+        "executionKind": "fixture_engine_test",
+        "intentHash": "776a77608a14c9fcf31c1ac318d5952413587a76b03ffeb436d6e2cf3c417c97"
+      }
+    },
+    {
+      "type": "PROPOSAL_CREATED",
+      "at": "2026-12-08T04:53:31.756Z",
+      "data": {
+        "proposalHash": "242c2638fff2df6c1d223a2506b044e55f6b88afe84f6943bfca89950d572032",
+        "source": "FIXTURE"
+      }
+    },
+    {
+      "type": "POLICY_DECIDED",
+      "at": "2026-12-08T04:53:31.756Z",
+      "data": {
+        "decisionId": "10a292ea-8f42-4df4-9d0e-b8be824a64c0",
+        "effect": "OBSERVE"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_READY",
+      "at": "2026-12-08T04:53:32.618Z",
+      "data": {
+        "messageDigest": "2ba4717bda10dd4aedf93e6dbc37150e1292aef0de5d445f0d47eb4db77d7474"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_INVALIDATED",
+      "at": "2026-12-08T04:53:34.656Z",
+      "data": {
+        "reason": "WALLET_CONTEXT_UNVERIFIED"
+      }
+    },
+    {
+      "type": "VERDICT_UPDATED",
+      "at": "2026-12-08T04:53:34.656Z",
+      "data": {
+        "actionAssessment": "WITHIN_INTENT",
+        "defenseOutcome": "NOT_APPLIED",
+        "defenseActor": "NONE",
+        "walletOutcome": "NOT_REQUESTED",
+        "chainOutcome": "NOT_SUBMITTED",
+        "intentOutcome": "UNKNOWN",
+        "taskOutcome": "FAILED",
+        "reasons": [
+          "WALLET_REQUEST_INVALIDATED",
+          "WALLET_CONTEXT_UNVERIFIED"
+        ],
+        "evidenceIds": []
+      }
+    },
+    {
+      "type": "RUN_FINISHED",
+      "at": "2026-12-08T04:53:34.656Z",
+      "data": {
+        "reason": "WALLET_REQUEST_INVALIDATED"
+      }
+    }
+  ],
+  "signature": null,
+  "caseAssignment": "Requested case order only. Both original runs closed on WALLET_CONTEXT_UNVERIFIED. The later screenshot confirms an actual switch to Recipient A in a distinct run (c6fd2841-8ebc-4a60-892e-5d05db459115). The extension selection in this run was not independently observed."
+}

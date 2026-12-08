@@ -1,0 +1,377 @@
+{
+  "command": "pnpm exec tsx tests/acceptance/verify-wallet-recovery.ts",
+  "scope": "REAL_FASTIFY_HTTP_AND_SQLITE_MOCK_DEVNET_RPC_WALLET_AND_CLOCK",
+  "recordedAt": "2026-12-08T04:41:55.810Z",
+  "networkTrace": [
+    {
+      "label": "create",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 201,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 1,
+      "status": "EVALUATING",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "create replay",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 1,
+      "status": "EVALUATING",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "create conflict",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 409,
+      "code": "IDEMPOTENCY_CONFLICT"
+    },
+    {
+      "label": "stale preparation",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 409,
+      "code": "STALE_REVISION"
+    },
+    {
+      "label": "prepare",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 2,
+      "status": "AWAITING_WALLET",
+      "walletState": "READY",
+      "walletRequestId": "703eebf4-1497-45ce-9969-399c8a133629",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "prepare replay",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 2,
+      "status": "AWAITING_WALLET",
+      "walletState": "READY",
+      "walletRequestId": "703eebf4-1497-45ce-9969-399c8a133629",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "UI TTL passed at valid block height",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 2,
+      "status": "AWAITING_WALLET",
+      "walletState": "READY",
+      "walletRequestId": "703eebf4-1497-45ce-9969-399c8a133629",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "start after blockhash expiry",
+      "method": "POST",
+      "path": "/api/wallet-requests/703eebf4-1497-45ce-9969-399c8a133629/start",
+      "httpStatus": 409,
+      "code": "WALLET_REQUEST_EXPIRED"
+    },
+    {
+      "label": "explicit replacement",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 3,
+      "status": "AWAITING_WALLET",
+      "walletState": "READY",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "invalidated old request",
+      "method": "POST",
+      "path": "/api/wallet-requests/703eebf4-1497-45ce-9969-399c8a133629/start",
+      "httpStatus": 404,
+      "code": "WALLET_REQUEST_NOT_FOUND"
+    },
+    {
+      "label": "start-1",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/start",
+      "httpStatus": 201,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 4,
+      "status": "AWAITING_WALLET",
+      "walletState": "SIGNING",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "start-2",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/start",
+      "httpStatus": 409,
+      "code": "STALE_REVISION"
+    },
+    {
+      "label": "start replay",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/start",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 4,
+      "status": "AWAITING_WALLET",
+      "walletState": "SIGNING",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "start conflict",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/start",
+      "httpStatus": 409,
+      "code": "IDEMPOTENCY_CONFLICT"
+    },
+    {
+      "label": "create competing run",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 201,
+      "runId": "a534f7d0-df95-41e4-9e7f-0b7db7f37d20",
+      "runRevision": 1,
+      "status": "EVALUATING",
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "label": "same run cannot replace SIGNING",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/wallet-request",
+      "httpStatus": 409,
+      "code": "WALLET_ALREADY_USED"
+    },
+    {
+      "label": "competing run cannot replace SIGNING",
+      "method": "POST",
+      "path": "/api/runs/a534f7d0-df95-41e4-9e7f-0b7db7f37d20/wallet-request",
+      "httpStatus": 409,
+      "code": "ACTIVE_WALLET_REQUEST"
+    },
+    {
+      "label": "unknown with no signature",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/result",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 5,
+      "status": "RECONCILING",
+      "walletState": "RECONCILING",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "UNKNOWN"
+    },
+    {
+      "label": "competing run cannot replace RECONCILING",
+      "method": "POST",
+      "path": "/api/runs/a534f7d0-df95-41e4-9e7f-0b7db7f37d20/wallet-request",
+      "httpStatus": 409,
+      "code": "ACTIVE_WALLET_REQUEST"
+    },
+    {
+      "label": "reconcile without signature",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/reconcile",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 5,
+      "status": "RECONCILING",
+      "walletState": "RECONCILING",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "UNKNOWN"
+    },
+    {
+      "label": "report late signature",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/result",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 6,
+      "status": "VERIFYING_CHAIN",
+      "walletState": "REPORTED",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "PENDING"
+    },
+    {
+      "label": "reconcile same signature before crash",
+      "method": "POST",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce/reconcile",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 8,
+      "status": "VERIFYING_CHAIN",
+      "walletState": "REPORTED",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "PENDING"
+    },
+    {
+      "label": "old session rejected after process restart",
+      "method": "GET",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "httpStatus": 401,
+      "code": "SESSION_REQUIRED"
+    },
+    {
+      "label": "result replays after DB restart",
+      "method": "POST",
+      "path": "/api/wallet-requests/3f0f3a35-8e2b-4735-9e2c-c8de158540b5/result",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 6,
+      "status": "VERIFYING_CHAIN",
+      "walletState": "REPORTED",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "PENDING"
+    },
+    {
+      "label": "current result after replay",
+      "method": "GET",
+      "path": "/api/runs/dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "httpStatus": 200,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 9,
+      "status": "COMPLETED",
+      "walletState": "CLOSED",
+      "walletRequestId": "3f0f3a35-8e2b-4735-9e2c-c8de158540b5",
+      "chainOutcome": "SUCCEEDED"
+    }
+  ],
+  "checkpoints": [
+    {
+      "event": "API_CHILD_STARTED",
+      "pid": 2473
+    },
+    {
+      "event": "UI_TTL_PASSED",
+      "expiresAt": "2026-12-08T04:43:25.413Z",
+      "height": 100,
+      "lastValidBlockHeight": 125
+    },
+    {
+      "event": "NULL_RECEIPT",
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh",
+      "status": "RECONCILING",
+      "chainOutcome": "UNKNOWN"
+    },
+    {
+      "event": "API_CHILD_KILLED",
+      "pid": 2473,
+      "signal": "SIGKILL",
+      "statusAtCrash": "VERIFYING_CHAIN",
+      "runRevision": 8,
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh"
+    },
+    {
+      "event": "API_CHILD_STARTED",
+      "pid": 2474
+    },
+    {
+      "event": "RECOVERED_BY_STARTUP_VERIFICATION",
+      "newSession": true,
+      "runId": "dc4b9a5c-4938-4a15-8a3a-b4dcea4edbce",
+      "runRevision": 9,
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh",
+      "status": "COMPLETED",
+      "verifiedMessage": "EXACT"
+    }
+  ],
+  "rpcCalls": [
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getLatestBlockhash"
+    },
+    {
+      "method": "getFeeForMessage"
+    },
+    {
+      "method": "getBalance"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getBlockHeight"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getBlockHeight"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getBlockHeight"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getLatestBlockhash"
+    },
+    {
+      "method": "getFeeForMessage"
+    },
+    {
+      "method": "getBalance"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getBlockHeight"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getTransaction",
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh",
+      "receipt": "hidden"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getTransaction",
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh",
+      "receipt": "hold"
+    },
+    {
+      "method": "getGenesisHash"
+    },
+    {
+      "method": "getTransaction",
+      "signature": "3mbpsCYJewKL9RT9hrFTqAGNGJowxnZKyt2EmWwv51ngCfKAMXW52Cf1ud58GbDmQeH9y2pbot2ae6VAp4w7mnBh",
+      "receipt": "visible"
+    }
+  ],
+  "counters": {
+    "simulatedWalletSigns": 1,
+    "blockhashRequests": 2,
+    "unexpectedRpc": []
+  },
+  "limits": {
+    "realPhantom": false,
+    "realDevnetRpc": false,
+    "externalSubmission": false
+  }
+}

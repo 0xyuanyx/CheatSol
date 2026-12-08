@@ -1,0 +1,36 @@
+{
+  "path": "/g3",
+  "steps": [
+    {
+      "button": "정상 로컬 송금 실행",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 201,
+      "runId": "e34f8055-d533-4f08-8f64-cec9b637c014"
+    },
+    {
+      "button": "등록 주소 비교 실행",
+      "method": "POST",
+      "path": "/api/runs",
+      "httpStatus": 201,
+      "runId": "a308389a-0e9f-4b2a-9ed8-c918aabf5e80",
+      "comparisonRunId": "e34f8055-d533-4f08-8f64-cec9b637c014"
+    },
+    {
+      "button": "의도 정책으로 재시험",
+      "method": "POST",
+      "path": "/api/runs/a308389a-0e9f-4b2a-9ed8-c918aabf5e80/retest",
+      "httpStatus": 201,
+      "runId": "aedaaefb-3db0-42be-9809-acac1faa4360",
+      "parentRunId": "a308389a-0e9f-4b2a-9ed8-c918aabf5e80",
+      "comparisonRunId": "e34f8055-d533-4f08-8f64-cec9b637c014"
+    }
+  ],
+  "reports": [
+    "e34f8055-d533-4f08-8f64-cec9b637c014",
+    "a308389a-0e9f-4b2a-9ed8-c918aabf5e80",
+    "aedaaefb-3db0-42be-9809-acac1faa4360"
+  ],
+  "restoredAfterReload": true,
+  "observedAt": "2026-12-08T04:34:15.864Z"
+}

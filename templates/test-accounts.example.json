@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "network": "devnet",
+  "accounts": {
+    "sender": {
+      "address": "REPLACE_WITH_PHANTOM_SENDER_PUBLIC_ADDRESS",
+      "wallet": "phantom",
+      "signs": true
+    },
+    "recipientA": {
+      "address": "REPLACE_WITH_NORMAL_RECIPIENT_PUBLIC_ADDRESS",
+      "signs": false
+    },
+    "recipientB": {
+      "address": "REPLACE_WITH_TEST_RECIPIENT_PUBLIC_ADDRESS",
+      "signs": false
+    }
+  },
+  "note": "공개 주소만 입력. 세 값이 유효하고 서로 다른지 검증한다. 로컬 키와 동일할 필요 없음."
+}
+

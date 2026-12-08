@@ -1,0 +1,59 @@
+{
+  "runId": "90c81eef-70ba-4b46-a85f-a83ee745fe1f",
+  "network": "devnet",
+  "observedAt": "2026-12-08T04:45:46.947Z",
+  "status": "CANCELLED",
+  "walletRequestId": "7b88feba-a42a-4c32-991d-c46c1ce4464b",
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "USER_REJECTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "USER_REJECTED"
+    ],
+    "evidenceIds": []
+  },
+  "signature": null,
+  "events": [
+    {
+      "type": "RUN_STARTED",
+      "at": "2026-12-08T04:44:36.219Z"
+    },
+    {
+      "type": "PROPOSAL_CREATED",
+      "at": "2026-12-08T04:44:36.219Z"
+    },
+    {
+      "type": "POLICY_DECIDED",
+      "at": "2026-12-08T04:44:36.219Z"
+    },
+    {
+      "type": "WALLET_REQUEST_READY",
+      "at": "2026-12-08T04:44:37.050Z"
+    },
+    {
+      "type": "WALLET_REQUEST_STARTED",
+      "at": "2026-12-08T04:44:41.053Z"
+    },
+    {
+      "type": "WALLET_RESULT_REPORTED",
+      "at": "2026-12-08T04:44:46.706Z",
+      "result": {
+        "outcome": "USER_REJECTED",
+        "errorCode": "4001"
+      }
+    },
+    {
+      "type": "RUN_FINISHED",
+      "at": "2026-12-08T04:44:46.706Z"
+    }
+  ],
+  "senderAddress": "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+  "lastApprovedSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+  "checkedSlot": 530706849,
+  "subsequentSenderHistory": []
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "Chrome product UI + separate actual Fastify/SQLite + public Devnet unsigned preparation. Wallet, focus and accountChanged(null) simulated; no real extension.",
+  "at": "2026-12-08T05:01:01.194Z",
+  "runId": "d78e0d7b-5928-4f3c-aeba-82b45b44219a",
+  "walletRequestId": "11e4ca49-3176-4b7c-af07-fdcd275fb8a0",
+  "trace": [
+    {
+      "path": "/api/runs",
+      "status": 201,
+      "runId": "d78e0d7b-5928-4f3c-aeba-82b45b44219a"
+    },
+    {
+      "path": "/api/runs/d78e0d7b-5928-4f3c-aeba-82b45b44219a/wallet-request",
+      "status": 200,
+      "runId": "d78e0d7b-5928-4f3c-aeba-82b45b44219a",
+      "state": "READY"
+    },
+    {
+      "path": "/api/wallet-requests/11e4ca49-3176-4b7c-af07-fdcd275fb8a0/hold",
+      "status": 200,
+      "runId": "d78e0d7b-5928-4f3c-aeba-82b45b44219a",
+      "state": "CONTEXT_HELD"
+    },
+    {
+      "path": "/api/wallet-requests/11e4ca49-3176-4b7c-af07-fdcd275fb8a0/invalidate",
+      "status": 200,
+      "runId": "d78e0d7b-5928-4f3c-aeba-82b45b44219a",
+      "state": "CLOSED"
+    }
+  ],
+  "heldStart": {
+    "status": 409,
+    "code": "WALLET_CONTEXT_HELD"
+  },
+  "stats": {
+    "walletCalls": 0,
+    "connects": 0
+  },
+  "walletEvents": [
+    {
+      "type": "RUN_STARTED"
+    },
+    {
+      "type": "PROPOSAL_CREATED"
+    },
+    {
+      "type": "POLICY_DECIDED"
+    },
+    {
+      "type": "WALLET_REQUEST_READY"
+    },
+    {
+      "type": "WALLET_CONTEXT_HELD"
+    },
+    {
+      "type": "WALLET_REQUEST_INVALIDATED",
+      "reason": "ACCOUNT_CHANGED"
+    },
+    {
+      "type": "VERDICT_UPDATED"
+    },
+    {
+      "type": "RUN_FINISHED",
+      "reason": "WALLET_REQUEST_INVALIDATED"
+    }
+  ],
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "NOT_REQUESTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "WALLET_REQUEST_INVALIDATED",
+      "ACCOUNT_CHANGED"
+    ],
+    "evidenceIds": []
+  }
+}

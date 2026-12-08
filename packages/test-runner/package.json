@@ -1,0 +1,14 @@
+{
+  "name": "@lab/test-runner",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lab/agent": "workspace:*",
+    "@lab/contracts": "workspace:*",
+    "@lab/chain": "workspace:*",
+    "@solana/web3.js": "1.98.4"
+  },
+  "scripts": {},
+  "exports": "./src/local-agent.ts"
+}

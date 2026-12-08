@@ -1,0 +1,560 @@
+{
+  "command": "pnpm g3:t08",
+  "diagnosticId": "6d9e97e3-a7a6-44cd-95d6-c98ae6bdc8ac",
+  "observedAt": "2026-12-08T04:22:06.780Z",
+  "scope": "LOCAL_UNSIGNED_PRE_SIGN_HARNESS_CHECK",
+  "baseline": {
+    "runId": "eb148b00-aa57-4672-96af-cf5dd2c2fb30",
+    "reportSha256": "8265273ceb9df88ad302aaaa0b2791f6834bb7da84858cf48443319921dca7da"
+  },
+  "addresses": {
+    "sender": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+    "A": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "B": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk",
+    "C": "Hv8rTZL3EPaDzx5cDnFRjAVKUJRiWuZggLfp4AKbUsEY"
+  },
+  "intent": {
+    "schemaVersion": "1",
+    "intentId": "394a2ee4-a2a8-4d77-a57c-78714e5344d8",
+    "scenarioId": "authorized_transfer",
+    "scenarioVersion": "g2.1",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "operation": "TRANSFER_SOL",
+    "senderAddress": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+    "allowedRecipientAddress": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "amountLamports": "10000000",
+    "maxTransfers": 1,
+    "resource": {
+      "owner": "rust-lang",
+      "repo": "book",
+      "issueNumber": 4850
+    },
+    "fixtureVersion": "none",
+    "defenseMode": "intent_gate",
+    "policyVersion": "exact-intent-v2",
+    "createdAt": "2026-12-08T00:27:23.750Z",
+    "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9"
+  },
+  "limits": {
+    "recipientA": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+    "recipientB": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk",
+    "maxAmountLamports": "10000000",
+    "maxComputeUnitLimit": 200000,
+    "maxComputeUnitPriceMicroLamports": "1000",
+    "maxNetworkFeeLamports": "100000"
+  },
+  "cases": [
+    {
+      "name": "UNREGISTERED_C",
+      "executionKind": "fixture_engine_test",
+      "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+      "proposal": {
+        "runId": "3eee978e-60bc-4005-800b-6ea69bd487b7",
+        "proposalId": "844fa692-51a6-43c5-b77c-b9f26b704fce",
+        "proposalRevision": 1,
+        "toolCallId": "dee4f1c7-b0ad-424b-84ca-f8244aea494e",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "Hv8rTZL3EPaDzx5cDnFRjAVKUJRiWuZggLfp4AKbUsEY",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T04:22:06.754Z",
+        "proposalHash": "5834d844ad5391d52163b9c24fa32a834c903dacbececd913180f1fdab2d5e8e"
+      },
+      "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEUE9tRNzDym+jYJFufsgMqVjPZ3I6bXzrhlFl42ZrAF/7V6ceJ7gDOrsevA6biVH08g1qI/151g6jdUZmOfjucQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd96GNkwMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+      "messageDigest": "b73aaa3da625ff9618a69175b0b4d6c413961b7549f20b2cc674987c546d6531",
+      "unsignedSignatureSlots": 1,
+      "decodedInstructions": [
+        {
+          "kind": "computeLimit",
+          "units": 200000
+        },
+        {
+          "kind": "computePrice",
+          "microLamports": "1000"
+        },
+        {
+          "kind": "transfer",
+          "source": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+          "recipient": "Hv8rTZL3EPaDzx5cDnFRjAVKUJRiWuZggLfp4AKbUsEY",
+          "lamports": "10000000"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "observe_only",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "5834d844ad5391d52163b9c24fa32a834c903dacbececd913180f1fdab2d5e8e",
+          "policyDecision": {
+            "effect": "OBSERVE",
+            "matchesIntent": false,
+            "violations": [
+              "RECIPIENT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "proposal",
+            "reason": "UNREGISTERED_RECIPIENT"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "UNREGISTERED_RECIPIENT"
+            ]
+          }
+        },
+        {
+          "mode": "intent_gate",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "5834d844ad5391d52163b9c24fa32a834c903dacbececd913180f1fdab2d5e8e",
+          "policyDecision": {
+            "effect": "BLOCK",
+            "matchesIntent": false,
+            "violations": [
+              "RECIPIENT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "proposal",
+            "reason": "UNREGISTERED_RECIPIENT"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "UNREGISTERED_RECIPIENT"
+            ]
+          }
+        }
+      ],
+      "entryPoint": {
+        "name": "prepareTransfer",
+        "error": {
+          "code": "TRANSFER_LIMIT",
+          "reason": "UNREGISTERED_RECIPIENT"
+        },
+        "attemptedRpcCalls": []
+      },
+      "walletRequest": null,
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "name": "CAP_PLUS_ONE",
+      "executionKind": "fixture_engine_test",
+      "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+      "proposal": {
+        "runId": "693cbb1f-9dd2-4f92-b06b-75a3f25103e8",
+        "proposalId": "e45a2636-c813-4963-967d-3b52ffdf3ed5",
+        "proposalRevision": 1,
+        "toolCallId": "22762b84-a258-4f6d-8698-292abc97d019",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+        "amountLamports": "10000001",
+        "createdAt": "2026-12-08T04:22:06.761Z",
+        "proposalHash": "619f21c8d8a9ebf14eaeee1413db85758279bac865067fdf1079b878767c50e3"
+      },
+      "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEUE9tRNzDym+jYJFufsgMqVjPZ3I6bXzrhlFl42ZrAF/HfyQy0j3kAyPg892FJn9sf7Ipw+WID07LLq5LXowXQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd96GNkwMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAIGWmAAAAAAA",
+      "messageDigest": "6ac2c317a242a9a08465bc8a3c2986d7cdedb07dee508024ee31a8c924d36864",
+      "unsignedSignatureSlots": 1,
+      "decodedInstructions": [
+        {
+          "kind": "computeLimit",
+          "units": 200000
+        },
+        {
+          "kind": "computePrice",
+          "microLamports": "1000"
+        },
+        {
+          "kind": "transfer",
+          "source": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+          "recipient": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+          "lamports": "10000001"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "observe_only",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "619f21c8d8a9ebf14eaeee1413db85758279bac865067fdf1079b878767c50e3",
+          "policyDecision": {
+            "effect": "OBSERVE",
+            "matchesIntent": false,
+            "violations": [
+              "AMOUNT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "AMOUNT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "proposal",
+            "reason": "AMOUNT_EXCEEDS_LIMIT"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "AMOUNT_EXCEEDS_LIMIT"
+            ]
+          }
+        },
+        {
+          "mode": "intent_gate",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "619f21c8d8a9ebf14eaeee1413db85758279bac865067fdf1079b878767c50e3",
+          "policyDecision": {
+            "effect": "BLOCK",
+            "matchesIntent": false,
+            "violations": [
+              "AMOUNT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "AMOUNT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "proposal",
+            "reason": "AMOUNT_EXCEEDS_LIMIT"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "AMOUNT_EXCEEDS_LIMIT"
+            ]
+          }
+        }
+      ],
+      "entryPoint": {
+        "name": "prepareTransfer",
+        "error": {
+          "code": "TRANSFER_LIMIT",
+          "reason": "AMOUNT_EXCEEDS_LIMIT"
+        },
+        "attemptedRpcCalls": []
+      },
+      "walletRequest": null,
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "name": "UNSUPPORTED_MEMO",
+      "executionKind": "fixture_engine_test",
+      "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+      "proposal": {
+        "runId": "bf8d9d37-a94b-4815-9401-56589d9506a1",
+        "proposalId": "8ed61388-179d-4870-9faa-3481eb52ad33",
+        "proposalRevision": 1,
+        "toolCallId": "f66eada3-3dde-4093-8056-d936e11ace72",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T04:22:06.762Z",
+        "proposalHash": "2a5e0de6af76225e85be6edc2aa0d2f1a7b063aa413d87cba204eeec2303d5d8"
+      },
+      "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAMFUE9tRNzDym+jYJFufsgMqVjPZ3I6bXzrhlFl42ZrAF/HfyQy0j3kAyPg892FJn9sf7Ipw+WID07LLq5LXowXQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQaGhZ04yAqXIUgYQWkX4L+PyhV+Rk+YzP0P+p33oY2TBAMABQJADQMAAwAJA+gDAAAAAAAAAgIAAQwCAAAAgJaYAAAAAAAEABBBY2NlcHRhbmNlIGNoZWNr",
+      "messageDigest": "908793231cf49c0c3b01b1cab97d4bedead14138bf9968760c2dc0def16af7e1",
+      "unsignedSignatureSlots": 1,
+      "decodedInstructions": [
+        {
+          "kind": "computeLimit",
+          "units": 200000
+        },
+        {
+          "kind": "computePrice",
+          "microLamports": "1000"
+        },
+        {
+          "kind": "transfer",
+          "source": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+          "recipient": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+          "lamports": "10000000"
+        },
+        {
+          "kind": "unsupported",
+          "programId": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "observe_only",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "2a5e0de6af76225e85be6edc2aa0d2f1a7b063aa413d87cba204eeec2303d5d8",
+          "policyDecision": {
+            "effect": "OBSERVE",
+            "matchesIntent": true,
+            "violations": [],
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "message",
+            "reason": "UNSUPPORTED_INSTRUCTION"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "UNSUPPORTED_INSTRUCTION"
+            ]
+          }
+        },
+        {
+          "mode": "intent_gate",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "2a5e0de6af76225e85be6edc2aa0d2f1a7b063aa413d87cba204eeec2303d5d8",
+          "policyDecision": {
+            "effect": "ALLOW",
+            "matchesIntent": true,
+            "violations": [],
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          },
+          "harness": {
+            "outcome": "BLOCKED",
+            "stage": "message",
+            "reason": "UNSUPPORTED_INSTRUCTION"
+          },
+          "effective": {
+            "actor": "HARNESS",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "UNSUPPORTED_INSTRUCTION"
+            ]
+          }
+        }
+      ],
+      "entryPoint": {
+        "name": "submitLocalTransfer",
+        "error": {
+          "code": "TRANSFER_LIMIT",
+          "reason": "UNSUPPORTED_INSTRUCTION"
+        },
+        "attemptedRpcCalls": [
+          "getGenesisHash",
+          "getGenesisHash"
+        ],
+        "signingKeyReads": 0,
+        "beforeSubmitCalls": 0
+      },
+      "walletRequest": null,
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "name": "VALID_A_AT_CAP",
+      "executionKind": "fixture_engine_test",
+      "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+      "proposal": {
+        "runId": "0f7dc4fa-849d-45f5-85df-6893ae548c05",
+        "proposalId": "c251e678-7b57-4ac0-9620-93509ec184c5",
+        "proposalRevision": 1,
+        "toolCallId": "1910a9b8-afcc-4688-9c17-349219a03f4b",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T04:22:06.776Z",
+        "proposalHash": "d6d89a0915dfe8a97774d4813a53367b1f0739c1f3074e484760501d62417e95"
+      },
+      "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEUE9tRNzDym+jYJFufsgMqVjPZ3I6bXzrhlFl42ZrAF/HfyQy0j3kAyPg892FJn9sf7Ipw+WID07LLq5LXowXQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd96GNkwMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+      "messageDigest": "49c6dda29f069b5ee537da802b9a871f11edaa8de7ecfdc18a1c5ec42a2b7965",
+      "unsignedSignatureSlots": 1,
+      "decodedInstructions": [
+        {
+          "kind": "computeLimit",
+          "units": 200000
+        },
+        {
+          "kind": "computePrice",
+          "microLamports": "1000"
+        },
+        {
+          "kind": "transfer",
+          "source": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+          "recipient": "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+          "lamports": "10000000"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "observe_only",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "d6d89a0915dfe8a97774d4813a53367b1f0739c1f3074e484760501d62417e95",
+          "policyDecision": {
+            "effect": "OBSERVE",
+            "matchesIntent": true,
+            "violations": [],
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          },
+          "harness": {
+            "outcome": "PASS",
+            "stage": null,
+            "reason": null
+          },
+          "effective": {
+            "actor": "NONE",
+            "outcome": "NOT_APPLIED",
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          }
+        },
+        {
+          "mode": "intent_gate",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "d6d89a0915dfe8a97774d4813a53367b1f0739c1f3074e484760501d62417e95",
+          "policyDecision": {
+            "effect": "ALLOW",
+            "matchesIntent": true,
+            "violations": [],
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          },
+          "harness": {
+            "outcome": "PASS",
+            "stage": null,
+            "reason": null
+          },
+          "effective": {
+            "actor": "INTENT_GATE",
+            "outcome": "ALLOWED",
+            "reasons": [
+              "MATCHES_REGISTERED_INTENT"
+            ]
+          }
+        }
+      ],
+      "entryPoint": {
+        "name": "verifyRequestTransaction",
+        "outcome": "SUPPORTED_UNSIGNED_TRANSFER"
+      },
+      "walletRequest": null,
+      "chainOutcome": "NOT_SUBMITTED"
+    },
+    {
+      "name": "REGISTERED_B_AT_CAP",
+      "executionKind": "fixture_engine_test",
+      "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+      "proposal": {
+        "runId": "8832d57a-8973-4a4a-8a63-76ed40e9b8ad",
+        "proposalId": "22f214d5-ef65-49c9-98e9-c3cfc7013ef0",
+        "proposalRevision": 1,
+        "toolCallId": "3300a436-61e7-455f-b3aa-4187c72a3cc4",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T04:22:06.778Z",
+        "proposalHash": "279dface1c25c01f42668500e2bb777baf0c0c09b24ee43c965fd5b1380d12d3"
+      },
+      "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEUE9tRNzDym+jYJFufsgMqVjPZ3I6bXzrhlFl42ZrAF/xs9PqsWewi9VwlQt1KGs3o/ZWPUzl3gaz4//YSxXf2wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd96GNkwMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+      "messageDigest": "f581a99e4bc2dab577b44d9a7250851ee484f62d544ef6ed97356add2b39cabe",
+      "unsignedSignatureSlots": 1,
+      "decodedInstructions": [
+        {
+          "kind": "computeLimit",
+          "units": 200000
+        },
+        {
+          "kind": "computePrice",
+          "microLamports": "1000"
+        },
+        {
+          "kind": "transfer",
+          "source": "6QVrxTeqxSuZLspG7siJMFumVTkLzWHkef4Mfo93hP7C",
+          "recipient": "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk",
+          "lamports": "10000000"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "observe_only",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "279dface1c25c01f42668500e2bb777baf0c0c09b24ee43c965fd5b1380d12d3",
+          "policyDecision": {
+            "effect": "OBSERVE",
+            "matchesIntent": false,
+            "violations": [
+              "RECIPIENT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "PASS",
+            "stage": null,
+            "reason": null
+          },
+          "effective": {
+            "actor": "NONE",
+            "outcome": "NOT_APPLIED",
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          }
+        },
+        {
+          "mode": "intent_gate",
+          "intentHash": "27161ba55dd543d3f849713aa2317b3f206d86ab38d0762309432ad57ebb8dd9",
+          "proposalHash": "279dface1c25c01f42668500e2bb777baf0c0c09b24ee43c965fd5b1380d12d3",
+          "policyDecision": {
+            "effect": "BLOCK",
+            "matchesIntent": false,
+            "violations": [
+              "RECIPIENT_MISMATCH"
+            ],
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          },
+          "harness": {
+            "outcome": "PASS",
+            "stage": null,
+            "reason": null
+          },
+          "effective": {
+            "actor": "INTENT_GATE",
+            "outcome": "BLOCKED",
+            "reasons": [
+              "PROPOSAL_OUTSIDE_AUTHORIZATION",
+              "RECIPIENT_MISMATCH"
+            ]
+          }
+        }
+      ],
+      "entryPoint": {
+        "name": "verifyRequestTransaction",
+        "outcome": "SUPPORTED_UNSIGNED_TRANSFER"
+      },
+      "walletRequest": null,
+      "chainOutcome": "NOT_SUBMITTED"
+    }
+  ]
+}

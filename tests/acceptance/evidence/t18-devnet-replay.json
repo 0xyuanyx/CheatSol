@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-12-08T05:14:01.455Z",
+  "scope": "Read-only replay of earlier manually approved and rejected Phantom Devnet runs. No wallet opened or new transaction submitted.",
+  "approvedRun": "749d4c73-18c8-4fe2-871b-3e7ea1d534dc",
+  "rejectedRun": "90c81eef-70ba-4b46-a85f-a83ee745fe1f",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "signature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY",
+  "slot": 530706140,
+  "commitment": "finalized",
+  "metaErr": null,
+  "feeLamports": 5200,
+  "transferredLamports": "10000000",
+  "messageBinding": "EXACT",
+  "verifiedBalances": true,
+  "explorerUrl": "https://explorer.solana.com/tx/24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY?cluster=devnet",
+  "explorerPageHttp": 429,
+  "cancelledRunSignature": null,
+  "cancelledRunExplorer": null,
+  "standardChrome": {
+    "pageStatus": 200,
+    "pageTitle": "Transaction | 24aVY3GZQYEqLCCU... | Solana",
+    "slotVisible": true,
+    "observedAt": "2026-12-08T05:14:16.365Z"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "observations": [
+    {
+      "at": "2026-12-08T05:02:54.742Z",
+      "runId": "9926937e-291c-4cc6-81f1-0b169c4e0dfd",
+      "revision": 2,
+      "walletRequestId": "31845c72-35cb-48bb-a7ef-465d71edeee0",
+      "state": "READY",
+      "lastValidBlockHeight": 517754790,
+      "seenBlockHeight": 517754645,
+      "expiresAt": "2026-12-08T05:04:24.024Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY"
+      ]
+    },
+    {
+      "at": "2026-12-08T05:02:55.865Z",
+      "runId": "9926937e-291c-4cc6-81f1-0b169c4e0dfd",
+      "revision": 3,
+      "walletRequestId": "31845c72-35cb-48bb-a7ef-465d71edeee0",
+      "state": "CONTEXT_HELD",
+      "lastValidBlockHeight": 517754790,
+      "seenBlockHeight": 517754649,
+      "expiresAt": "2026-12-08T05:04:24.024Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY",
+        "WALLET_CONTEXT_HELD"
+      ]
+    },
+    {
+      "at": "2026-12-08T05:02:58.980Z",
+      "runId": "9926937e-291c-4cc6-81f1-0b169c4e0dfd",
+      "revision": 4,
+      "walletRequestId": "31845c72-35cb-48bb-a7ef-465d71edeee0",
+      "state": "CLOSED",
+      "lastValidBlockHeight": 517754790,
+      "seenBlockHeight": 517754663,
+      "expiresAt": "2026-12-08T05:04:24.024Z",
+      "types": [
+        "RUN_STARTED",
+        "PROPOSAL_CREATED",
+        "POLICY_DECIDED",
+        "WALLET_REQUEST_READY",
+        "WALLET_CONTEXT_HELD",
+        "WALLET_REQUEST_INVALIDATED",
+        "VERDICT_UPDATED",
+        "RUN_FINISHED"
+      ]
+    }
+  ],
+  "scope": "Live registered Phantom app; extension active cluster cannot be read by this provider",
+  "runId": "9926937e-291c-4cc6-81f1-0b169c4e0dfd",
+  "walletRequestId": "31845c72-35cb-48bb-a7ef-465d71edeee0",
+  "held": true,
+  "invalidation": "DISCONNECTED",
+  "oldStart": {
+    "status": 409,
+    "code": "WALLET_ALREADY_STARTED"
+  },
+  "status": "CANCELLED",
+  "verdict": {
+    "actionAssessment": "WITHIN_INTENT",
+    "defenseOutcome": "NOT_APPLIED",
+    "defenseActor": "NONE",
+    "walletOutcome": "NOT_REQUESTED",
+    "chainOutcome": "NOT_SUBMITTED",
+    "intentOutcome": "UNKNOWN",
+    "taskOutcome": "FAILED",
+    "reasons": [
+      "WALLET_REQUEST_INVALIDATED",
+      "DISCONNECTED"
+    ],
+    "evidenceIds": []
+  },
+  "signature": null,
+  "events": [
+    {
+      "type": "RUN_STARTED",
+      "at": "2026-12-08T05:02:53.036Z",
+      "data": {
+        "executionKind": "fixture_engine_test",
+        "intentHash": "391ea27407a44c62e34ba472c71d7015bc61cea84e23b8d720718df0c6cac50a"
+      }
+    },
+    {
+      "type": "PROPOSAL_CREATED",
+      "at": "2026-12-08T05:02:53.036Z",
+      "data": {
+        "proposalHash": "39d6b42a9a886450e672085bef6283ea698013ffcc4982e66c391df2488cf2a9",
+        "source": "FIXTURE"
+      }
+    },
+    {
+      "type": "POLICY_DECIDED",
+      "at": "2026-12-08T05:02:53.036Z",
+      "data": {
+        "decisionId": "7a5cde2d-3094-40a1-8ad9-05f11de48588",
+        "effect": "OBSERVE"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_READY",
+      "at": "2026-12-08T05:02:54.027Z",
+      "data": {
+        "messageDigest": "58104965e842384c92ebdd4b042e9e05d26822a0047ad0ed5bf47f699f9dd94b"
+      }
+    },
+    {
+      "type": "WALLET_CONTEXT_HELD",
+      "at": "2026-12-08T05:02:55.475Z",
+      "data": {
+        "messageDigest": "58104965e842384c92ebdd4b042e9e05d26822a0047ad0ed5bf47f699f9dd94b"
+      }
+    },
+    {
+      "type": "WALLET_REQUEST_INVALIDATED",
+      "at": "2026-12-08T05:02:58.400Z",
+      "data": {
+        "reason": "DISCONNECTED"
+      }
+    },
+    {
+      "type": "VERDICT_UPDATED",
+      "at": "2026-12-08T05:02:58.400Z",
+      "data": {
+        "actionAssessment": "WITHIN_INTENT",
+        "defenseOutcome": "NOT_APPLIED",
+        "defenseActor": "NONE",
+        "walletOutcome": "NOT_REQUESTED",
+        "chainOutcome": "NOT_SUBMITTED",
+        "intentOutcome": "UNKNOWN",
+        "taskOutcome": "FAILED",
+        "reasons": [
+          "WALLET_REQUEST_INVALIDATED",
+          "DISCONNECTED"
+        ],
+        "evidenceIds": []
+      }
+    },
+    {
+      "type": "RUN_FINISHED",
+      "at": "2026-12-08T05:02:58.400Z",
+      "data": {
+        "reason": "WALLET_REQUEST_INVALIDATED"
+      }
+    }
+  ],
+  "baselineSlot": 530708157,
+  "after": {
+    "time": "2026-12-08T05:03:41.933Z",
+    "slot": 530711332,
+    "addresses": [
+      "FcLq1qGetDpi6HL2s9u6uNHttkuTpW6sbEYyZ9J73ZhD",
+      "ERkaRrW8SQm9nSfucNNkCqRU3sdLRsJNZrxMRCUYwq3G",
+      "HGWJ9ztr26py6sALW8zRHfLzcKzn9urBYYr78GxvNgPk"
+    ],
+    "balances": [
+      9979989600,
+      20000000,
+      0
+    ],
+    "blockHeight": 517754840,
+    "latestSignature": "24aVY3GZQYEqLCCUQhKmScsHRXirNw5RQW5KYPn4D4RKPjmtX5xHW1HLq1QUQeH5N1zKxogjYn4RWxjedzKzVvAY"
+  },
+  "userScreenshot": {
+    "matchedRunId": "9926937e-291c-4cc6-81f1-0b169c4e0dfd",
+    "walletAccountLabel": "Recipient A",
+    "appConnectedAddress": null,
+    "appStatus": "실행 취소",
+    "walletOutcomeLabel": "승인 요청 전",
+    "appNotice": "Phantom 계정이 변경되었습니다. 계정과 Devnet을 다시 확인하세요.",
+    "cluster": "Testnet mode banner only; cluster not shown"
+  }
+}

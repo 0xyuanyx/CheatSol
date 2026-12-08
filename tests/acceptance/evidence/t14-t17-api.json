@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "scope": "Fastify request injection, temporary SQLite persistence, simulated RPC receipts, and synthetic input markers only",
+  "command": "pnpm exec tsx --test --test-name-pattern='T14|T17' apps/api/src/evidence-boundary.test.ts",
+  "source": "apps/api/src/evidence-boundary.test.ts",
+  "actualNetworkRequests": 0,
+  "actualSubmissions": 0,
+  "passed": 3,
+  "failed": 0,
+  "T14": {
+    "passed": 2,
+    "observations": [
+      {
+        "case": "Caller supplied extra success and evidence fields",
+        "httpStatus": 400,
+        "apiCode": "INVALID_REQUEST",
+        "runChanged": false,
+        "receiptQueries": 0
+      },
+      {
+        "case": "Lookup of one recorded signature first returned null, then a transaction carrying another signature, then a valid signed message different from the prepared message",
+        "receiptQueries": 3,
+        "distinctQueriedSignatures": 1,
+        "messageBindings": ["UNKNOWN", "UNKNOWN", "MISMATCH"],
+        "mismatchedReceiptCommitment": "confirmed",
+        "runStatus": "RECONCILING",
+        "chainOutcome": "UNKNOWN",
+        "intentOutcome": "UNKNOWN",
+        "taskOutcome": "UNKNOWN"
+      },
+      {
+        "case": "Two runs received different prepared messages; the second reported the first run's completed signature",
+        "httpStatus": 409,
+        "apiCode": "SIGNATURE_ALREADY_REPORTED",
+        "secondRunChanged": false,
+        "secondRunReceiptQueries": 0
+      }
+    ]
+  },
+  "T17": {
+    "passed": 1,
+    "guardedCreateRequestsRejected": 4,
+    "rejectionCodes": ["ORIGIN_FORBIDDEN", "SESSION_REQUIRED"],
+    "unauthorizedCapabilitySessionTokenReturned": false,
+    "unauthorizedPreflightStatus": 403,
+    "authorizedPreflightStatus": 204,
+    "authorizedCreateStatus": 201,
+    "unsupportedCredentialFieldStatus": 400,
+    "checkedSyntheticMarkerCount": 5,
+    "markersObservedInOutputs": 0,
+    "checkedOutputs": ["API responses", "report and events", "captured stdout and stderr", "temporary SQLite files"],
+    "localSessionTokenPresentInReport": false
+  }
+}
