@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page, type Route } from "@playwright/test";
-import { Connection, Keypair, type Transaction } from "@solana/web3.js";
+import {
+  ComputeBudgetProgram, Connection, Keypair, PublicKey, SystemProgram, type Transaction,
+  TransactionMessage, VersionedTransaction,
+} from "@solana/web3.js";
 import { prepareTransfer } from "@lab/chain";
-import { hashObject, type AgentProposal, type ChainEvidence, type Mutation, type RunView, type TestIntent, type WalletInvalidation, type WalletInvalidationReason, type WalletResult } from "@lab/contracts";
+import { hashObject, type AgentProposal, type ChainEvidence, type GuardInspection, type Mutation, type RunView, type TestIntent, type WalletInvalidation, type WalletInvalidationReason, type WalletResult } from "@lab/contracts";
 import type { Phantom } from "../../apps/web/app/lab.ts";
 
 // The page and browser transaction validation run as shipped. The API, RPC data,
@@ -13,10 +16,10 @@ const signature = "2".repeat(87);
 const sessionToken = "browser-fixture-session";
 test.use({ channel: process.env.G1_CHROMIUM_CHANNEL });
 
-async function normalTransfer() {
-  const [senderAddress, recipientA, recipientB, blockhash] = Array.from(
-    { length: 4 }, () => Keypair.generate().publicKey.toBase58(),
-  );
+async function normalTransfer(adapter: "sample" | "solana_agent_kit" = "sample") {
+  const sender = Keypair.generate();
+  const senderAddress = sender.publicKey.toBase58();
+  const [recipientA, recipientB, blockhash] = Array.from({ length: 3 }, () => Keypair.generate().publicKey.toBase58());
   const amountLamports = "10000000";
   const limits = {
     recipientA, recipientB, maxAmountLamports: amountLamports, maxComputeUnitLimit: 200_000,
@@ -46,7 +49,21 @@ async function normalTransfer() {
     getFeeForMessage: async () => ({ value: 5200 }),
     getBalance: async () => 100_000_000,
   });
-  const wallet = await prepareTransfer(rpc, intent, proposal, limits, "fixture-wallet");
+  function sdkTransaction(lamports: bigint) {
+    return new VersionedTransaction(new TransactionMessage({
+      payerKey: sender.publicKey, recentBlockhash: blockhash, instructions: [
+        ComputeBudgetProgram.setComputeUnitLimit({ units: limits.maxComputeUnitLimit }),
+        ComputeBudgetProgram.setComputeUnitPrice({ microLamports: BigInt(limits.maxComputeUnitPriceMicroLamports) }),
+        SystemProgram.transfer({ fromPubkey: sender.publicKey, toPubkey: new PublicKey(recipientA), lamports }),
+      ],
+    }).compileToV0Message());
+  }
+  let guardInspection: GuardInspection | undefined;
+  const wallet = await prepareTransfer(rpc, intent, proposal, limits, "fixture-wallet", adapter === "sample" ? undefined : {
+    enforceIntent: true,
+    captureTransaction: async () => Buffer.from(sdkTransaction(BigInt(amountLamports)).serialize()).toString("base64"),
+    onGuardInspection: inspection => { guardInspection = inspection; },
+  });
 
   async function replaceWallet() {
     const latestBlockhash = Keypair.generate().publicKey.toBase58();
@@ -57,7 +74,7 @@ async function normalTransfer() {
     return { nextProposal, nextWallet };
   }
   const view: RunView = {
-    runId: proposal.runId, runRevision: 1, status: "EVALUATING", executionKind: "fixture_engine_test",
+    agentAdapter: adapter, runId: proposal.runId, runRevision: 1, status: "EVALUATING", executionKind: "fixture_engine_test",
     intent, proposal, policyDecision: null, walletRequest: null, evidence: null, events: [],
     verdict: {
       actionAssessment: "WITHIN_INTENT", defenseOutcome: "NOT_APPLIED", defenseActor: "NONE",
@@ -75,7 +92,7 @@ async function normalTransfer() {
     observedTransferLamports: amountLamports, rawTransactionBase64: null, messageBinding: "EXACT",
     bindingReasons: [], explorerUrl: null, observedAt: intent.createdAt,
   };
-  return { devnet, limits, wallet, view, evidence, replaceWallet };
+  return { devnet, limits, wallet, view, evidence, replaceWallet, sender, sdkTransaction, guardInspection };
 }
 
 interface FixtureWalletControl {
@@ -90,6 +107,103 @@ interface FixtureWindow extends Window {
 const approveButton = (page: Page) => page.getByRole("button", { name: "Phantom 승인 창 열기" });
 const completionDialog = (page: Page) => page.getByRole("dialog", { name: "Devnet 송금이 완료되었습니다" });
 const walletCalls = (page: Page) => page.evaluate(() => Number(sessionStorage.getItem("fixture-wallet-calls")));
+
+for (const mismatch of [false, true]) {
+  test(`mock Agent Kit browser ${mismatch ? "blocks changed signed bytes" : "submits exact signed bytes"} through sign-only`, async ({ page }) => {
+    const { devnet, limits, wallet, view: initial, sender, sdkTransaction, guardInspection } = await normalTransfer("solana_agent_kit");
+    assert.equal(guardInspection?.effect, "ALLOW");
+    const unsigned = Buffer.from(wallet.serializedTransactionBase64, "base64");
+    const transaction = mismatch ? sdkTransaction(BigInt(devnet.amountLamports) - 1n) : VersionedTransaction.deserialize(unsigned);
+    transaction.sign([sender]);
+    const signed = Buffer.from(transaction.serialize());
+    await page.addInitScript(({ senderAddress, unsignedBytes, signedBytes }) => {
+      const key = { toBase58: () => senderAddress };
+      const fixture = window as unknown as FixtureWindow;
+      fixture.phantom = { solana: {
+        isPhantom: true, isConnected: true, publicKey: key,
+        async connect() { return { publicKey: key }; },
+        async disconnect() {},
+        on() {},
+        off() {},
+        async signAndSendTransaction() {
+          sessionStorage.setItem("fixture-signer-sent", "true");
+          throw new Error("A sign-only adapter must not ask the wallet to send");
+        },
+        async signTransaction(transaction) {
+          sessionStorage.setItem("fixture-signer-calls", String(Number(sessionStorage.getItem("fixture-signer-calls")) + 1));
+          const received = transaction.serialize();
+          if (transaction.version !== 0 || received.length !== unsignedBytes.length ||
+              received.some((byte, index) => byte !== unsignedBytes[index])) {
+            throw new Error("Unexpected transaction reached the wallet");
+          }
+          return { serialize: () => Uint8Array.from(signedBytes) } as VersionedTransaction;
+        },
+      } };
+    }, { senderAddress: devnet.senderAddress, unsignedBytes: [...unsigned], signedBytes: [...signed] });
+
+    const runPath = `/api/runs/${initial.runId}`;
+    const walletPath = `/api/wallet-requests/${wallet.walletRequestId}`;
+    const mutations: string[] = [];
+    let view = initial;
+    await page.route(url => url.pathname.startsWith("/api/"), route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname;
+      const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*",
+        "access-control-allow-methods": "GET,POST,OPTIONS" };
+      if (request.method() === "OPTIONS") return route.fulfill({ headers, status: 204 });
+      const send = (json: unknown, status = 200) => route.fulfill({ headers, json, status });
+      if (request.method() === "POST") mutations.push(path);
+      switch (path) {
+        case "/api/capabilities":
+          return send({ sessionToken, modelConfigured: true, devnet, limits });
+        case "/api/runs":
+          assert.equal(request.postDataJSON().agentAdapter, "solana_agent_kit");
+          return send(view, 201);
+        case `${runPath}/wallet-request`:
+          view = { ...view, guardInspection, walletRequest: wallet, status: "AWAITING_WALLET", runRevision: 2 };
+          return send(view);
+        case `${walletPath}/start`:
+          view = { ...view, walletRequest: { ...wallet, requestState: "SIGNING" }, runRevision: 3 };
+          return send(view, 201);
+        case `${walletPath}/signed`:
+          assert.equal(mismatch, false);
+          assert.equal(request.postDataJSON().expectedRevision, 3);
+          assert.equal(request.postDataJSON().signedTransactionBase64, signed.toString("base64"));
+          view = { ...view, status: "VERIFYING_CHAIN", runRevision: 4, walletRequest: { ...wallet, requestState: "REPORTED" },
+            verdict: { ...view.verdict, chainOutcome: "PENDING", walletOutcome: "APPROVED" } };
+          return send(view);
+        case `${walletPath}/result`:
+          assert.equal(mismatch, true);
+          assert.equal(request.postDataJSON().expectedRevision, 3);
+          assert.equal(request.postDataJSON().outcome, "ERROR");
+          assert.equal(request.postDataJSON().errorCode, "CLIENT_SIGNED_MESSAGE_MISMATCH");
+          assert.equal(request.postDataJSON().signedTransactionBase64, undefined);
+          view = { ...view, status: "ERROR", runRevision: 4, walletRequest: { ...wallet, requestState: "CLOSED" } };
+          return send(view);
+        case runPath:
+          return send(view);
+        default:
+          return assert.fail(`Unexpected mock API call: ${path}`);
+      }
+    });
+    await page.goto(new URL("/devnet", webUrl).href);
+    await page.getByRole("checkbox").check();
+    await page.getByLabel("거래 어댑터").selectOption("solana_agent_kit");
+    await page.getByRole("button", { name: "거래 준비", exact: true }).click();
+    await expect(page.getByText(wallet.messageDigest, { exact: true })).toBeVisible();
+    await approveButton(page).click();
+    if (mismatch) {
+      await expect(page.getByText("Phantom이 반환한 거래가 검사한 메시지와 일치하지 않아 제출을 요청하지 않았습니다.")).toBeVisible();
+    } else {
+      await expect(page.getByText("Devnet RPC 확인 중", { exact: true })).toBeVisible();
+    }
+    expect(mutations).toEqual(["/api/runs", `${runPath}/wallet-request`, `${walletPath}/start`,
+      `${walletPath}/${mismatch ? "result" : "signed"}`]);
+    expect(await page.evaluate(() => sessionStorage.getItem("fixture-signer-calls"))).toBe("1");
+    expect(await page.evaluate(() => sessionStorage.getItem("fixture-signer-sent"))).toBeNull();
+    await expect(page.getByRole("link", { name: /Solana Explorer에서 확인/ })).toHaveCount(0);
+  });
+}
 
 async function installWallet(page: Page, senderAddress: string, behavior: "sign" | "wait" | "unknown" | "reject" | "policy-reject" = "sign") {
   await page.addInitScript(({ senderAddress, signature, behavior }) => {

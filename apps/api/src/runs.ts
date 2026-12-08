@@ -21,6 +21,8 @@ function record(view: RunView, type: string, data: Record<string, unknown> = {})
   return eventId;
 }
 
+export { record as recordWalletEvent };
+
 function nextRevision(run: SavedRun): SavedRun {
   const next = structuredClone(run);
   next.view.runRevision++;

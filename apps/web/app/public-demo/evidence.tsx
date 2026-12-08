@@ -122,7 +122,7 @@ export function RecordedComparison() {
     <header className="page-intro">
       <p className="scope">공개 데모 · 저장된 실행</p>
       <h1>서명 전 정책이 송금 결과를 바꾸는 과정</h1>
-      <p className="lead">저장된 Solana 시험에서 승인 조건, 송금 제안, 실제 잔액 변화를 비교하세요. 이 페이지는 읽기 전용이며 지갑 연결, Devnet SOL, 모델 키가 필요 없습니다.</p>
+      <p className="lead">기본 샘플의 저장된 Solana 시험에서 승인 조건, 송금 제안, 실제 잔액 변화를 비교하세요. 이 페이지는 읽기 전용이며 지갑 연결, Devnet SOL, 모델 키가 필요 없습니다.</p>
     </header>
     <section className="workspace-card" aria-labelledby="stored-policy">
       <div className="section-heading">
@@ -191,7 +191,7 @@ export function RecordedDevnet() {
     <header className="page-intro">
       <p className="scope">공개 데모 · 저장된 Devnet 실행</p>
       <h1>Phantom 수동 승인 거래 영수증</h1>
-      <p className="lead">당시 사용자가 Phantom에서 정상 송금을 승인했습니다. 아래는 이후 Devnet RPC에서 독립 확인한 저장 영수증입니다.</p>
+      <p className="lead">당시 사용자가 Phantom에서 기본 샘플의 정상 송금을 승인했습니다. 아래는 이후 Devnet RPC에서 독립 확인한 저장 영수증입니다.</p>
     </header>
     <section className="workspace-card" aria-labelledby="devnet-proof">
       <div className="section-heading">

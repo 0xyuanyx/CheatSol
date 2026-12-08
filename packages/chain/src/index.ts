@@ -145,6 +145,8 @@ export async function prepareTransfer(
   }
   if ((options?.captureTransaction && inspected.decoded.version !== 0) ||
       (!options?.captureTransaction && inspected.decoded.version !== "legacy")) {
+    options?.onGuardInspection?.({ effect: "BLOCK", messageDigest: await sha256(inspected.message),
+      checks: [{ name: "format", passed: false, detail: "Transaction version does not match its adapter" }] });
     throw new ChainError("TRANSFER_LIMIT", "Transaction version does not match its adapter");
   }
   const messageDigest = await sha256(inspected.message);

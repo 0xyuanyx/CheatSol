@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { verifyPrepared } from "@lab/chain/browser";
 import type {
-  Capabilities, CreateRun, Mutation, RunView, WalletInvalidation, WalletInvalidationReason, WalletRequest, WalletResult,
+  AgentAdapterId, Capabilities, CreateRun, Mutation, RunView, SignedWalletSubmission, WalletInvalidation,
+  WalletInvalidationReason, WalletRequest, WalletResult,
 } from "@lab/contracts";
 import {
-  ApiError, api, assertNormalRun, connectedAddress, errorText, formatSol, getPhantom,
+  adapterId, adapterLabels, ApiError, api, assertNormalRun, connectedAddress, errorText, formatSol, getPhantom,
   readStored, runConfirmation, signaturePattern, storageKeys, store, walletFailure,
 } from "../lab";
 import { Detail, RunResult } from "../run-result";
 import { CompletionDialog } from "./completion-dialog";
+import { encodeMatchingSignedMessage, guardAllowsRequest } from "./guarded-wallet";
 
 const walletPath = (request: WalletRequest) => `/api/wallet-requests/${encodeURIComponent(request.walletRequestId)}`;
 const runPath = (runId: string) => `/api/runs/${encodeURIComponent(runId)}`;
@@ -21,6 +23,7 @@ const mutation = (run: RunView): Mutation => ({
 
 type WalletStart = { walletRequestId: string; body: Mutation };
 type PendingInvalidation = { walletRequestId: string; body: WalletInvalidation };
+type PendingWalletResult = WalletResult | SignedWalletSubmission;
 
 const contextNotices: Record<WalletInvalidationReason, string> = {
   ACCOUNT_CHANGED: "Phantom 계정이 변경되었습니다. 계정과 Devnet을 다시 확인하세요.",
@@ -48,7 +51,8 @@ export default function Page() {
   const [invalidated, setInvalidated] = useState<string | null>(null);
   const [heldRequestId, setHeldRequestId] = useState<string | null>(null);
   const [expiredRequestId, setExpiredRequestId] = useState<string | null>(null);
-  const [outbox, setOutbox] = useState<WalletResult | null>(null);
+  const [outbox, setOutbox] = useState<PendingWalletResult | null>(null);
+  const [selectedAdapter, setSelectedAdapter] = useState<AgentAdapterId>("sample");
   const [busy, setBusy] = useState<string | null>(null);
   const [walletPending, setWalletPending] = useState(false);
   const [longWait, setLongWait] = useState(false);
@@ -56,11 +60,13 @@ export default function Page() {
   const [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [completionOpen, setCompletionOpen] = useState(false);
+  const [signOnlySupported, setSignOnlySupported] = useState(false);
+  const [draftAdapter, setDraftAdapter] = useState<AgentAdapterId | null>(null);
 
   const current = useRef<RunView | null>(null);
   const runIdRef = useRef<string | null>(null);
   const announcedRunId = useRef<string | null>(null);
-  const resultRef = useRef<WalletResult | null>(null);
+  const resultRef = useRef<PendingWalletResult | null>(null);
   const tokenRef = useRef("");
   const actionRef = useRef(false);
   const pendingCheckRef = useRef(false);
@@ -89,15 +95,17 @@ export default function Page() {
     }
   }
 
-  async function withSession<T>(path: string, body?: object) {
+  async function withSession<T>(path: string, body?: object, preflight?: () => void) {
     if (!tokenRef.current) throw new Error("로컬 API 연결을 먼저 확인하세요.");
     try {
+      preflight?.();
       return await api<T>(path, tokenRef.current, body);
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 401) throw error;
       const { data } = await api<Capabilities>("/api/capabilities");
       tokenRef.current = data.sessionToken;
       setCapabilities(data);
+      preflight?.();
       return await api<T>(path, data.sessionToken, body);
     }
   }
@@ -124,6 +132,8 @@ export default function Page() {
   }
 
   async function load() {
+    const savedDraft = readStored<CreateRun>(storageKeys.draft);
+    setDraftAdapter(savedDraft ? adapterId(savedDraft.agentAdapter) : null);
     const { data } = await api<Capabilities>("/api/capabilities");
     tokenRef.current = data.sessionToken;
     setCapabilities(data);
@@ -261,6 +271,9 @@ export default function Page() {
     revokedEpoch.current = epoch.current;
     setNotice(contextNotices[reason]);
     const active = current.current;
+    if (active && resultRef.current && "signedTransactionBase64" in resultRef.current) {
+      saveResult(active.runId, null);
+    }
     const request = active?.walletRequest;
     if (active && isUnsigned(request)) {
       invalidateUnsigned(active, reason);
@@ -272,6 +285,7 @@ export default function Page() {
   useEffect(() => {
     const provider = getPhantom();
     setProviderFound(Boolean(provider));
+    setSignOnlySupported(typeof provider?.signTransaction === "function");
     if (!provider) return;
     setAddress(connectedAddress(provider));
 
@@ -402,15 +416,20 @@ export default function Page() {
   }
 
   async function create() {
-    const { signer, config } = requireAccount();
+    const { signer, config, provider } = requireAccount();
     const { recipientA, recipientB, amountLamports } = config.devnet;
     const saved = readStored<CreateRun>(storageKeys.draft);
     if (saved && (saved.senderAddress !== signer || saved.recipientA !== recipientA ||
         saved.recipientB !== recipientB || saved.amountLamports !== amountLamports)) {
       throw new Error("저장된 실행과 현재 등록 정보가 다릅니다. 이전 공개 설정으로 요청을 확인하세요.");
     }
+    const adapter = saved ? adapterId(saved.agentAdapter) : selectedAdapter;
+    if (adapter === "solana_agent_kit" && typeof provider.signTransaction !== "function") {
+      throw new Error("Solana Agent Kit 시험에는 단독 서명을 지원하는 Phantom 브라우저 확장이 필요합니다.");
+    }
     const body = saved ?? {
       clientRequestId: crypto.randomUUID(),
+      agentAdapter: adapter,
       scenarioId: "authorized_transfer",
       network: "devnet",
       signerMode: "phantom_manual",
@@ -424,28 +443,34 @@ export default function Page() {
       repeats: 1,
     } satisfies CreateRun;
     store(storageKeys.draft, body);
+    setDraftAdapter(adapter);
     const { data } = await withSession<RunView>("/api/runs", body);
     store(storageKeys.run, data.runId);
     store(storageKeys.draft, null);
+    setDraftAdapter(null);
     loadRun(data.runId);
     accept(data);
     if (data.status === "EVALUATING" && data.proposal) await prepare(data);
   }
 
-  function saveResult(runId: string, result: WalletResult | null) {
+  function saveResult(runId: string, result: PendingWalletResult | null) {
     resultRef.current = result;
     setOutbox(result);
     try {
-      store(storageKeys.result(runId), result);
+      // Unsubmitted signed bytes authorize a transfer, so retain them only in this tab's memory.
+      store(storageKeys.result(runId), result && "signedTransactionBase64" in result ? null : result);
     } catch {
       setNotice("지갑 결과를 브라우저에 저장하지 못했습니다. 이 탭을 유지하고 기존 거래를 확인하세요.");
     }
   }
 
-  async function report(runId: string, result: WalletResult) {
-    const path = `/api/wallet-requests/${encodeURIComponent(result.walletRequestId)}/result`;
+  async function report(runId: string, result: PendingWalletResult) {
+    const signed = "signedTransactionBase64" in result;
+    const path = `/api/wallet-requests/${encodeURIComponent(result.walletRequestId)}/${signed ? "signed" : "result"}`;
+    const capturedEpoch = epoch.current;
+    const preflight = signed ? () => { requireAccount(capturedEpoch); } : undefined;
     try {
-      const { data } = await withSession<RunView>(path, result);
+      const { data } = await withSession<RunView>(path, result, preflight);
       accept(data);
     } catch (error) {
       if (!(error instanceof ApiError) || error.code !== "STALE_REVISION") throw error;
@@ -454,9 +479,13 @@ export default function Page() {
       if (!request || request.walletRequestId !== result.walletRequestId ||
           request.proposalRevision !== result.proposalRevision || !resultCanBeReported(request) ||
           latest.runRevision <= result.expectedRevision) throw error;
+      if (signed) {
+        requireAccount(capturedEpoch);
+        if (resultRef.current !== result || !guardAllowsRequest(latest, request)) throw error;
+      }
       const retry = { ...result, ...mutation(latest) };
       saveResult(runId, retry);
-      const { data } = await withSession<RunView>(path, retry);
+      const { data } = await withSession<RunView>(path, retry, preflight);
       accept(data);
     }
     saveResult(runId, null);
@@ -474,7 +503,14 @@ export default function Page() {
     }
     // Confirm both the original request and current registered transfer before claiming the grant.
     const proposal = assertNormalRun(view, config.devnet);
-    const transaction = await verifyPrepared(request, view.intent, proposal, config.limits, signer).catch(() => {
+    const adapter = adapterId(view.agentAdapter);
+    const signOnly = typeof provider.signTransaction === "function" ? provider.signTransaction.bind(provider) : undefined;
+    if (adapter === "solana_agent_kit" && (!signOnly || !guardAllowsRequest(view, request))) {
+      throw new Error("단독 서명 지원과 준비된 거래의 Guard 검사 기록을 확인하세요.");
+    }
+    const transaction = await (adapter === "solana_agent_kit"
+      ? verifyPrepared(request, view.intent, proposal, config.limits, signer, "sdk_v0")
+      : verifyPrepared(request, view.intent, proposal, config.limits, signer)).catch(() => {
       throw new Error("준비된 거래가 송금 조건과 일치하지 않거나 만료되었습니다. 거래 준비 상태를 갱신하세요.");
     });
     requireAccount(capturedEpoch);
@@ -492,6 +528,10 @@ export default function Page() {
       throw error;
     });
     accept(start.data);
+    if (start.data.guardInspection?.effect === "BLOCK") {
+      setNotice("서명 직전 Guard 재검사를 통과하지 못했습니다. 실행 결과에서 사유를 확인하세요.");
+      return;
+    }
     if (start.status !== 201) {
       await refresh(view.runId).catch(() => {});
       setNotice("이미 시작한 지갑 요청입니다. 기존 거래 상태를 확인하세요.");
@@ -500,9 +540,12 @@ export default function Page() {
 
     const granted = start.data.walletRequest;
     let fields: Pick<WalletResult, "outcome" | "signature" | "errorCode">;
+    let signedTransactionBase64: string | undefined;
     if (!granted || granted.requestState !== "SIGNING" || granted.walletRequestId !== request.walletRequestId ||
         start.data.runId !== view.runId || granted.proposalRevision !== request.proposalRevision ||
         granted.messageDigest !== request.messageDigest ||
+        adapterId(start.data.agentAdapter) !== adapter ||
+        (adapter === "solana_agent_kit" && !guardAllowsRequest(start.data, granted)) ||
         granted.serializedTransactionBase64 !== request.serializedTransactionBase64) {
       fields = { outcome: "ERROR", errorCode: "CLIENT_PRECONDITION" };
     } else {
@@ -520,26 +563,57 @@ export default function Page() {
         setLongWait(false);
         const timer = window.setTimeout(() => setLongWait(true), 45_000);
         try {
-          const response = await provider.signAndSendTransaction(transaction);
-          if (typeof response?.signature === "string" && signaturePattern.test(response.signature)) {
-            fields = { outcome: "SIGNATURE_RETURNED", signature: response.signature };
+          if (adapter === "solana_agent_kit") {
+            if (!signOnly || !("message" in transaction)) throw new Error("Phantom signTransaction unavailable");
+            const signed = await signOnly(transaction);
+            let encoded: string | undefined;
+            try {
+              encoded = await encodeMatchingSignedMessage(signed, request.messageDigest);
+            } catch {
+              fields = { outcome: "ERROR", errorCode: "CLIENT_SIGNED_MESSAGE_MISMATCH" };
+            }
+            if (encoded) {
+              try {
+                const latest = requireAccount(capturedEpoch);
+                if (latest.provider !== provider || latest.signer !== signer || Date.parse(request.expiresAt) <= Date.now()) {
+                  throw new Error("Wallet context changed or transaction expired");
+                }
+                signedTransactionBase64 = encoded;
+              } catch {
+                fields = { outcome: "ERROR", errorCode: "CLIENT_PRECONDITION" };
+              }
+            }
+          } else {
+            if ("message" in transaction) throw new Error("Unexpected transaction format");
+            const response = await provider.signAndSendTransaction(transaction);
+            if (typeof response?.signature === "string" && signaturePattern.test(response.signature)) {
+              fields = { outcome: "SIGNATURE_RETURNED", signature: response.signature };
+            }
           }
         } catch (error) {
           fields = walletFailure(error);
+          if (adapter === "solana_agent_kit" && fields.outcome === "UNKNOWN") fields.outcome = "ERROR";
         } finally {
           window.clearTimeout(timer);
           setWalletPending(false);
         }
       }
     }
-    const result: WalletResult = {
+    const result: PendingWalletResult = {
       ...mutation(start.data),
       walletRequestId: request.walletRequestId,
       proposalRevision: request.proposalRevision,
-      ...fields,
+      ...(signedTransactionBase64 ? { signedTransactionBase64 } : fields),
     };
     saveResult(view.runId, result);
     await report(view.runId, result);
+    if (adapter === "solana_agent_kit" && "errorCode" in result) {
+      if (result.errorCode === "CLIENT_SIGNED_MESSAGE_MISMATCH") {
+        setNotice("Phantom이 반환한 거래가 검사한 메시지와 일치하지 않아 제출을 요청하지 않았습니다.");
+      } else if (result.errorCode === "CLIENT_PRECONDITION") {
+        setNotice("계정, 거래, 또는 만료 조건을 다시 확인해야 합니다. 거래를 제출하지 않았습니다.");
+      }
+    }
   }
 
   async function reconcile() {
@@ -564,7 +638,9 @@ export default function Page() {
     pendingCheckRef.current = true;
     setCheckingPending(true);
     try {
-      await reconcile();
+      const active = current.current;
+      if (active?.agentAdapter === "solana_agent_kit") await refresh(active.runId);
+      else await reconcile();
     } catch (error) {
       setNotice(errorText(error));
     } finally {
@@ -594,6 +670,10 @@ export default function Page() {
   const canPrepare = prepared || (run?.status === "EVALUATING" && !!run.proposal);
   const accountReady = Boolean(loaded && configuredAccount && attested) && !busy && !checkingPending;
   const terminal = run?.status === "COMPLETED" || run?.status === "CANCELLED" || run?.status === "ERROR";
+  const adapter = run && !terminal ? adapterId(run.agentAdapter) : draftAdapter ?? selectedAdapter;
+  const sdk = adapter === "solana_agent_kit";
+  const signingReady = !sdk || signOnlySupported;
+  const signedOutbox = outbox && "signedTransactionBase64" in outbox;
 
   return (
     <main className="workspace">
@@ -623,6 +703,7 @@ export default function Page() {
                 const provider = getPhantom();
                 if (!provider) { setProviderFound(false); return; }
                 setProviderFound(true);
+                setSignOnlySupported(typeof provider.signTransaction === "function");
                 if (address) {
                   const beforeDisconnect = epoch.current;
                   await provider.disconnect();
@@ -657,6 +738,19 @@ export default function Page() {
             <h2 id="transfer">정상 송금</h2>
             <span className="tag">fixture_engine_test</span>
           </div>
+          <label className="adapter-control">
+            <span>거래 어댑터</span>
+            <select value={adapter} aria-describedby="devnet-adapter-help"
+              disabled={Boolean(busy || outbox || draftAdapter || (runIdRef.current && !terminal)) || !loaded}
+              onChange={(event) => setSelectedAdapter(event.target.value === "solana_agent_kit" ? "solana_agent_kit" : "sample")}>
+              <option value="sample">{adapterLabels.sample}</option>
+              <option value="solana_agent_kit">{adapterLabels.solana_agent_kit}</option>
+            </select>
+          </label>
+          <p className="help" id="devnet-adapter-help">{sdk
+            ? "고정 정상 제안으로 Guard와 Phantom 단독 서명을 확인합니다. 앱과 서버가 서명된 메시지의 일치를 검사한 뒤 서버가 제출합니다."
+            : "고정 정상 제안을 Phantom에서 서명하고 제출합니다. 서버가 실제 실행을 확인합니다."}</p>
+          {sdk && !signOnlySupported && <p className="notice">이 시험에는 단독 서명을 지원하는 Phantom 브라우저 확장이 필요합니다.</p>}
           <dl className="details">
             <Detail label="수취인 A" value={cfg?.recipientA} />
             <Detail label="등록된 시험 계정 B" value={cfg?.recipientB} />
@@ -668,10 +762,15 @@ export default function Page() {
           {held && <p className="notice">지갑 확인이 필요한 승인 요청입니다. 보류된 요청은 서명할 수 없습니다. Devnet을 변경했다면 해당 변경을 확인하고, 그대로라면 기존 요청을 폐기한 뒤 새 거래를 준비하세요.</p>}
           {activeReady && !prepared && !held && <p className="notice">기존 승인 요청을 사용할 수 없습니다. 기존 거래 확인에서 무효화 상태를 확인하세요.</p>}
           {prepared && expired && <p className="notice">이 거래의 승인 준비 시간이 지났습니다. 준비 상태를 갱신하면 서버가 체인 만료를 확인합니다.</p>}
+          {prepared && sdk && run && !guardAllowsRequest(run, request) &&
+            <p className="notice">준비된 거래와 일치하는 Guard 허용 기록이 필요합니다. 승인 창을 열기 전에 거래 준비 상태를 확인하세요.</p>}
           {activeSubmission && !walletPending && !outbox && <p className="notice">서명 요청을 이미 시작했습니다. 기존 거래 상태를 확인하세요.</p>}
-          {outbox && <p className="notice">기존 지갑 응답이 남아 있습니다. 아래 버튼으로 같은 응답을 다시 보고할 수 있습니다.</p>}
+          {signedOutbox && busy && <p className="help">서명된 거래를 서버에 보내고 제출 응답을 기다립니다.</p>}
+          {outbox && !busy && <p className="notice">{signedOutbox
+            ? "서명된 거래의 제출 응답을 받지 못했습니다. 연결한 계정과 Devnet을 확인한 뒤 같은 거래의 요청만 재시도할 수 있습니다."
+            : "기존 지갑 응답이 남아 있습니다. 아래 버튼으로 같은 응답을 다시 보고할 수 있습니다."}</p>}
           <div className="actions">
-            {(!runIdRef.current || terminal) && <button type="button" disabled={!accountReady || !!outbox}
+            {(!runIdRef.current || terminal) && <button type="button" disabled={!accountReady || !signingReady || !!outbox}
               onClick={() => void act("정상 실행 준비 중", create)}>{terminal ? "새 정상 송금 준비" : "거래 준비"}</button>}
             {canPrepare && !activeSubmission && (
               <button type="button" className={prepared && !expired ? "secondary" : ""} disabled={!accountReady || !!outbox}
@@ -679,7 +778,8 @@ export default function Page() {
                   if (current.current) await prepare(current.current);
                 })}>{activeReady ? "거래 준비 상태 갱신" : "거래 준비"}</button>
             )}
-            {prepared && <button type="button" disabled={!accountReady || expired || !!outbox}
+            {prepared && <button type="button" disabled={!accountReady || !signingReady || expired || !!outbox ||
+                (sdk && (!run || !guardAllowsRequest(run, request)))}
               onClick={() => void act("승인 요청 처리 중", sign)}>Phantom 승인 창 열기</button>}
             {held && <>
               <button type="button" className="secondary" disabled={Boolean(busy) || request.walletRequestId === invalidated}
@@ -687,9 +787,10 @@ export default function Page() {
               <button type="button" className="secondary" disabled={Boolean(busy) || request.walletRequestId === invalidated}
                 onClick={() => void act("Devnet 확인 해제 중", () => closeHeldRequest("DEVNET_ATTESTATION_WITHDRAWN"))}>Devnet을 벗어났습니다</button>
             </>}
-            {runIdRef.current && <button type="button" className="secondary" disabled={walletPending && longWait ? checkingPending : Boolean(busy) || checkingPending}
+            {runIdRef.current && <button type="button" className="secondary"
+              disabled={walletPending && longWait ? checkingPending : Boolean(busy) || checkingPending || Boolean(signedOutbox && !accountReady)}
               onClick={() => void (walletPending && longWait ? reconcileDuringWalletWait() : act("기존 거래 확인 중", reconcile))}>
-              {outbox ? "저장된 지갑 응답 다시 보고" : "기존 거래 확인"}
+              {signedOutbox ? "같은 제출 요청 재시도" : outbox ? "저장된 지갑 응답 다시 보고" : "기존 거래 확인"}
             </button>}
           </div>
           <p className="status-line" role="status">

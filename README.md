@@ -50,6 +50,10 @@ flowchart TD
 
 모델은 송금을 **제안**하고 실행기가 서명 가능 여부를 판단합니다. 현재 데모가 다루는 범위는 등록된 테스트 계정 사이의 소액 native SOL 단일 송금입니다. 로컬 시험 키와 Phantom 계정은 별도로 사용하며 메인넷 거래는 지원하지 않습니다. [구성 요소와 API 계약](docs/02_ARCHITECTURE_AND_CONTRACTS.md)
 
+## 내 에이전트에 적용하기
+
+이 브랜치에서는 기본 샘플과 **Solana Agent Kit V2**의 native SOL 송금을 같은 기준으로 점검할 수 있습니다. CheatSOL Guard는 실제 지갑에 도착한 거래의 서명자·수취인·금액·instruction·수수료·RPC를 확인합니다. 다른 프로젝트에서도 독립 패키지를 설치해 서명 전 검사와 서명 후 메시지 대조를 사용할 수 있습니다. [설치와 연동 예제](docs/AGENT_KIT_GUARD.md)
+
 ## 로컬에서 직접 실행하기
 
 ### 1. 설치하고 화면 열기

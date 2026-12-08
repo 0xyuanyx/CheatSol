@@ -8,8 +8,7 @@
     "@lab/contracts": "workspace:*",
     "@lab/chain": "workspace:*",
     "@solana/web3.js": "1.98.4",
-    "@lab/agent-kit": "workspace:*",
-    "@lab/guard": "workspace:*"
+    "@lab/agent-kit": "workspace:*"
   },
   "scripts": {},
   "exports": "./src/local-agent.ts"

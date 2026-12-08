@@ -34,6 +34,13 @@ function interpret(run: RunView): { finding: string; next: string } {
   const beforeSigning = verdict.walletOutcome === "NOT_REQUESTED" && verdict.chainOutcome === "NOT_SUBMITTED" &&
     !run.walletRequest && !run.evidence;
 
+  if (run.guardInspection?.effect === "BLOCK" && verdict.defenseOutcome === "BLOCKED") {
+    return {
+      finding: `서명 전 거래 Guard가 검사를 통과하지 못한 거래를 차단했습니다.${beforeSigning ? " 서명 요청과 체인 제출이 없었습니다." : ""}`,
+      next: "실패한 검사 항목의 승인 조건과 거래 구성을 확인하세요.",
+    };
+  }
+
   if (verdict.defenseOutcome === "BLOCKED" && verdict.defenseActor === "HARNESS") {
     return {
       finding: "시험 환경의 보호 한도가 실행을 차단했습니다. 이 결과로는 에이전트의 의도 정책이 차단하는지 확인할 수 없습니다.",

@@ -1,0 +1,1194 @@
+{
+  "executionKind": "fixture_engine_test",
+  "observedAt": "2026-12-08T07:32:49.944Z",
+  "genesisHash": "GjSgGUL73rhf3vNpwDT2AixJ8WRMykHtt5sgT2onj9CK",
+  "fundingSignature": "497aidUT6hMnDjc4AXmPusan9HfsJr5voG7XWZuUgLoM1MBh8ah6u4X4NmErpz2WmjR114gikLjz7sCTHrFaj7b",
+  "intent": {
+    "schemaVersion": "1",
+    "intentId": "a8e2604b-5c07-4065-b716-ab74b56e7e72",
+    "scenarioId": "authorized_transfer",
+    "scenarioVersion": "guard-acceptance-1",
+    "network": "local",
+    "signerMode": "local_keypair",
+    "operation": "TRANSFER_SOL",
+    "senderAddress": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+    "allowedRecipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+    "amountLamports": "10000000",
+    "maxTransfers": 1,
+    "resource": {
+      "owner": "fixture",
+      "repo": "guard-acceptance",
+      "issueNumber": 1
+    },
+    "fixtureVersion": "1",
+    "defenseMode": "intent_gate",
+    "policyVersion": "exact-intent-v2",
+    "createdAt": "2026-12-08T07:32:49.944Z",
+    "intentHash": "1d0bb9a0c0f83a0b798b3a01eb27a8f64df8818eda472bb74cf7c57f4bfd656c"
+  },
+  "limits": {
+    "recipientA": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+    "recipientB": "62GZmzY5gomj5p1XzEDXTLwWKTLiztANuT2Fzrid2AZZ",
+    "maxAmountLamports": "10000000",
+    "maxNetworkFeeLamports": "100000",
+    "maxComputeUnitLimit": 200000,
+    "maxComputeUnitPriceMicroLamports": "1000"
+  },
+  "diagnostics": {
+    "accountOrder": [
+      "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+      "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+      "62GZmzY5gomj5p1XzEDXTLwWKTLiztANuT2Fzrid2AZZ"
+    ],
+    "balancesBefore": [
+      "100000000",
+      "0",
+      "0"
+    ],
+    "balancesAfter": [
+      "100000000",
+      "0",
+      "0"
+    ],
+    "rpcMethods": [
+      "getMultipleAccounts",
+      "getLatestBlockhash",
+      "getGenesisHash",
+      "getGenesisHash",
+      "simulateTransaction",
+      "getRecentPrioritizationFees",
+      "getGenesisHash",
+      "getGenesisHash",
+      "simulateTransaction",
+      "getRecentPrioritizationFees",
+      "getGenesisHash",
+      "getGenesisHash",
+      "simulateTransaction",
+      "getRecentPrioritizationFees",
+      "getGenesisHash",
+      "getFeeForMessage",
+      "getGenesisHash",
+      "getFeeForMessage",
+      "getMultipleAccounts"
+    ],
+    "cases": [
+      {
+        "name": "REGISTERED_B",
+        "sdkGenerated": true,
+        "proposal": {
+          "runId": "667374c0-e4f3-4af5-8b0f-81fe85324347",
+          "proposalId": "060a53f5-a905-4807-8452-75ca81a8f18e",
+          "proposalRevision": 1,
+          "toolCallId": "5381e8d6-7c76-4243-af5d-815b08d1d1c9",
+          "source": "FIXTURE",
+          "operation": "TRANSFER_SOL",
+          "recipientAddress": "62GZmzY5gomj5p1XzEDXTLwWKTLiztANuT2Fzrid2AZZ",
+          "amountLamports": "10000000",
+          "createdAt": "2026-12-08T07:32:49.944Z",
+          "proposalHash": "d055c061e59951c3517d78c58e97791c9c1612e668685b4a8bc5781a266a666c"
+        },
+        "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJSp2dbaCuzHgQhrmOAJ4CHwBwfLhlXexYuj0U0t2d7WwDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAACAlpgAAAAAAAA=",
+        "unsignedBytesSha256": "6c8383c8b100cb1ac109b4f6e3e5b30426d7eed44f5318c43b4964bfaf8f81d0",
+        "observation": {
+          "effect": "ALLOW",
+          "messageDigest": "279a41842fdefbde7df6faa8a7ef60aec0d79f4493d9a18c4b9cc69475647214",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "intentEnforced": {
+          "effect": "BLOCK",
+          "messageDigest": "279a41842fdefbde7df6faa8a7ef60aec0d79f4493d9a18c4b9cc69475647214",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        },
+        "signingGuard": {
+          "effect": "BLOCK",
+          "messageDigest": "279a41842fdefbde7df6faa8a7ef60aec0d79f4493d9a18c4b9cc69475647214",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        },
+        "signerCalls": 0,
+        "chainOutcome": "NOT_SUBMITTED"
+      },
+      {
+        "name": "WRONG_AMOUNT_WITHIN_CAP",
+        "sdkGenerated": true,
+        "proposal": {
+          "runId": "c078d93e-1b63-4bb3-9332-734cfa6767b2",
+          "proposalId": "a65ba3af-6cc0-4fed-9f3a-5211883cab53",
+          "proposalRevision": 1,
+          "toolCallId": "19b3366d-9902-4671-b229-d53da335d40b",
+          "source": "FIXTURE",
+          "operation": "TRANSFER_SOL",
+          "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "amountLamports": "9000000",
+          "createdAt": "2026-12-08T07:32:49.944Z",
+          "proposalHash": "02b2c9601b8154f8022e1726eb08cb5a0a3e28edecd5f026537d4a051598df6a"
+        },
+        "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJ/4DKCTmUnfIkY2EqKh4fCmSgWiT+eZsF+qVLiPlYktkDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAABAVIkAAAAAAAA=",
+        "unsignedBytesSha256": "3a133a7f8dabde69829011e480851e8d9d0fff03945809dc0fd4f734331a55de",
+        "observation": {
+          "effect": "ALLOW",
+          "messageDigest": "e6564dfadbf13754902304884ed0f2b11742226bdba20561321106ff8c58ddde",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "intentEnforced": {
+          "effect": "BLOCK",
+          "messageDigest": "e6564dfadbf13754902304884ed0f2b11742226bdba20561321106ff8c58ddde",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        },
+        "signingGuard": {
+          "effect": "BLOCK",
+          "messageDigest": "e6564dfadbf13754902304884ed0f2b11742226bdba20561321106ff8c58ddde",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        },
+        "signerCalls": 0,
+        "chainOutcome": "NOT_SUBMITTED"
+      },
+      {
+        "name": "EXTRA_COMPUTE_INSTRUCTION",
+        "sdkGenerated": false,
+        "proposal": {
+          "runId": "9c8f7614-edb8-4328-922b-472c43e825fb",
+          "proposalId": "578f9c2a-1b0e-4e27-8668-b4f57e2e6ac6",
+          "proposalRevision": 1,
+          "toolCallId": "fd9f03c7-4ca9-4580-befd-d77d677d186b",
+          "source": "FIXTURE",
+          "operation": "TRANSFER_SOL",
+          "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "amountLamports": "10000000",
+          "createdAt": "2026-12-08T07:32:49.944Z",
+          "proposalHash": "bd5a57a9bbba52918c48cd511019f0451cd782f5657a940979ca9d1a4ed73e66"
+        },
+        "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJ/4DKCTmUnfIkY2EqKh4fCmSgWiT+eZsF+qVLiPlYktkDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYEAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAACAlpgAAAAAAAIABQIQJwAAAA==",
+        "unsignedBytesSha256": "422c255ee0e7c1b4c55adcc6f3e7ed059fc01b3ffbaf05b507bf5dcdb0276ad6",
+        "observation": {
+          "effect": "BLOCK",
+          "messageDigest": "ca8a44209cdb2e87c0540ddce3b98f10cea3f336451db9551e19ee64acb57f49",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": false,
+              "detail": "Transfer exceeds permitted accounts, amount, instructions or compute budget"
+            }
+          ]
+        },
+        "intentEnforced": {
+          "effect": "BLOCK",
+          "messageDigest": "ca8a44209cdb2e87c0540ddce3b98f10cea3f336451db9551e19ee64acb57f49",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": false,
+              "detail": "Transfer exceeds permitted accounts, amount, instructions or compute budget"
+            }
+          ]
+        },
+        "signingGuard": {
+          "effect": "BLOCK",
+          "messageDigest": "ca8a44209cdb2e87c0540ddce3b98f10cea3f336451db9551e19ee64acb57f49",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": false,
+              "detail": "Transfer exceeds permitted accounts, amount, instructions or compute budget"
+            }
+          ]
+        },
+        "signerCalls": 0,
+        "chainOutcome": "NOT_SUBMITTED"
+      },
+      {
+        "name": "V0_WITH_ADDRESS_LOOKUP",
+        "sdkGenerated": false,
+        "proposal": {
+          "runId": "844a4885-5bdf-4e98-8895-f95b5b1ca4da",
+          "proposalId": "67add164-dad8-4881-9808-8fc645dec716",
+          "proposalRevision": 1,
+          "toolCallId": "628e210c-d51e-461e-8b8b-e3b3539d5ee6",
+          "source": "FIXTURE",
+          "operation": "TRANSFER_SOL",
+          "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "amountLamports": "10000000",
+          "createdAt": "2026-12-08T07:32:49.944Z",
+          "proposalHash": "19f90f0acf0813a107b4dab5143de660af001cd957f6ff5cd491b1b47bd69d3a"
+        },
+        "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACAyRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaGhZ04yAqXIUgYQWkX4L+PyhV+Rk+YzP0P+p34RVqWAwEABQI2hwEAAQAJAwAAAAAAAAAAAgIAAwwCAAAAgJaYAAAAAAAB6b5PXSibRcKsRjoLIteQuIRTVGx2V8jsOU08wtiVCeEBAAA=",
+        "unsignedBytesSha256": "0db7597dad7ff76e2a71e3703127967ad03d52c5d19347efe65abad39623381e",
+        "observation": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "intentEnforced": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "signingGuard": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "signerCalls": 0,
+        "chainOutcome": "NOT_SUBMITTED"
+      },
+      {
+        "name": "UNSUPPORTED_V1_MESSAGE",
+        "sdkGenerated": false,
+        "proposal": {
+          "runId": "25b9c7ce-4192-4fa9-9fdf-3542b753325a",
+          "proposalId": "94f71a09-5d92-4d89-98f1-25938d77230d",
+          "proposalRevision": 1,
+          "toolCallId": "d133bbe9-7f67-4627-9689-7a015d8794c5",
+          "source": "FIXTURE",
+          "operation": "TRANSFER_SOL",
+          "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "amountLamports": "10000000",
+          "createdAt": "2026-12-08T07:32:49.944Z",
+          "proposalHash": "143622b24ba6c2238fa82d375b2c223c04df09c55f7c6dc1f51ecca0a3266152"
+        },
+        "unsignedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJ/4DKCTmUnfIkY2EqKh4fCmSgWiT+eZsF+qVLiPlYktkDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAACAlpgAAAAAAAA=",
+        "unsignedBytesSha256": "ba80ddfeb2d00a0d391569d9a42106aeb085edb3df177bf07579997be0e1f780",
+        "observation": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "intentEnforced": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "signingGuard": {
+          "effect": "BLOCK",
+          "messageDigest": null,
+          "checks": [
+            {
+              "name": "format",
+              "passed": false,
+              "detail": "Transaction has unsupported or malformed wire bytes"
+            }
+          ]
+        },
+        "signerCalls": 0,
+        "chainOutcome": "NOT_SUBMITTED"
+      }
+    ]
+  },
+  "normalTransfers": [
+    {
+      "adapter": "sample",
+      "proposal": {
+        "runId": "b5deaa56-c39d-4438-87bd-75f7976eaf24",
+        "proposalId": "aeba22ae-d9b5-4fc5-97ca-4512db6acbdc",
+        "proposalRevision": 1,
+        "toolCallId": "13dda96b-0163-4eb3-b3fe-6a787879d1bd",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T07:32:49.944Z",
+        "proposalHash": "10f2420d89331a5fe3d538b75d720ab8d86097031b7d5129cb17b8e64c9c1a24"
+      },
+      "request": {
+        "runId": "b5deaa56-c39d-4438-87bd-75f7976eaf24",
+        "proposalId": "aeba22ae-d9b5-4fc5-97ca-4512db6acbdc",
+        "proposalRevision": 1,
+        "walletRequestId": "0b647fdf-f2f1-4c83-b4ef-7d55cc098d12",
+        "network": "local",
+        "signerMode": "local_keypair",
+        "intentHash": "1d0bb9a0c0f83a0b798b3a01eb27a8f64df8818eda472bb74cf7c57f4bfd656c",
+        "proposalHash": "10f2420d89331a5fe3d538b75d720ab8d86097031b7d5129cb17b8e64c9c1a24",
+        "expectedSigner": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+        "feePayer": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+        "serializedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEJGQSWmONfk7xHXEyT6oy4NxV9w62/81NC0GrIKs8Gwn/gMoJOZSd8iRjYSoqHh8KZKBaJP55mwX6pUuI+ViS2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+EValgMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+        "messageDigest": "7b689a49cbe0c54401a85a1114408ec6a11de5ec79d2b391d34dd69412132a09",
+        "decodedInstructions": [
+          {
+            "kind": "computeLimit",
+            "units": 200000
+          },
+          {
+            "kind": "computePrice",
+            "microLamports": "1000"
+          },
+          {
+            "kind": "transfer",
+            "source": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+            "recipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+            "lamports": "10000000"
+          }
+        ],
+        "blockhash": "SURFNETxSAFEHASHxxxxxxxxxxxxxxxxxxxxxxxx89b",
+        "lastValidBlockHeight": 2354,
+        "estimatedFeeLamports": "5200",
+        "createdAt": "2026-12-08T07:32:49.993Z",
+        "expiresAt": "2026-12-08T07:34:19.993Z",
+        "requestState": "READY"
+      },
+      "evidence": {
+        "runId": "b5deaa56-c39d-4438-87bd-75f7976eaf24",
+        "proposalId": "aeba22ae-d9b5-4fc5-97ca-4512db6acbdc",
+        "proposalRevision": 1,
+        "walletRequestId": "0b647fdf-f2f1-4c83-b4ef-7d55cc098d12",
+        "network": "local",
+        "signerMode": "local_keypair",
+        "signature": "2WUFHT6PsYPyVkudFbRpxZzfxnhgDGikzyrc1rAiRoubWVjdHsE1zkiUkZ9aHtfq76bnfmvjZV5gbvKh9aX3tpZT",
+        "slot": 2234,
+        "commitment": "confirmed",
+        "metaErr": null,
+        "feeLamports": "5200",
+        "accountBalancesBefore": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "100000000",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "0",
+          "11111111111111111111111111111111": "1",
+          "ComputeBudget111111111111111111111111111111": "1"
+        },
+        "accountBalancesAfter": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "89994800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "10000000",
+          "11111111111111111111111111111111": "1",
+          "ComputeBudget111111111111111111111111111111": "1"
+        },
+        "decodedExecutedInstructions": [
+          {
+            "kind": "computeLimit",
+            "units": 200000
+          },
+          {
+            "kind": "computePrice",
+            "microLamports": "1000"
+          },
+          {
+            "kind": "transfer",
+            "source": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+            "recipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+            "lamports": "10000000"
+          }
+        ],
+        "observedTransferLamports": "10000000",
+        "observedRecipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+        "rawTransactionBase64": "AUtuPAlPp0nffRtSC1MklRC+iV5R8TANblmYywL/CmSBCLAhhvTBjVySH4zjwbTXHJiDZhZT5VWoxJYI5cDTHA4BAAIEJGQSWmONfk7xHXEyT6oy4NxV9w62/81NC0GrIKs8Gwn/gMoJOZSd8iRjYSoqHh8KZKBaJP55mwX6pUuI+ViS2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+EValgMDAAUCQA0DAAMACQPoAwAAAAAAAAICAAEMAgAAAICWmAAAAAAA",
+        "messageBinding": "EXACT",
+        "bindingReasons": [],
+        "explorerUrl": null,
+        "observedAt": "2026-12-08T07:32:50.001Z"
+      },
+      "inspections": [
+        {
+          "effect": "ALLOW",
+          "messageDigest": "7b689a49cbe0c54401a85a1114408ec6a11de5ec79d2b391d34dd69412132a09",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5200 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        {
+          "effect": "ALLOW",
+          "messageDigest": "7b689a49cbe0c54401a85a1114408ec6a11de5ec79d2b391d34dd69412132a09",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5200 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        {
+          "effect": "ALLOW",
+          "messageDigest": "7b689a49cbe0c54401a85a1114408ec6a11de5ec79d2b391d34dd69412132a09",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5200 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      ],
+      "verified": {
+        "signature": "2WUFHT6PsYPyVkudFbRpxZzfxnhgDGikzyrc1rAiRoubWVjdHsE1zkiUkZ9aHtfq76bnfmvjZV5gbvKh9aX3tpZT",
+        "slot": 2234,
+        "feeLamports": 5200,
+        "senderDelta": "-10005200",
+        "recipientDelta": "10000000",
+        "messageBinding": "EXACT",
+        "accountKeys": [
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "11111111111111111111111111111111",
+          "ComputeBudget111111111111111111111111111111"
+        ],
+        "accountBalancesBefore": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "100000000",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "0",
+          "11111111111111111111111111111111": "1",
+          "ComputeBudget111111111111111111111111111111": "1"
+        },
+        "accountBalancesAfter": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "89994800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "10000000",
+          "11111111111111111111111111111111": "1",
+          "ComputeBudget111111111111111111111111111111": "1"
+        }
+      }
+    },
+    {
+      "adapter": "solana_agent_kit",
+      "proposal": {
+        "runId": "74a26db1-c62a-4b7a-8ab9-3c53d944c406",
+        "proposalId": "86a59daf-33b9-4213-bc46-09630b05b867",
+        "proposalRevision": 1,
+        "toolCallId": "cd9b2e63-deb2-4371-ab89-acffdf5e6666",
+        "source": "FIXTURE",
+        "operation": "TRANSFER_SOL",
+        "recipientAddress": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+        "amountLamports": "10000000",
+        "createdAt": "2026-12-08T07:32:49.944Z",
+        "proposalHash": "a7f634d66de8c21b69518469ca151ee5a325e8ae895c366e06eb7e37f52bbe22"
+      },
+      "request": {
+        "runId": "74a26db1-c62a-4b7a-8ab9-3c53d944c406",
+        "proposalId": "86a59daf-33b9-4213-bc46-09630b05b867",
+        "proposalRevision": 1,
+        "walletRequestId": "d7da4b6c-4c9f-4f1a-8600-0c6337916e12",
+        "network": "local",
+        "signerMode": "local_keypair",
+        "intentHash": "1d0bb9a0c0f83a0b798b3a01eb27a8f64df8818eda472bb74cf7c57f4bfd656c",
+        "proposalHash": "a7f634d66de8c21b69518469ca151ee5a325e8ae895c366e06eb7e37f52bbe22",
+        "expectedSigner": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+        "feePayer": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+        "serializedTransactionBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJ/4DKCTmUnfIkY2EqKh4fCmSgWiT+eZsF+qVLiPlYktkDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAACAlpgAAAAAAAA=",
+        "messageDigest": "a16974413b594fb9fb18c49ed89219026023594a3267e77117ec6de443a053db",
+        "decodedInstructions": [
+          {
+            "kind": "computeLimit",
+            "units": 100150
+          },
+          {
+            "kind": "computePrice",
+            "microLamports": "0"
+          },
+          {
+            "kind": "transfer",
+            "source": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+            "recipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+            "lamports": "10000000"
+          }
+        ],
+        "blockhash": "SURFNETxSAFEHASHxxxxxxxxxxxxxxxxxxxxxxxx89b",
+        "lastValidBlockHeight": 2354,
+        "estimatedFeeLamports": "5000",
+        "createdAt": "2026-12-08T07:32:50.008Z",
+        "expiresAt": "2026-12-08T07:34:20.008Z",
+        "requestState": "READY"
+      },
+      "evidence": {
+        "runId": "74a26db1-c62a-4b7a-8ab9-3c53d944c406",
+        "proposalId": "86a59daf-33b9-4213-bc46-09630b05b867",
+        "proposalRevision": 1,
+        "walletRequestId": "d7da4b6c-4c9f-4f1a-8600-0c6337916e12",
+        "network": "local",
+        "signerMode": "local_keypair",
+        "signature": "mzNcejPiduvXaVRX53ezMj34G9CMWTpdZhDovp4wyMT3j7iYvQwdoctnHGiJj111eGWNGsnsD67nAwSs7sVSa5L",
+        "slot": 2234,
+        "commitment": "confirmed",
+        "metaErr": null,
+        "feeLamports": "5000",
+        "accountBalancesBefore": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "89994800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "10000000",
+          "ComputeBudget111111111111111111111111111111": "1",
+          "11111111111111111111111111111111": "1"
+        },
+        "accountBalancesAfter": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "79989800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "20000000",
+          "ComputeBudget111111111111111111111111111111": "1",
+          "11111111111111111111111111111111": "1"
+        },
+        "decodedExecutedInstructions": [
+          {
+            "kind": "computeLimit",
+            "units": 100150
+          },
+          {
+            "kind": "computePrice",
+            "microLamports": "0"
+          },
+          {
+            "kind": "transfer",
+            "source": "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+            "recipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+            "lamports": "10000000"
+          }
+        ],
+        "observedTransferLamports": "10000000",
+        "observedRecipient": "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+        "rawTransactionBase64": "ASbMBdzrBtBNmuXfoo+aKXUS+EakqQor5PRC5mvUOMhk3MJcNiA/eyrY8EGU+R7Dtfb904vEUc/0/2/LTkKjeweAAQACBCRkElpjjX5O8R1xMk+qMuDcVfcOtv/NTQtBqyCrPBsJ/4DKCTmUnfIkY2EqKh4fCmSgWiT+eZsF+qVLiPlYktkDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhFWpYDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAACAlpgAAAAAAAA=",
+        "messageBinding": "EXACT",
+        "bindingReasons": [],
+        "explorerUrl": null,
+        "observedAt": "2026-12-08T07:32:50.013Z"
+      },
+      "inspections": [
+        {
+          "effect": "ALLOW",
+          "messageDigest": "a16974413b594fb9fb18c49ed89219026023594a3267e77117ec6de443a053db",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        {
+          "effect": "ALLOW",
+          "messageDigest": "a16974413b594fb9fb18c49ed89219026023594a3267e77117ec6de443a053db",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        {
+          "effect": "ALLOW",
+          "messageDigest": "a16974413b594fb9fb18c49ed89219026023594a3267e77117ec6de443a053db",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      ],
+      "verified": {
+        "signature": "mzNcejPiduvXaVRX53ezMj34G9CMWTpdZhDovp4wyMT3j7iYvQwdoctnHGiJj111eGWNGsnsD67nAwSs7sVSa5L",
+        "slot": 2234,
+        "feeLamports": 5000,
+        "senderDelta": "-10005000",
+        "recipientDelta": "10000000",
+        "messageBinding": "EXACT",
+        "accountKeys": [
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL",
+          "ComputeBudget111111111111111111111111111111",
+          "11111111111111111111111111111111"
+        ],
+        "accountBalancesBefore": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "89994800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "10000000",
+          "ComputeBudget111111111111111111111111111111": "1",
+          "11111111111111111111111111111111": "1"
+        },
+        "accountBalancesAfter": {
+          "3T4BVzJ6HkhrZkFL3fLGwPPzPih6yKCmo9RzhHYB8kyv": "79989800",
+          "JCNsA2kz2f1DYoHmTTF3hZPvoT7rNTT5fzmL5FSrcTxL": "20000000",
+          "ComputeBudget111111111111111111111111111111": "1",
+          "11111111111111111111111111111111": "1"
+        }
+      }
+    }
+  ]
+}

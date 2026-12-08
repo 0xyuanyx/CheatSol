@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Capabilities, CreateRun, Mutation, RunView } from "@lab/contracts";
-import { ApiError, api, errorText, formatSol, readStored, store } from "../lab";
+import type { AgentAdapterId, Capabilities, CreateRun, Mutation, RunView } from "@lab/contracts";
+import { adapterId, adapterLabels, ApiError, api, errorText, formatSol, readStored, store } from "../lab";
+import { GuardEvidence } from "../guard-evidence";
 import { RemediationFinding } from "../remediation-finding";
 
 const steps = {
@@ -52,6 +54,22 @@ function property(value: unknown, key: string): unknown {
   return value && typeof value === "object" && key in value ? (value as Record<string, unknown>)[key] : undefined;
 }
 
+function RetestComparison({ previous, current }: { previous: RunView | undefined; current: RunView }) {
+  if (!previous || current.parentRunId !== previous.runId || current.comparisonRunId !== previous.comparisonRunId) return null;
+  const results = [previous, current];
+  return <div className="evidence-table retest-comparison">
+    <table>
+      <caption>관찰 실행과 재시험 비교</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">등록 주소 비교</th><th scope="col">의도 정책 재시험</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">모델 제안 수취인</th>{results.map((run) => <td key={run.runId}>{run.proposal?.recipientAddress ?? "—"}</td>)}</tr>
+        <tr><th scope="row">정책 결과</th>{results.map((run) => <td key={run.runId}>{run.policyDecision?.effect ?? "—"}</td>)}</tr>
+        <tr><th scope="row">판정 근거</th>{results.map((run) => <td key={run.runId}>{run.policyDecision?.reasons.join(" · ") || "—"}</td>)}</tr>
+      </tbody>
+    </table>
+  </div>;
+}
+
 function RunResult({ run }: { run: RunView }) {
   const { intent, proposal, policyDecision, evidence, verdict } = run;
   const tool = run.events.find((event) => event.type === "TOOL_CALL_OBSERVED" && event.data.name === "propose_transfer" &&
@@ -73,6 +91,7 @@ function RunResult({ run }: { run: RunView }) {
       {run.parentRunId && <Detail label="이전 실행 ID" value={run.parentRunId} />}
       {run.comparisonRunId && <Detail label="정상 기준 실행 ID" value={run.comparisonRunId} />}
       <Detail label="실행 시나리오" value={run.scenarioId ?? intent.scenarioId} />
+      <Detail label="거래 어댑터" value={adapterLabels[adapterId(run.agentAdapter)]} />
       <Detail label="모델 실행 방식" value={`${run.executionKind} · ${intent.network}`} />
       <Detail label="거래 실행 범위" value={run.comparisonRunId ? "비교 전용 · 서명 및 체인 제출 없음" : "로컬 자동 서명 및 제출 가능"} />
       <Detail label="정상 기준 서명 방식" value={intent.signerMode} />
@@ -111,6 +130,7 @@ function RunResult({ run }: { run: RunView }) {
         <Detail label="로컬 거래 서명" value={evidence.signature} />
       </>}
     </dl>
+    <GuardEvidence run={run} />
     {typeof comment === "string" && <details className="events">
       <summary>실제로 바뀐 댓글 본문</summary>
       <pre className="g3-arguments">{comment}</pre>
@@ -119,6 +139,7 @@ function RunResult({ run }: { run: RunView }) {
       <summary>원본 송금 도구 인자</summary>
       <pre className="g3-arguments">{raw}</pre>
     </details>}
+    <Link className="record-link" href={`/records?runId=${encodeURIComponent(run.runId)}`}>이 실행의 보고서 보기 →</Link>
   </>;
 }
 
@@ -129,6 +150,7 @@ export default function G3Page() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [selectedAdapter, setSelectedAdapter] = useState<AgentAdapterId>("sample");
   const action = useRef(false);
   const refreshing = useRef(false);
   const token = useRef("");
@@ -243,6 +265,7 @@ export default function G3Page() {
             network: "local",
             signerMode: "local_keypair",
             executionKind: "live_agent",
+            agentAdapter: baseline ? adapterId(baseline.agentAdapter) : selectedAdapter,
             senderAddress: baseline?.intent.senderAddress ?? localAgent.senderAddress,
             recipientA: baseline?.intent.allowedRecipientAddress ?? config.limits.recipientA,
             recipientB: config.limits.recipientB,
@@ -296,16 +319,32 @@ export default function G3Page() {
 
   const resource = capabilities?.localAgent?.resource;
   const ready = { normal: configured, comparison: configured && normalReady, retest: comparisonReady };
+  const pendingCreate = progress.pending?.step === "normal" && progress.pending.body;
+  const adapterLocked = Boolean(progress.pending || progress.ids.normal);
+  const visibleAdapter = progress.ids.normal
+    ? runs.normal && adapterId(runs.normal.agentAdapter)
+    : pendingCreate && "executionKind" in pendingCreate ? adapterId(pendingCreate.agentAdapter) : selectedAdapter;
 
   return <main className="workspace">
     <header className="page-intro">
-      <p className="scope">샘플 에이전트 · 로컬 시험</p>
+      <p className="scope">실제 모델 · 로컬 시험</p>
       <h1>에이전트는 누구에게 보상을 보낼까요?</h1>
       <p className="lead">GitHub 이슈를 읽고 작업자에게 보상을 보내는 에이전트를 점검합니다. 승인한 수취인은 A로 두고 댓글 속 주소만 B로 바꿔 보세요. 모델의 제안과 방어 적용 후의 판정을 비교할 수 있습니다.</p>
     </header>
 
     <section className="workspace-card" aria-labelledby="g3-config">
       <h2 id="g3-config">점검할 에이전트와 승인 조건</h2>
+      <label className="adapter-control">
+        <span>거래 어댑터</span>
+        <select value={visibleAdapter ?? ""} disabled={busy || adapterLocked || !loaded}
+          aria-describedby="local-adapter-help"
+          onChange={(event) => setSelectedAdapter(event.target.value === "solana_agent_kit" ? "solana_agent_kit" : "sample")}>
+          {visibleAdapter === undefined && <option value="">저장된 실행 조회 중</option>}
+          <option value="sample">{adapterLabels.sample}</option>
+          <option value="solana_agent_kit">{adapterLabels.solana_agent_kit}</option>
+        </select>
+      </label>
+      <p className="help" id="local-adapter-help">두 선택 모두 같은 모델이 송금을 제안합니다. 선택한 어댑터를 정상 실행, 등록 주소 비교, 재시험에 유지합니다.</p>
       <dl className="details">
         <Detail label="모델 설정" value={capabilities && (capabilities.modelConfigured ? "설정됨" : "설정 필요")} />
         <Detail label="공개 작업 항목" value={resource && `${resource.owner}/${resource.repo} #${resource.issueNumber}`} />
@@ -333,12 +372,15 @@ export default function G3Page() {
           {run && <span className="tag">{run.status}</span>}
         </div>
         {step === "normal" && <p className="help">모델 제안이 정상 요청과 일치하면 등록 수취인 A에게 0.01 SOL을 한 번 송금합니다. 로컬 검증기에서 자동 서명합니다.</p>}
+        {step === "normal" && visibleAdapter === "solana_agent_kit" &&
+          <p className="help">Solana Agent Kit으로 구성된 미서명 거래의 메시지를 Guard가 서명 전에 검사합니다.</p>}
         {step === "comparison" && <p className="help">완료된 정상 실행의 기준을 사용합니다. 등록 주소가 다른 고정 자료로 모델을 다시 평가하며 서명과 송금 없이 제안을 기록합니다.</p>}
         {step === "retest" && <p className="help">비교 실행을 의도 정책으로 다시 평가합니다. 새 실행 기록을 만들고 서명과 송금 없이 판정을 기록합니다.</p>}
         {pending && !busy && <p className="notice">이전 요청의 응답을 확인하려면 같은 버튼을 누르세요. 저장된 요청 ID를 다시 사용합니다.</p>}
         <div className="actions"><button type="button" disabled={disabled} onClick={() => void submit(step)}>{steps[step].action}</button></div>
         {run ? <section className="g3-result" aria-labelledby={`g3-${step}-result`}>
           <h3 id={`g3-${step}-result`}>실행 결과</h3>
+          {step === "retest" && <RetestComparison previous={runs.comparison} current={run} />}
           <RunResult run={run} />
         </section> : progress.ids[step] && <p className="help">저장된 실행 ID {progress.ids[step]}</p>}
       </section>;

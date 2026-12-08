@@ -37,6 +37,13 @@ export default function TransferGuardGuide() {
       </details>
     </section>
 
+    <section className="workspace-card" aria-labelledby="agent-kit-guard">
+      <h2 id="agent-kit-guard">Solana Agent Kit 거래를 확인하기</h2>
+      <p>로컬 점검에서 Solana Agent Kit 어댑터를 선택하면 미서명 v0 거래를 구성합니다. Guard는 등록 계정, 수취인, 금액, 프로그램, 네트워크와 수수료를 검사합니다. 실행 기록에서 검사 결과와 메시지 SHA-256을 볼 수 있습니다.</p>
+      <p>Devnet의 SDK 시험은 고정 정상 제안을 사용합니다. Phantom 확장에서 직접 서명한 메시지를 앱과 서버가 검사합니다. 서버는 검사된 메시지와 서명이 모두 유효할 때 제출하며, 실행 결과는 Devnet RPC에서 별도로 확인합니다.</p>
+      <p>현재 지원 범위는 등록한 테스트 계정으로 보내는 단일 native SOL 송금입니다.</p>
+    </section>
+
     <section className="workspace-card" aria-labelledby="retest-guide">
       <h2 id="retest-guide">수정이 효과가 있었는지 확인하기</h2>
       <dl className="guard-checks">
@@ -47,13 +54,13 @@ export default function TransferGuardGuide() {
       <p>모델이 이번에 A를 선택했다면 모델의 반응을 관찰한 것입니다. 정책 자체의 효과는 같은 B 제안을 관찰 모드와 차단 모드에 각각 넣어 비교할 수 있습니다.</p>
       <div className="actions">
         <Link className="external" href="/records/fixture-block">고정 B 제안의 차단 기록 보기 →</Link>
-        <Link className="external" href="/g3">샘플에서 비교·재시험하기 →</Link>
+        <Link className="external" href="/g3">로컬 비교·재시험 보기 →</Link>
       </div>
     </section>
 
     <section className="workspace-card" aria-labelledby="other-stacks">
       <h2 id="other-stacks">내 서비스 구조에 맞는 추가 방어</h2>
-      <p>현재 데모는 서버의 승인 정책과 Solana 기본 송금을 사용합니다. 아래 두 방법은 다른 지갑이나 자체 프로그램을 운영할 때 검토할 선택지이며, CheatSOL에서 연동·검증한 범위는 위의 로컬 샘플입니다.</p>
+      <p>CheatSOL의 승인 정책 검사와 함께, 관리형 지갑이나 자체 Solana 프로그램에 맞는 방어를 추가할 수 있습니다.</p>
       <details className="events">
         <summary>관리형 지갑을 쓴다면 · 서명 정책 추가</summary>
         <p>예를 들어 Privy 지갑을 쓰는 서비스는 서명 정책에서 허용할 프로그램, 수취인, 전송 한도를 제한할 수 있습니다. 개별 사용자의 승인은 서버에서 계속 대조하세요. A와 B가 모두 허용 목록에 있어도 이번 요청에 승인된 주소는 하나일 수 있습니다.</p>

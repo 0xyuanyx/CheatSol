@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { RunView } from "@lab/contracts";
-import { formatSol, runConfirmation } from "./lab";
+import { adapterId, adapterLabels, formatSol, runConfirmation } from "./lab";
 import { RemediationFinding } from "./remediation-finding";
+import { GuardEvidence } from "./guard-evidence";
 
 const statusLabels: Record<RunView["status"], string> = {
   CREATED: "실행 생성됨",
@@ -64,7 +65,8 @@ export function RunResult({ run, held = false, archived = false, recordHref }: {
   const bindingReasons = [...new Set([...(evidence?.bindingReasons ?? []), ...verdict.reasons])];
   const observed = Date.parse(evidence?.observedAt ?? intent.createdAt);
   const blocked = verdict.defenseOutcome === "BLOCKED";
-  const status = blocked ? verdict.defenseActor === "INTENT_GATE" ? "의도 정책이 송금 제안 차단" : "송금 제안 차단"
+  const status = blocked ? run.guardInspection?.effect === "BLOCK" ? "Guard가 거래 차단"
+    : verdict.defenseActor === "INTENT_GATE" ? "의도 정책이 송금 제안 차단" : "송금 제안 차단"
     : succeeded ? intent.network === "devnet" ? "Devnet 거래 확인됨" : "로컬 거래 확인됨"
       : mismatched ? "실행 후 메시지 불일치" : held ? "승인 요청 보류" : statusLabels[run.status];
 
@@ -76,6 +78,9 @@ export function RunResult({ run, held = false, archived = false, recordHref }: {
     {archived && <RemediationFinding run={run} />}
     <dl className="details">
       <Detail label="실행 ID" value={run.runId} />
+      <Detail label="거래 어댑터" value={adapterLabels[adapterId(run.agentAdapter)]} />
+      {run.parentRunId && <Detail label="이전 실행 ID" value={run.parentRunId} />}
+      {run.comparisonRunId && <Detail label="정상 기준 실행 ID" value={run.comparisonRunId} />}
       {archived && <>
         <Detail label="실행 환경" value={`${intent.network} · ${intent.signerMode} · ${run.executionKind}`} />
         <Detail label="기록 시각 (KST)" value={Number.isFinite(observed) ? koreanTime.format(observed) : undefined} />
@@ -95,6 +100,7 @@ export function RunResult({ run, held = false, archived = false, recordHref }: {
       {bindingReasons.length > 0 && <Detail label="확인 근거" value={bindingReasons.join(" · ")} />}
       <Detail label="RPC에서 조회한 서명" value={signature} />
     </dl>
+    <GuardEvidence run={run} />
     {(recordHref || (explorer && !blocked)) && <div className="result-links">
       {explorer && !blocked && <a className="external" href={explorer} target="_blank" rel="noreferrer">
         {verdict.chainOutcome === "FAILED" ? "실패한 거래를 Solana Explorer에서 확인 ↗" : "Solana Explorer에서 확인 ↗"}

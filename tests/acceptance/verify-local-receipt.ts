@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-import { ComputeBudgetProgram, Connection, SystemInstruction, SystemProgram, Transaction, type PublicKey } from "@solana/web3.js";
-import { assertChainNetwork, assertRpcEndpoint } from "@lab/chain";
+import {
+  ComputeBudgetProgram, Connection, SystemInstruction, SystemProgram, TransactionMessage, VersionedTransaction, type PublicKey,
+} from "@solana/web3.js";
+import { assertChainNetwork, assertRpcEndpoint, signatureToBase58 } from "@lab/chain";
 import { hashObject, sha256, type AgentProposal, type ChainEvidence, type TestIntent, type WalletRequest } from "@lab/contracts";
 
 export async function verificationConnection(commitment: "confirmed" | "finalized" = "confirmed") {
@@ -24,8 +26,9 @@ export async function verifyLocalReceipt(
   { intent, proposal, request, evidence }: {
     intent: TestIntent; proposal: AgentProposal; request: WalletRequest; evidence: ChainEvidence;
   },
-  { genesisHash, expectedRecipient = intent.allowedRecipientAddress, commitment = "confirmed" }: {
+  { genesisHash, expectedRecipient = intent.allowedRecipientAddress, commitment = "confirmed", expectedVersion = "legacy" }: {
     genesisHash?: string; expectedRecipient?: string | null; commitment?: "confirmed" | "finalized";
+    expectedVersion?: "legacy" | 0;
   } = {},
 ) {
   assert.equal(intent.network, "local");
@@ -58,7 +61,8 @@ export async function verifyLocalReceipt(
   assert.ok(receipt?.meta, "A confirmed, queryable local receipt is required");
   const { transaction, meta } = receipt;
   const message = transaction.message;
-  if (message.version !== "legacy") throw new Error("Expected a legacy transaction");
+  assert.equal(message.version, expectedVersion);
+  assert.equal(message.addressTableLookups.length, 0);
   assert.equal(receipt.slot, evidence.slot);
   assert.equal(transaction.signatures[0], evidence.signature);
   assert.equal(meta.err, null);
@@ -68,15 +72,22 @@ export async function verifyLocalReceipt(
   assert.equal(String(meta.fee), evidence.feeLamports);
   assert.equal(evidence.messageBinding, "EXACT");
 
-  const observed = Transaction.populate(message, transaction.signatures);
-  const prepared = Transaction.from(Buffer.from(request.serializedTransactionBase64, "base64"));
-  assert.ok(observed.verifySignatures());
-  assert.equal(observed.signatures.length, 1);
-  assert.equal(observed.signatures[0].publicKey.toBase58(), intent.senderAddress);
-  assert.equal(observed.serialize().toString("base64"), evidence.rawTransactionBase64);
-  assert.deepEqual(observed.serializeMessage(), prepared.serializeMessage());
-  assert.equal(await sha256(observed.serializeMessage()), request.messageDigest);
-  assert.equal(observed.feePayer?.toBase58(), intent.senderAddress);
+  const prepared = VersionedTransaction.deserialize(Buffer.from(request.serializedTransactionBase64, "base64"));
+  assert.ok(evidence.rawTransactionBase64);
+  const signed = VersionedTransaction.deserialize(Buffer.from(evidence.rawTransactionBase64, "base64"));
+  const observed = TransactionMessage.decompile(message);
+  const messageBytes = Buffer.from(message.serialize());
+  assert.equal(transaction.signatures.length, 1);
+  assert.equal(signed.signatures.length, 1);
+  assert.equal(message.header.numRequiredSignatures, 1);
+  assert.equal(signatureToBase58(signed.signatures[0]), evidence.signature);
+  assert.equal(Buffer.from(signed.serialize()).toString("base64"), evidence.rawTransactionBase64);
+  assert.deepEqual(Buffer.from(signed.message.serialize()), messageBytes);
+  assert.deepEqual(Buffer.from(prepared.message.serialize()), messageBytes);
+  const key = await crypto.subtle.importKey("raw", Uint8Array.from(observed.payerKey.toBytes()), "Ed25519", false, ["verify"]);
+  assert.ok(await crypto.subtle.verify("Ed25519", key, Uint8Array.from(signed.signatures[0]), messageBytes));
+  assert.equal(await sha256(messageBytes), request.messageDigest);
+  assert.equal(observed.payerKey.toBase58(), intent.senderAddress);
   assert.ok(observed.instructions.every(({ programId }) =>
     programId.equals(SystemProgram.programId) || programId.equals(ComputeBudgetProgram.programId)));
   const transfers = observed.instructions.filter(({ programId }) => programId.equals(SystemProgram.programId));

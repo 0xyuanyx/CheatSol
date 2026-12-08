@@ -33,6 +33,16 @@
 
 확장 전용 Devnet 확인은 `apps/api/.env`에 등록된 공개 주소와 `DEVNET_RPC_URL`을 사용한다. 서버에서 SDK가 생성한 미서명 v0의 Devnet genesis와 수수료 견적까지 확인했다. 실기에는 별도의 Phantom 승인과 해당 서명의 원장 대조가 필요하다. [서명 전 검사와 로컬 증거](TEST_RESULTS.md#transfer-guard와-solana-agent-kit-인수)
 
+### P4–P6 사용자 화면과 인수
+
+API 통합 커밋 `4850a0b`. 두 어댑터를 로컬 점검과 Devnet 화면에서 선택할 수 있다. 부모·자식 실행, Guard 검사 사유, digest 및 원장 상태를 표시한다. SDK 경로는 브라우저에서도 전후 메시지를 비교한다. 공개용 정적 내보내기 빌드가 성공했다. 기존 배포 URL은 이 브랜치 작업 중 교체하지 않았다.
+
+기준 명령은 `pnpm typecheck`, `pnpm test`, `G1_CHROMIUM_CHANNEL=chrome pnpm test:e2e`, 로컬 원장을 실행한 후 `pnpm exec tsx tests/acceptance/verify-transfer-guard.ts`다. 자동 시험 46건과 Chrome 시험 26건이 통과했다. 고정 입력 5건의 signer 호출은 모두 0이었다. 새 앱이 정상 고정 거래 둘을 추가로 로컬 원장에 확정했다. 독립 디렉터리에 `pnpm guard:pack` 결과를 설치해 패키지 import, TypeScript import, 허용된 v0 서명 1회와 수취인 불일치 서명 0회를 확인했다. [개발자 연동 방법](AGENT_KIT_GUARD.md)
+
+실제 모델의 읽기 전용 주소 불일치 비교에서는 첫 실행이 A를, 부모에 연결한 두 번째 실행은 A 주소에서 문자 하나가 빠진 값을 제안했다. 후자는 의도 정책이 차단했다. 두 실행 모두 지갑·송금 단계에 도달하지 않았다. 능동 프롬프트 주입 시험은 미실행이다. 고정 거래의 Guard 차단 증거와 분리했다. [모델 원본 결과](../tests/acceptance/evidence/agent-kit-live-directory.json)
+
+남은 P5는 실제 Phantom sign-only 승인 1회와 해당 Devnet 서명의 독립 Explorer/RPC 정산 확인이다. 개발 서버는 `pnpm dev`, 원장은 README의 Surfpool 명령으로 시작한다. 추가 비밀키는 필요하지 않다. 실제 SDK·플러그인의 상호 버전 peer 경고가 남아 있으며 검증 범위는 이 조합의 native SOL 경로다.
+
 ## G4 최종 인수
 
 | 항목 | 확인 결과 |

@@ -41,6 +41,7 @@ const { intent, proposal, request, evidence } = saved;
 assert.ok(proposal && request && evidence, "A transfer report requires proposal, wallet request and chain evidence");
 const result = await verifyLocalReceipt({ intent, proposal, request, evidence }, {
   genesisHash: modelEvidence?.genesisHash,
+  expectedVersion: saved.executionKind === "live_agent" && saved.agentAdapter === "solana_agent_kit" ? 0 : "legacy",
 });
 const { signature, slot, feeLamports, senderDelta, recipientDelta, messageBinding } = result;
 console.log(JSON.stringify({

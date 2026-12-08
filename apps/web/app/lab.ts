@@ -1,5 +1,5 @@
-import type { Capabilities, ChainEvidence, RunView, WalletResult } from "@lab/contracts";
-import type { Transaction } from "@solana/web3.js";
+import type { AgentAdapterId, Capabilities, ChainEvidence, RunView, WalletResult } from "@lab/contracts";
+import type { Transaction, VersionedTransaction } from "@solana/web3.js";
 
 type PublicKey = { toBase58(): string };
 type WalletEvent = "connect" | "disconnect" | "accountChanged";
@@ -13,6 +13,7 @@ export interface Phantom {
   on(event: WalletEvent, listener: WalletListener): void;
   off(event: WalletEvent, listener: WalletListener): void;
   signAndSendTransaction(transaction: Transaction): Promise<{ signature: string }>;
+  signTransaction?(transaction: VersionedTransaction): Promise<VersionedTransaction>;
 }
 
 export function getPhantom(): Phantom | null {
@@ -96,6 +97,15 @@ export function formatSol(lamports: string | null | undefined): string {
   const padded = lamports.padStart(10, "0");
   const fraction = padded.slice(-9).replace(/0+$/, "");
   return `${padded.slice(0, -9)}${fraction ? `.${fraction}` : ""} SOL`;
+}
+
+export const adapterLabels: Record<AgentAdapterId, string> = {
+  sample: "기본 샘플",
+  solana_agent_kit: "Solana Agent Kit",
+};
+
+export function adapterId(value: AgentAdapterId | undefined): AgentAdapterId {
+  return value ?? "sample";
 }
 
 export function assertNormalRun(run: RunView, config: Capabilities["devnet"]) {

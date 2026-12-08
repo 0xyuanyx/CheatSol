@@ -35,18 +35,12 @@ importers:
 
   apps/api:
     dependencies:
-      '@lab/agent-kit':
-        specifier: workspace:*
-        version: link:../../packages/agent-kit
       '@lab/chain':
         specifier: workspace:*
         version: link:../../packages/chain
       '@lab/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@lab/guard':
-        specifier: workspace:*
-        version: link:../../packages/guard
       '@lab/test-runner':
         specifier: workspace:*
         version: link:../../packages/test-runner
@@ -155,9 +149,6 @@ importers:
       '@lab/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lab/guard':
-        specifier: workspace:*
-        version: link:../guard
       '@solana/web3.js':
         specifier: 1.98.4
         version: 1.98.4(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)

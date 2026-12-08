@@ -3,20 +3,19 @@ import { VersionedTransaction, type Connection } from "@solana/web3.js";
 import { inspectPreparedTransfer, signatureToBase58 } from "@lab/chain";
 import type { GuardInspection, SignedWalletSubmission } from "@lab/contracts";
 import { finalizeGuardFailure } from "@lab/test-runner";
-import type { Runs } from "./runs.ts";
+import { recordWalletEvent, type Runs } from "./runs.ts";
 import { ApiError, type IdempotencyKey, type RunStore, type SavedRun } from "./store.ts";
 
-function blocked(run: SavedRun, inspection: GuardInspection, store: RunStore, key: IdempotencyKey) {
+function blocked(run: SavedRun, inspection: GuardInspection, store: RunStore, key: IdempotencyKey,
+  walletOutcome: "APPROVED" | "UNKNOWN" = "UNKNOWN") {
   const next = structuredClone(run);
   const { view } = next;
   view.runRevision++;
   view.guardInspection = inspection;
   finalizeGuardFailure(view);
-  view.verdict.walletOutcome = "UNKNOWN";
+  view.verdict.walletOutcome = walletOutcome;
   view.verdict.reasons.push(...inspection.checks.filter(check => !check.passed).map(check => check.name));
-  view.events.push({ runId: view.runId, eventId: crypto.randomUUID(), timestamp: new Date().toISOString(),
-    sequence: (view.events.at(-1)?.sequence ?? 0) + 1, type: "SIGNED_MESSAGE_BLOCKED_BEFORE_SUBMIT",
-    walletRequestId: view.walletRequest!.walletRequestId, data: { reasons: view.verdict.reasons } });
+  recordWalletEvent(view, "SIGNED_MESSAGE_BLOCKED_BEFORE_SUBMIT", { ...inspection, reasons: view.verdict.reasons });
   return store.commit(run, next, key).view;
 }
 
@@ -56,17 +55,23 @@ export async function submitSignedWallet(
     await inspectPreparedTransfer(connection, wallet, run.limits, { intent: view.intent, proposal: view.proposal,
       enforceIntent: true, onGuardInspection: result => { inspection = result; } }, input.signedTransactionBase64, "signed");
     if (!inspection || inspection.effect !== "ALLOW") throw new Error();
-    if (await connection.getBlockHeight("confirmed") > wallet.lastValidBlockHeight || Date.parse(wallet.expiresAt) <= Date.now()) {
+    const height = await connection.getBlockHeight("confirmed");
+    const deadline = Date.parse(wallet.expiresAt);
+    if (!Number.isSafeInteger(height) || height < 0 || !Number.isFinite(deadline)) throw new Error();
+    if (height > wallet.lastValidBlockHeight || deadline <= Date.now()) {
       return blocked(run, { ...inspection, effect: "BLOCK", checks: [...inspection.checks,
-        { name: "BLOCKHASH_EXPIRED", passed: false, detail: "The signing window expired before submission." }] }, store, key);
+        { name: "BLOCKHASH_EXPIRED", passed: false, detail: "The signing window expired before submission." }] }, store, key, "APPROVED");
     }
   } catch {
-    if (inspection?.effect === "BLOCK") return blocked(run, inspection, store, key);
+    if (inspection?.effect === "BLOCK") return blocked(run, inspection, store, key, "APPROVED");
     throw new ApiError(503, "SIGNED_CHECK_UNAVAILABLE", "The signed transaction could not be verified before submission.");
   }
 
   // SQLite's revision CAS and unique signature reserve the only broadcast before the network call.
-  const saved = runs.result(run, { ...input, outcome: "SIGNATURE_RETURNED", signature }, key, true);
+  const verifiedRun = structuredClone(run);
+  verifiedRun.view.guardInspection = inspection;
+  recordWalletEvent(verifiedRun.view, "SIGNED_MESSAGE_VERIFIED_BEFORE_SUBMIT", { ...inspection });
+  const saved = runs.result(verifiedRun, { ...input, outcome: "SIGNATURE_RETURNED", signature }, key, true);
   if (!saved.replay) {
     try {
       await connection.sendRawTransaction(bytes, { skipPreflight: false, maxRetries: 0, preflightCommitment: "confirmed" });
