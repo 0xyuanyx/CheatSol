@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./transaction": "./src/transaction.ts"
+    "./transaction": "./src/transaction.ts",
+    "./sign": "./src/sign.ts"
   },
   "dependencies": {
     "@solana/web3.js": "1.98.4",

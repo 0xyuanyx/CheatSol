@@ -21,6 +21,12 @@
 
 공통 계약 커밋 `5c3df3d`. Node 24에서 `pnpm install --frozen-lockfile` 및 두 패키지의 ESM import가 성공했다. 패키지에 선언된 upstream peer 버전 경고는 남는다. 설치된 plugin-token의 native transfer는 core의 `signOrSendTX`로 instruction을 넘긴다. core는 수수료 지시를 추가한 v0 메시지를 `wallet.signTransaction`에 넘긴다. 이 지점에서 미서명 원본을 확보하고 로컬 Guard 또는 Phantom sign-only 경로에 전달한다. SDK에는 개인키를 주지 않는다. SDK 실제 송금과 지갑 수동 인수는 각 실행 후 기록한다.
 
+### P1–P2 SDK 원본 거래와 독립 Guard
+
+브랜치 기준 계약·의존성 커밋 `732ca2f`. `packages/agent-kit`은 공식 token plugin이 custom wallet의 `signTransaction`에 제공한 v0 원본을 포착한다. 실제 서명 키와 제출 메서드는 SDK에 노출되지 않는다. `packages/guard`와 `packages/chain`은 메시지, 승인 조건, RPC genesis, 수수료를 검사한다. `pnpm guard:pack`은 다른 프로젝트에 설치할 수 있는 패키지를 `data/guard-dist`에 만든다. 기존 legacy 거래 검사도 같은 디코더를 사용한다.
+
+독립 재조회한 로컬 원장 결과는 샘플 슬롯 1433(수수료 5,200), SDK 슬롯 1127(5,000)이다. 두 실행에서 각각 A가 10,000,000 lamports를 받았고 RPC의 서명된 원본이 기록된 바이트와 같았다. SDK 고정 제안 단독 실행에서도 슬롯 987의 정상 송금을 확인했다. 신규 Devnet은 USD 가치가 없는 테스트 자금만 사용하며, 현재는 실제 RPC 미서명 준비와 수수료 5,000 확인까지 완료했다. 실기 승인은 대기 중이다.
+
 ## G4 최종 인수
 
 | 항목 | 확인 결과 |

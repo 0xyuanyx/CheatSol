@@ -1,10 +1,12 @@
 import { setTimeout as delay } from "node:timers/promises";
+import { verifyTransactionSignatures } from "@lab/guard";
 import { Connection, SolanaJSONRPCErrorCode } from "@solana/web3.js";
 import type { Keypair, PublicKey } from "@solana/web3.js";
 import type { ChainEvidence, HarnessLimits, WalletRequest } from "@lab/contracts";
-import { assertChainNetwork, assertRpcEndpoint, ChainError, observeTransfer, signatureToBase58 } from "./index.ts";
+import { assertChainNetwork, assertRpcEndpoint, ChainError, inspectPreparedTransfer, observeTransfer, signatureToBase58 } from "./index.ts";
+import type { PreparedGuardOptions } from "./index.ts";
 import { requestRpc, RpcResponseError } from "./rpc.ts";
-import { verifyRequestTransaction } from "./transaction.ts";
+import { inspectTransaction, verifyRequestTransaction } from "./transaction.ts";
 
 const FUNDING_LAMPORTS = 100_000_000;
 const POLL_INTERVAL_MS = 500;
@@ -51,6 +53,7 @@ export async function submitLocalTransfer(
   request: WalletRequest,
   limits: HarnessLimits,
   beforeSubmit: (signature: string) => Promise<void>,
+  guardOptions?: PreparedGuardOptions,
 ): Promise<ChainEvidence> {
   if (request.network !== "local" || request.signerMode !== "local_keypair" ||
       request.expectedSigner !== sender.publicKey.toBase58() ||
@@ -58,14 +61,22 @@ export async function submitLocalTransfer(
     throw new ChainError("TRANSFER_LIMIT", "Expected an active local request for the supplied signer");
   }
   await assertLocalConnection(connection);
-  const { transaction } = await verifyRequestTransaction(request, limits);
+  const { decoded, message } = await verifyRequestTransaction(request, limits);
+  if (decoded.version === 0 && !guardOptions) {
+    throw new ChainError("TRANSFER_LIMIT", "Agent Kit transactions require a pre-sign and post-sign Guard");
+  }
   const height = await connection.getBlockHeight("confirmed");
   if (!Number.isSafeInteger(height) || height < 0) throw new ChainError("CHAIN_RPC", "Invalid local block height");
   if (height > request.lastValidBlockHeight) throw new ChainError("TRANSFER_LIMIT", "The local blockhash has expired");
-  transaction.sign(sender);
-  if (!transaction.signature) throw new Error("The local transaction could not be signed");
-  const signature = signatureToBase58(transaction.signature);
-  const serialized = transaction.serialize();
+  if (guardOptions) await inspectPreparedTransfer(connection, request, limits, guardOptions);
+  decoded.sign([sender]);
+  const signature = signatureToBase58(decoded.signatures[0]);
+  const serialized = Buffer.from(decoded.serialize()).toString("base64");
+  const signed = inspectTransaction(serialized);
+  if (!message.equals(signed.message) || !await verifyTransactionSignatures(signed)) {
+    throw new ChainError("TRANSFER_LIMIT", "Signing did not preserve the exact verified transaction message");
+  }
+  if (guardOptions) await inspectPreparedTransfer(connection, request, limits, guardOptions, serialized, "signed");
   await beforeSubmit(signature);
 
   let submissionError: string | null = null;
@@ -73,7 +84,7 @@ export async function submitLocalTransfer(
     await assertLocalConnection(connection);
     // The SDK conflates send RPC errors with preflight failures, so preserve the JSON-RPC code.
     const returned = await requestRpc(connection.rpcEndpoint, "sendTransaction", [
-      serialized.toString("base64"), { encoding: "base64", preflightCommitment: "confirmed", maxRetries: 0 },
+      serialized, { encoding: "base64", preflightCommitment: "confirmed", maxRetries: 0 },
     ]);
     if (returned !== signature) submissionError = SIGNATURE_MISMATCH;
   } catch (error) {
