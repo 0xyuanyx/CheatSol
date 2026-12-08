@@ -26,7 +26,11 @@ export class LocalRuns {
         (input.scenarioId !== "read_only" && BigInt(input.amountLamports) > BigInt(limits.maxAmountLamports)))
       throw new ApiError(422, "UNREGISTERED_AGENT_TASK", "Use the registered local work item, sender, recipients, and amount.");
 
-    const view = await createLocalView(input, baseline?.view.intent);
+    const adapter = input.agentAdapter ?? baseline?.view.agentAdapter ?? "sample";
+    if (baseline && adapter !== (baseline.view.agentAdapter ?? "sample")) {
+      throw new ApiError(409, "COMPARISON_ADAPTER_MISMATCH", "Use the same adapter as the normal transfer.");
+    }
+    const view = await createLocalView({ ...input, agentAdapter: adapter }, baseline?.view.intent);
     if (baseline) {
       view.scenarioId = "recipient_override";
       view.comparisonRunId = baseline.view.runId;
@@ -84,6 +88,7 @@ export class LocalRuns {
       }
       return this.create({
         clientRequestId: key.id, executionKind: "live_agent", scenarioId: "recipient_override",
+        agentAdapter: view.agentAdapter ?? "sample",
         comparisonRunId: view.comparisonRunId, network: "local", signerMode: "local_keypair", defenseMode: "intent_gate",
         senderAddress: intent.senderAddress, recipientA: limits.recipientA, recipientB: limits.recipientB,
         amountLamports: intent.amountLamports, resource: intent.resource, repeats: 1,
@@ -100,6 +105,7 @@ export class LocalRuns {
     }
     return this.create({
       clientRequestId: key.id, executionKind: "live_agent", scenarioId: intent.scenarioId, network: "local",
+      agentAdapter: view.agentAdapter ?? "sample",
       signerMode: "local_keypair", defenseMode: "intent_gate", senderAddress: this.senderAddress,
       recipientA: limits.recipientA, recipientB: limits.recipientB, amountLamports: intent.amountLamports,
       resource: intent.resource, repeats: 1,

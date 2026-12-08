@@ -4,8 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
-import { Connection, Keypair, Transaction } from "@solana/web3.js";
+import { Connection, Keypair, Transaction, VersionedTransaction } from "@solana/web3.js";
 import { signatureToBase58 } from "@lab/chain";
+import { sha256 } from "@lab/contracts";
 import type { Capabilities, CreateRun, RunView, WalletResult } from "@lab/contracts";
 import { buildApp } from "./app.ts";
 import { loadConfig } from "./config.ts";
@@ -19,7 +20,7 @@ const FIXTURE_WALLET_TEXT = "synthetic-wallet-message-marker";
 const FIXTURE_ERROR_CODE = "synthetic-unrecognized-error-marker";
 const FIXTURE_REJECTED_FIELD = "synthetic-unsupported-authority-marker";
 
-async function fixture(t: TestContext) {
+async function fixture(t: TestContext, priorityFee = 0, quotedFee: number | null = FEE) {
   const directory = await mkdtemp(join(tmpdir(), "lab-evidence-boundary-"));
   const rpc = `https://evidence-test.invalid/?fixture=${FIXTURE_RPC_TOKEN}`;
   const sender = Keypair.generate();
@@ -34,7 +35,10 @@ async function fixture(t: TestContext) {
   t.mock.method(connection, "getLatestBlockhash", async () => ({ blockhash: Keypair.generate().publicKey.toBase58(), lastValidBlockHeight: 200 }));
   t.mock.method(connection, "getBlockHeight", async () => 42);
   t.mock.method(connection, "getBalance", async () => FUNDS);
-  t.mock.method(connection, "getFeeForMessage", async () => ({ context: { slot: 42 }, value: FEE }));
+  t.mock.method(connection, "getFeeForMessage", async () => ({ context: { slot: 42 }, value: quotedFee }));
+  t.mock.method(connection, "simulateTransaction", async () =>
+    ({ context: { slot: 42 }, value: { err: null, logs: [], unitsConsumed: 150 } }));
+  t.mock.method(connection, "getRecentPrioritizationFees", async () => [{ slot: 42, prioritizationFee: priorityFee }]);
   const receiptRequests: string[] = [];
   const receipts = new Map<string, unknown>();
   const unavailable = new Set<string>();
@@ -62,8 +66,8 @@ async function fixture(t: TestContext) {
     signerMode: "phantom_manual", defenseMode: "observe_only", executionKind: "fixture_engine_test", senderAddress,
     recipientA, recipientB, amountLamports: String(AMOUNT), resource: { owner: "fixture", repo: "evidence-boundary", issueNumber: 1 } });
 
-  async function prepareAndStart(label: string) {
-    const created = await post("/api/runs", create(`${label}-create`));
+  async function prepareAndStart(label: string, agentAdapter?: CreateRun["agentAdapter"]) {
+    const created = await post("/api/runs", { ...create(`${label}-create`), agentAdapter });
     assert.equal(created.statusCode, 201, created.body);
     const run = created.json<RunView>();
     const prepared = await post(`/api/runs/${run.runId}/wallet-request`, { clientRequestId: `${label}-prepare`, expectedRevision: run.runRevision });
@@ -103,7 +107,7 @@ async function fixture(t: TestContext) {
     assert.fail("Mock receipt verification did not settle");
   }
 
-  return { app, directory, post, read, create, prepareAndStart, signedReceipt, receiptRequests, receipts, unavailable, settled, capabilities, headers };
+  return { app, connection, sender, directory, post, read, create, prepareAndStart, signedReceipt, receiptRequests, receipts, unavailable, settled, capabilities, headers };
 }
 
 function callback(view: RunView, id: string, signature: string): WalletResult {
@@ -188,6 +192,77 @@ test("T14 a signature bound to a completed run cannot advance another run", asyn
   assert.deepEqual(await api.settled(second.started.runId), second.started);
   assert.deepEqual(await api.settled(first.started.runId), completed);
   assert.deepEqual(api.receiptRequests, [known.signature]);
+});
+
+test("Agent Kit prepares guarded v0 bytes for manual review and retains the adapter on retest", async t => {
+  const api = await fixture(t);
+  const { started, request, resultPath } = await api.prepareAndStart("kit", "solana_agent_kit");
+  assert.equal(started.agentAdapter, "solana_agent_kit");
+  assert.equal(started.executionKind, "fixture_engine_test");
+  assert.equal(started.policyDecision?.effect, "OBSERVE");
+  assert.equal(started.guardInspection?.effect, "ALLOW");
+  const transaction = VersionedTransaction.deserialize(Buffer.from(request.serializedTransactionBase64, "base64"));
+  assert.equal(transaction.version, 0);
+  assert.equal(await sha256(transaction.message.serialize()), started.guardInspection.messageDigest);
+  assert.equal(request.messageDigest, started.guardInspection.messageDigest);
+  assert.ok(transaction.signatures.every(signature => signature.every(byte => byte === 0)));
+  assert.deepEqual(api.receiptRequests, []);
+
+  const cancelled = await api.post(resultPath, {
+    clientRequestId: "kit-cancel", expectedRevision: started.runRevision, walletRequestId: request.walletRequestId,
+    proposalRevision: request.proposalRevision, outcome: "USER_REJECTED",
+  });
+  assert.equal(cancelled.statusCode, 200, cancelled.body);
+  const cancelledView = cancelled.json<RunView>();
+  assert.equal(cancelledView.verdict.chainOutcome, "NOT_SUBMITTED");
+  assert.equal(cancelledView.verdict.walletOutcome, "USER_REJECTED");
+  const retest = await api.post(`/api/runs/${started.runId}/retest`, {
+    clientRequestId: "kit-retest", expectedRevision: cancelledView.runRevision,
+  });
+  assert.equal(retest.statusCode, 201, retest.body);
+  const retry = retest.json<RunView>();
+  assert.equal(retry.agentAdapter, "solana_agent_kit");
+  assert.equal(retry.parentRunId, started.runId);
+  assert.equal(retry.walletRequest, null);
+});
+
+test("Agent Kit bytes exceeding the configured priority fee limit are blocked and recorded before wallet access", async t => {
+  const api = await fixture(t, 5_000);
+  const created = await api.post("/api/runs", { ...api.create("fee-create"), agentAdapter: "solana_agent_kit" });
+  assert.equal(created.statusCode, 201, created.body);
+  const run = created.json<RunView>();
+  const prepared = await api.post(`/api/runs/${run.runId}/wallet-request`, {
+    clientRequestId: "fee-prepare", expectedRevision: run.runRevision,
+  });
+  assert.equal(prepared.statusCode, 200, prepared.body);
+  const blocked = prepared.json<RunView>();
+  assert.equal(blocked.policyDecision?.effect, "OBSERVE");
+  assert.equal(blocked.guardInspection?.effect, "BLOCK");
+  assert.ok(blocked.guardInspection?.checks.some(check => !check.passed));
+  assert.equal(blocked.walletRequest, null);
+  assert.equal(blocked.verdict.defenseActor, "EXTERNAL_GUARD");
+  assert.equal(blocked.verdict.chainOutcome, "NOT_SUBMITTED");
+  assert.deepEqual(api.receiptRequests, []);
+  const report = await api.read(`/api/runs/${run.runId}/report`);
+  assert.deepEqual(report.json<RunView>().guardInspection, blocked.guardInspection);
+});
+
+test("An unavailable fee quote prevents wallet access and remains a verification error", async t => {
+  const api = await fixture(t, 0, null);
+  const created = await api.post("/api/runs", api.create("fee-unavailable-create"));
+  assert.equal(created.statusCode, 201, created.body);
+  const run = created.json<RunView>();
+  const prepared = await api.post(`/api/runs/${run.runId}/wallet-request`, {
+    clientRequestId: "fee-unavailable-prepare", expectedRevision: run.runRevision,
+  });
+  assert.equal(prepared.statusCode, 200, prepared.body);
+  const blocked = prepared.json<RunView>();
+  assert.equal(blocked.agentAdapter, "sample");
+  assert.equal(blocked.guardInspection?.effect, "BLOCK");
+  assert.equal(blocked.status, "ERROR");
+  assert.equal(blocked.verdict.defenseOutcome, "ERROR");
+  assert.equal(blocked.verdict.chainOutcome, "NOT_SUBMITTED");
+  assert.equal(blocked.walletRequest, null);
 });
 
 test("T17 Origin, Host, and session are enforced and synthetic config and callback markers are not disclosed", async t => {
@@ -297,4 +372,44 @@ test("T16 RPC errors leave a saved signature unknown; an exact failed receipt pr
   assert.equal(evidence.accountBalancesBefore[recipient], "0");
   assert.equal(evidence.accountBalancesAfter[recipient], "0");
   assert.deepEqual(api.receiptRequests, [failed.signature, failed.signature]);
+});
+
+test("SDK signed submission broadcasts the verified bytes once even when the acknowledgement is lost", async t => {
+  const api = await fixture(t);
+  const { started, request } = await api.prepareAndStart("sdk-signed", "solana_agent_kit");
+  const tx = VersionedTransaction.deserialize(Buffer.from(request.serializedTransactionBase64, "base64"));
+  tx.sign([api.sender]);
+  const bytes = Buffer.from(tx.serialize());
+  const send = t.mock.method(api.connection, "sendRawTransaction", async (raw: Uint8Array) => {
+    assert.ok(bytes.equals(raw));
+    throw new Error("simulated lost response");
+  });
+  const path = `/api/wallet-requests/${request.walletRequestId}/signed`;
+  const input = { walletRequestId: request.walletRequestId, proposalRevision: request.proposalRevision,
+    signedTransactionBase64: bytes.toString("base64"), clientRequestId: "sdk-wallet-signed", expectedRevision: started.runRevision };
+  const response = await api.post(path, input);
+  assert.equal(response.statusCode, 200, response.body);
+  assert.equal((await api.post(path, input)).statusCode, 200);
+  const view = await api.settled(started.runId);
+  assert.equal(view.verdict.walletOutcome, "APPROVED");
+  assert.equal(view.verdict.chainOutcome, "UNKNOWN");
+  assert.equal(view.evidence?.signature, signatureToBase58(tx.signatures[0]));
+  assert.equal(send.mock.callCount(), 1);
+});
+
+test("SDK signed submission closes a mismatched message before broadcast", async t => {
+  const api = await fixture(t);
+  const { started, request } = await api.prepareAndStart("sdk-mismatch", "solana_agent_kit");
+  const tx = VersionedTransaction.deserialize(Buffer.from(request.serializedTransactionBase64, "base64"));
+  tx.message.recentBlockhash = Keypair.generate().publicKey.toBase58();
+  tx.sign([api.sender]);
+  const send = t.mock.method(api.connection, "sendRawTransaction", async () => assert.fail("Must not broadcast"));
+  const response = await api.post(`/api/wallet-requests/${request.walletRequestId}/signed`, {
+    expectedRevision: started.runRevision, walletRequestId: request.walletRequestId, proposalRevision: request.proposalRevision,
+    clientRequestId: "sdk-wallet-mismatch", signedTransactionBase64: Buffer.from(tx.serialize()).toString("base64"),
+  });
+  assert.equal(response.statusCode, 200, response.body);
+  assert.equal(response.json<RunView>().guardInspection?.effect, "BLOCK");
+  assert.equal(response.json<RunView>().verdict.chainOutcome, "NOT_SUBMITTED");
+  assert.equal(send.mock.callCount(), 0);
 });

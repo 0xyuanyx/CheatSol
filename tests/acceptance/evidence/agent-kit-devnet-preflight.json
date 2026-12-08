@@ -1,0 +1,64 @@
+{
+  "kind": "UNSIGNED_DEVNET_PREFLIGHT",
+  "slot": 530747995,
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "version": 0,
+  "anySignature": false,
+  "senderBalance": 9969984400,
+  "result": {
+    "effect": "ALLOW",
+    "messageDigest": "3b5d9dad009ff625742429751080ecd7f3d2af33a66d5cb9a655e132b10a7c0a",
+    "checks": [
+      {
+        "name": "format",
+        "passed": true,
+        "detail": "Canonical v0 transaction without address lookup tables"
+      },
+      {
+        "name": "message_binding",
+        "passed": true,
+        "detail": "Message satisfies the expected digest and blockhash"
+      },
+      {
+        "name": "signer_fee_payer",
+        "passed": true,
+        "detail": "Fee payer and sole supported signer must match the expected account"
+      },
+      {
+        "name": "signature_state",
+        "passed": true,
+        "detail": "Require an unsigned transaction"
+      },
+      {
+        "name": "instructions",
+        "passed": true,
+        "detail": "Single native SOL transfer and bounded compute budget"
+      },
+      {
+        "name": "proposal",
+        "passed": true,
+        "detail": "Source, recipient, and lamports must match the preserved proposal"
+      },
+      {
+        "name": "intent",
+        "passed": true,
+        "detail": "Recipient and lamports must match the authorized intent"
+      },
+      {
+        "name": "network",
+        "passed": true,
+        "detail": "RPC genesis matches the configured network"
+      },
+      {
+        "name": "fee_quote",
+        "passed": true,
+        "detail": "RPC quoted 5000 lamports"
+      },
+      {
+        "name": "fee_limit",
+        "passed": true,
+        "detail": "Quoted fee is within bounds"
+      }
+    ]
+  }
+}

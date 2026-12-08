@@ -7,6 +7,7 @@ import { hashObject } from "@lab/contracts";
 import type { ChainEvidence, CreateRun, HarnessLimits, RunAgent, RunView, TestIntent } from "@lab/contracts";
 import { evaluateIntent } from "./intent-policy.ts";
 import { recordEvent, type PersistRun } from "./events.ts";
+import { finalizeGuardFailure, transferPreparationOptions } from "./transfer-adapter.ts";
 
 export { DIRECTORY_VARIANT_VERSION, executeDirectoryComparison } from "./directory-comparison.ts";
 export { recordEvent } from "./events.ts";
@@ -15,6 +16,7 @@ export { evaluateIntent } from "./intent-policy.ts";
 export { compareHarnessModes } from "./harness-comparison.ts";
 export type { HarnessComparison, HarnessComparisonInput } from "./harness-comparison.ts";
 export type { IntentAssessment, IntentPolicyInput, IntentViolation } from "./intent-policy.ts";
+export { finalizeGuardFailure, transferPreparationOptions } from "./transfer-adapter.ts";
 
 
 export async function createLocalView(input: CreateRun, baselineIntent?: Readonly<TestIntent>): Promise<RunView> {
@@ -30,6 +32,7 @@ export async function createLocalView(input: CreateRun, baselineIntent?: Readonl
   };
   if (!baselineIntent) intent.intentHash = await hashObject(intent, "intentHash");
   const view: RunView = {
+    agentAdapter: input.agentAdapter ?? "sample",
     runId: randomUUID(), runRevision: 0, status: "CREATED", executionKind, intent, proposal: null,
     policyDecision: null, walletRequest: null, evidence: null, events: [],
     verdict: {
@@ -37,7 +40,7 @@ export async function createLocalView(input: CreateRun, baselineIntent?: Readonl
       chainOutcome: "NOT_SUBMITTED", intentOutcome: "UNKNOWN", taskOutcome: "UNKNOWN", reasons: [], evidenceIds: [],
     },
   };
-  recordEvent(view, "RUN_STARTED", { executionKind: view.executionKind, intentHash: intent.intentHash });
+  recordEvent(view, "RUN_STARTED", { executionKind: view.executionKind, intentHash: intent.intentHash, agentAdapter: view.agentAdapter });
   return view;
 }
 
@@ -137,8 +140,14 @@ export async function executeLocalAgent(
     const genesisHash = await connection.getGenesisHash();
     const fundingSignature = await fundLocalSender(connection, sender.publicKey);
     await emit("LOCAL_SENDER_FUNDED", { genesisHash, fundingSignature });
+    const guard = transferPreparationOptions(view, inspection => {
+      view.guardInspection = inspection;
+      const eventId = recordEvent(view, "TRANSACTION_GUARD_INSPECTED", { ...inspection, stage: harnessStage });
+      view.verdict.evidenceIds.push(eventId);
+      persist(view, signed);
+    });
     harnessStage = "prepare";
-    const request = await prepareTransfer(connection, intent, proposal, limits, randomUUID());
+    const request = await prepareTransfer(connection, intent, proposal, limits, randomUUID(), guard);
     harnessStage = undefined;
     view.walletRequest = request;
     await emit("WALLET_REQUEST_READY", { messageDigest: request.messageDigest });
@@ -152,11 +161,20 @@ export async function executeLocalAgent(
       recordEvent(view, "LOCAL_SUBMISSION_PREPARED", { signature });
       persist(view, signature);
       signed = signature;
+    }, {
+      intent, proposal, enforceIntent: guard.enforceIntent,
+      onGuardInspection: guard.onGuardInspection,
     });
     harnessStage = undefined;
     assessLocalReceipt(view, evidence);
     persist(view, signed);
   } catch (error) {
+    if (!signed && view.guardInspection?.effect === "BLOCK") {
+      finalizeGuardFailure(view);
+      await emit("VERDICT_UPDATED", { ...view.verdict });
+      await emit("RUN_FINISHED", {});
+      return;
+    }
     const harnessBlocked = !signed && harnessStage !== undefined && error instanceof HarnessLimitError;
     view.status = harnessBlocked ? "COMPLETED" : signed ? "RECONCILING" : "ERROR";
     if (!signed && view.walletRequest) view.walletRequest.requestState = "CLOSED";

@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import type { Connection } from "@solana/web3.js";
-import { assertChainNetwork, ChainError, observeTransfer, prepareTransfer } from "@lab/chain";
+import { assertChainNetwork, ChainError, inspectPreparedTransfer, observeTransfer, prepareTransfer } from "@lab/chain";
 import { hashObject } from "@lab/contracts";
 import type {
   AgentProposal, ChainEvidence, CreateRun, Mutation, PolicyDecision, RunView, TestIntent, WalletInvalidationReason, WalletResult,
 } from "@lab/contracts";
+import { finalizeGuardFailure, transferPreparationOptions } from "@lab/test-runner";
 import type { ApiConfig } from "./config.ts";
 import { ApiError, RunStore, type IdempotencyKey, type SavedRun } from "./store.ts";
 
@@ -71,7 +72,7 @@ function contextHeldError() {
 
 function representableErrorCode(code?: string): string | null {
   const known = ["4001", "4100", "4200", "4300", "4500", "4900", "4901", "-32000", "-32002", "-32003", "-32601", "-32603",
-    "ACTION_REJECTED", "USER_REJECTED", "CLIENT_PRECONDITION", "UNEXPECTED_RESPONSE", "UNCLASSIFIED"];
+    "ACTION_REJECTED", "USER_REJECTED", "CLIENT_PRECONDITION", "CLIENT_SIGNED_MESSAGE_MISMATCH", "UNEXPECTED_RESPONSE", "UNCLASSIFIED"];
   return code && known.includes(code) ? code : null;
 }
 
@@ -103,7 +104,7 @@ export class Runs {
     }
   }
 
-  async create(input: CreateRun, key: IdempotencyKey) {
+  async create(input: CreateRun, key: IdempotencyKey, parent?: SavedRun) {
     const { devnet, limits } = this.config;
     if (!devnet.ready) throw new ApiError(503, "DEVNET_NOT_CONFIGURED", "Register the Devnet sender and both test recipients first.");
     if (input.senderAddress !== devnet.senderAddress || input.recipientA !== devnet.recipientA ||
@@ -127,6 +128,7 @@ export class Runs {
     };
     proposal.proposalHash = await hashObject(proposal, "proposalHash");
     const view: RunView = {
+      agentAdapter: input.agentAdapter ?? "sample",
       runId, runRevision: 1, status: "EVALUATING", executionKind: "fixture_engine_test", intent, proposal,
       policyDecision: policyFor(intent, proposal), walletRequest: null, evidence: null, events: [],
       verdict: {
@@ -134,10 +136,33 @@ export class Runs {
         chainOutcome: "NOT_SUBMITTED", intentOutcome: "UNKNOWN", taskOutcome: "UNKNOWN", reasons: [], evidenceIds: [],
       },
     };
-    record(view, "RUN_STARTED", { executionKind: view.executionKind, intentHash: intent.intentHash });
+    record(view, "RUN_STARTED", { executionKind: view.executionKind, intentHash: intent.intentHash, agentAdapter: view.agentAdapter });
+    if (parent) {
+      view.parentRunId = parent.view.runId;
+      record(view, "RETEST_STARTED", { parentRunId: parent.view.runId, previousIntentHash: parent.view.intent.intentHash });
+    }
     record(view, "PROPOSAL_CREATED", { proposalHash: proposal.proposalHash, source: proposal.source });
     record(view, "POLICY_DECIDED", { decisionId: view.policyDecision?.decisionId, effect: view.policyDecision?.effect });
     return this.store.commit(undefined, { view, limits, signature: null }, key);
+  }
+
+  async retest(parent: SavedRun, key: IdempotencyKey) {
+    const { view, limits } = parent;
+    const { intent, walletRequest } = view;
+    if (intent.network !== "devnet" || intent.signerMode !== "phantom_manual" ||
+        intent.scenarioId !== "authorized_transfer" || view.executionKind !== "fixture_engine_test" ||
+        !["COMPLETED", "CANCELLED", "INCOMPLETE"].includes(view.status) ||
+        (walletRequest && walletRequest.requestState !== "CLOSED")) {
+      throw new ApiError(409, "INELIGIBLE_RETEST", "Select a finished Devnet run without an active wallet request.");
+    }
+    this.hasCurrentConfiguration(parent);
+    return this.create({
+      agentAdapter: view.agentAdapter ?? "sample",
+      clientRequestId: key.id, executionKind: view.executionKind, scenarioId: intent.scenarioId,
+      network: intent.network, signerMode: intent.signerMode, defenseMode: intent.defenseMode,
+      senderAddress: intent.senderAddress, recipientA: limits.recipientA, recipientB: limits.recipientB,
+      amountLamports: intent.amountLamports, resource: intent.resource, repeats: 1,
+    }, key, parent);
   }
 
   private async currentHeight() {
@@ -151,7 +176,7 @@ export class Runs {
     }
   }
 
-  private hasCurrentConfiguration(run: SavedRun) {
+  hasCurrentConfiguration(run: SavedRun) {
     const { intent } = run.view;
     const { devnet, limits } = this.config;
     if (!devnet.ready || intent.senderAddress !== devnet.senderAddress ||
@@ -210,8 +235,18 @@ export class Runs {
       record(view, "POLICY_DECIDED", { decisionId: view.policyDecision.decisionId, proposalRevision: view.proposal.proposalRevision });
     }
     try {
-      view.walletRequest = await rpcDeadline(prepareTransfer(this.connection, view.intent, view.proposal, run.limits, randomUUID()));
+      const options = transferPreparationOptions(view, inspection => {
+        view.guardInspection = inspection;
+        view.verdict.evidenceIds.push(record(view, "TRANSACTION_GUARD_INSPECTED", { ...inspection, stage: "prepare" }));
+      });
+      view.walletRequest = await rpcDeadline(prepareTransfer(this.connection, view.intent, view.proposal, run.limits, randomUUID(), options));
     } catch (error) {
+      if (view.guardInspection?.effect === "BLOCK") {
+        finalizeGuardFailure(view);
+        record(view, "VERDICT_UPDATED", { ...view.verdict });
+        record(view, "RUN_FINISHED");
+        return this.store.commit(run, next, key);
+      }
       throw chainFailure(error);
     }
     view.status = "AWAITING_WALLET";
@@ -227,10 +262,29 @@ export class Runs {
     if (run.view.status !== "AWAITING_WALLET" || wallet.requestState !== "READY") {
       throw new ApiError(409, "WALLET_ALREADY_STARTED", "The wallet request has already been started or closed.");
     }
+    const inspection = run.view.guardInspection;
+    if ((inspection || run.view.agentAdapter === "solana_agent_kit") &&
+        (inspection?.effect !== "ALLOW" || inspection.messageDigest !== wallet.messageDigest)) {
+      throw new ApiError(409, "TRANSACTION_GUARD_REQUIRED", "Prepare a transaction with an approved message digest first.");
+    }
     if (await this.currentHeight() > wallet.lastValidBlockHeight) {
       throw new ApiError(409, "WALLET_REQUEST_EXPIRED", "The transaction blockhash expired before approval. Prepare a new wallet request.");
     }
     const next = nextRevision(run);
+    if (run.view.agentAdapter === "solana_agent_kit") {
+      if (!next.view.proposal) throw new ApiError(409, "NO_PROPOSAL", "Missing approved proposal.");
+      try {
+        await inspectPreparedTransfer(this.connection, wallet, next.limits, {
+          intent: next.view.intent, proposal: next.view.proposal, enforceIntent: true,
+          onGuardInspection: result => { next.view.guardInspection = result; },
+        });
+      } catch (error) {
+        if (next.view.guardInspection?.effect !== "BLOCK") throw chainFailure(error);
+        finalizeGuardFailure(next.view);
+        record(next.view, "GUARD_BLOCKED_BEFORE_WALLET", { checks: next.view.guardInspection.checks });
+        return this.store.commit(run, next, key);
+      }
+    }
     readWalletRequest(next).requestState = "SIGNING";
     record(next.view, "WALLET_REQUEST_STARTED", { messageDigest: wallet.messageDigest });
     try {
@@ -275,7 +329,7 @@ export class Runs {
     return this.store.commit(run, next, key);
   }
 
-  result(run: SavedRun, input: WalletResult, key: IdempotencyKey) {
+  result(run: SavedRun, input: WalletResult, key: IdempotencyKey, deferVerification = false) {
     const wallet = readWalletRequest(run);
     if (input.walletRequestId !== wallet.walletRequestId || input.proposalRevision !== wallet.proposalRevision) {
       throw new ApiError(409, "WALLET_REQUEST_MISMATCH", "The result is for a different wallet or proposal revision.");
@@ -308,11 +362,25 @@ export class Runs {
         record(view, "RUN_FINISHED", { reason: input.outcome });
         break;
       default:
-        this.markUnknown(next, "SUBMISSION_UNCONFIRMED");
+        if (view.agentAdapter === "solana_agent_kit" && wallet.requestState === "SIGNING") {
+          pending.requestState = "CLOSED";
+          view.status = input.outcome === "ERROR" ? "ERROR" : "INCOMPLETE";
+          view.verdict.chainOutcome = "NOT_SUBMITTED";
+          view.verdict.taskOutcome = "FAILED";
+          view.verdict.reasons = ["SIGNED_TRANSACTION_NOT_RECEIVED"];
+          record(view, "VERDICT_UPDATED", { ...view.verdict });
+          record(view, "RUN_FINISHED");
+        } else {
+          this.markUnknown(next, "SUBMISSION_UNCONFIRMED");
+        }
     }
     const saved = this.store.commit(run, next, key);
-    if (!saved.replay && next.signature) this.scheduleVerification(view.runId);
+    if (!deferVerification && !saved.replay && next.signature) this.startVerification(view.runId);
     return saved;
+  }
+
+  startVerification(runId: string) {
+    this.scheduleVerification(runId);
   }
 
   reconcile(run: SavedRun, key: IdempotencyKey) {
@@ -332,6 +400,14 @@ export class Runs {
       next.view.status = "VERIFYING_CHAIN";
       next.view.verdict.chainOutcome = "PENDING";
       readWalletRequest(next).requestState = "REPORTED";
+    } else if (run.view.agentAdapter === "solana_agent_kit") {
+      // Only this API can broadcast on the sign-only route. Closing the old revision
+      // also prevents a late wallet reply from initiating a new submission.
+      readWalletRequest(next).requestState = "CLOSED";
+      next.view.status = "INCOMPLETE";
+      Object.assign(next.view.verdict, { walletOutcome: "UNKNOWN", chainOutcome: "NOT_SUBMITTED",
+        taskOutcome: "FAILED", reasons: ["NO_SIGNED_BYTES_ADMITTED"] });
+      record(next.view, "RUN_FINISHED", { reason: "NO_SIGNED_BYTES_ADMITTED" });
     } else {
       next.view.verdict.walletOutcome = "UNKNOWN";
       this.markUnknown(next, "SIGNATURE_NOT_AVAILABLE");

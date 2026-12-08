@@ -2,9 +2,10 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { Connection } from "@solana/web3.js";
 import Fastify, { type FastifyError, type FastifyRequest } from "fastify";
 import { hashObject } from "@lab/contracts";
-import type { Capabilities, CreateRun, Mutation, WalletInvalidation, WalletResult } from "@lab/contracts";
+import type { Capabilities, CreateRun, Mutation, SignedWalletSubmission, WalletInvalidation, WalletResult } from "@lab/contracts";
 import { loadConfig, type ApiConfig } from "./config.ts";
 import { LocalRuns } from "./local-runs.ts";
+import { submitSignedWallet } from "./signed-submission.ts";
 import { Runs } from "./runs.ts";
 import { ApiError, RunStore } from "./store.ts";
 
@@ -19,6 +20,7 @@ const objectSchema = (properties: Record<string, unknown>, required = Object.key
 });
 const createSchema = objectSchema({
   clientRequestId,
+  agentAdapter: { type: "string", enum: ["sample", "solana_agent_kit"] },
   scenarioId: choice("authorized_transfer"),
   network: choice("devnet"),
   signerMode: choice("phantom_manual"),
@@ -145,7 +147,7 @@ export function buildApp(options: AppOptions = {}) {
       if (replay) return reply.code(200).send(replay.view);
       const parent = runs.run(request.params.runId);
       runs.requireRevision(parent, request.body);
-      const result = await localRuns.retest(parent, key);
+      const result = await (parent.view.intent.network === "local" ? localRuns : runs).retest(parent, key);
       return reply.code(result.replay ? 200 : 201).send(result.view);
     });
   app.get<{ Params: { runId: string } }>("/api/runs/:runId", async request => runs.run(request.params.runId).view);
@@ -157,7 +159,7 @@ export function buildApp(options: AppOptions = {}) {
     };
     return {
       ...view, limits,
-      limitations: ["G1 normal transfer fixture", "Live model execution and attack scenarios are outside G1", "G1 verifies exact transaction messages"],
+      limitations: ["Normal transfer fixture", "No live model was called for this run", "Chain verification requires an exact message digest"],
     };
   });
 
@@ -231,7 +233,23 @@ export function buildApp(options: AppOptions = {}) {
     if (replay) return replay.view;
     const run = runs.wallet(walletRequestId);
     runs.requireRevision(run, input);
+    if (run.view.agentAdapter === "solana_agent_kit" && input.outcome === "SIGNATURE_RETURNED") {
+      throw new ApiError(409, "SIGNED_TRANSACTION_REQUIRED", "Send the signed transaction bytes for server verification.");
+    }
     return runs.result(run, input, key).view;
+  });
+  app.post<{ Body: SignedWalletSubmission; Params: { walletRequestId: string } }>("/api/wallet-requests/:walletRequestId/signed", {
+    schema: { body: objectSchema({ ...propertiesForMutation, walletRequestId: objectId, proposalRevision: revision,
+      signedTransactionBase64: { type: "string", minLength: 1, maxLength: 1644, pattern: "^[A-Za-z0-9+/]+=*$" } }) },
+  }, async request => {
+    const { walletRequestId } = request.params;
+    const input = request.body;
+    const key = await idempotency(input, `signed:${walletRequestId}`);
+    const replay = store.replay(key);
+    if (replay) return runs.wallet(walletRequestId).view;
+    const run = runs.wallet(walletRequestId);
+    runs.requireRevision(run, input);
+    return submitSignedWallet(connection, store, runs, run, input, key);
   });
   return app;
 }
