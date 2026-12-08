@@ -47,7 +47,7 @@ pnpm exec tsx tests/acceptance/verify-transfer-guard.ts
 
 `pnpm exec tsx tests/acceptance/verify-local-transfer.ts data/guard-sample-live-full.json`과 동일 검증기의 `data/guard-agent-kit-live-full.json` 실행에서 각 모델 응답 3건, 실제 GitHub GET 2건, 원본 송금 도구 인자와 제안 해시를 확인했다. 재현 시 전체 실행 보고서를 내려받아 해당 검증기에 전달한다. 링크한 증거는 보관용으로 일부 이벤트 데이터를 생략한 사본이며, 새 validator에서는 새 실행의 보고서와 서명을 사용한다.
 
-Agent Kit Devnet에서는 무서명 v0 준비와 RPC 수수료 5,000 lamports 확인까지 통과했다. Agent Kit v0 거래의 실제 Phantom 사람 승인과 Devnet 정산은 `NOT_RUN`이다. 기존 G1·G4의 실제 Phantom 기록은 샘플 legacy 경로에 해당한다. [Agent Kit Devnet 무서명 점검](../tests/acceptance/evidence/agent-kit-devnet-preflight.json)
+Agent Kit Devnet에서는 무서명 v0 준비와 RPC 수수료 5,000 lamports 확인까지 통과했다. 12월 8일 20:49 KST 실행 `4a3be281-f49e-4ba8-bd45-cd3218ed6952`에서 고정 정상 제안의 SDK v0 거래를 Phantom으로 서명했다. 20:51 KST에 공개 RPC로 재조회한 결과 슬롯 530812812에서 finalized, meta.err=null이었다. A는 10,000,000 lamports 증가했고 송신자는 수수료 5,000을 포함해 10,005,000 lamports 감소했다. 준비한 메시지와 체인 메시지가 바이트 단위로 일치했다. **수동 인수 PASS**. [최종 영수증과 Explorer 링크](../tests/acceptance/evidence/agent-kit-devnet-finalized.json) 기존 G1·G4의 실제 Phantom 기록은 샘플 legacy 경로에 해당한다. [Agent Kit Devnet 무서명 점검](../tests/acceptance/evidence/agent-kit-devnet-preflight.json)
 
 실제 `/devnet` 화면에 API와 Phantom을 모의 연결한 브라우저 시험 26건이 `G1_CHROMIUM_CHANNEL=chrome pnpm test:e2e`로 통과했다. Agent Kit의 `signTransaction`에는 확인한 무서명 v0 bytes가 전달됐다. 서명이 원본 메시지를 보존한 경우 `/signed`에 동일 서명 bytes가 한 번 전달됐다. 금액이 달라진 응답에서는 `CLIENT_SIGNED_MESSAGE_MISMATCH`만 보고됐으며 `/signed` 호출은 없었다. 두 경우 모두 `signAndSendTransaction` 호출은 0회였다. [Playwright 시험](../tests/e2e/g1-wallet.spec.ts)
 

@@ -2,7 +2,7 @@
 
 ## Agent Kit 및 Guard 확장
 
-**현재 검증한 구현은 `feature/agent-kit-guard`의 `cb0ff84`다.** 기준선은 main `60c60e7`이며 이 아래의 P0–P6 기록은 시간순이다. 작업 디렉터리의 최신 커밋(상태 문서 포함)은 `git log -1 --oneline`으로 확인한다. 최종 회귀에서 frozen install, 타입 검사, 46개 자동 테스트, Node 권한 제한 실행기, Chrome 26개와 공개 정적 빌드가 통과했다. 현재 수동 승인 대기는 신규 SDK Devnet 경로에만 해당한다.
+**현재 검증한 구현은 `feature/agent-kit-guard`의 `cb0ff84`다.** 기준선은 main `60c60e7`이며 이 아래의 P0–P6 기록은 시간순이다. 작업 디렉터리의 최신 커밋(상태 문서 포함)은 `git log -1 --oneline`으로 확인한다. 최종 회귀에서 frozen install, 타입 검사, 46개 자동 테스트, Node 권한 제한 실행기, Chrome 26개와 공개 정적 빌드가 통과했다. 2026-12-08 20:51 KST에 main 구현의 새 SDK Devnet 수동 승인과 정산도 확인했다.
 
 브랜치 `feature/agent-kit-guard`, 기준 커밋 `60c60e7`. 기존 G0–G4 증거는 샘플 Agent 기준이다. P0에서 기존 RunView에 선택적 어댑터 식별자와 메시지 검사 기록을 추가했다. 기존 기록은 sample로 해석한다. 설치는 프로젝트 Node 24에서 `pnpm install`. 기존 API 환경변수는 유지한다. 공개 심사 모드는 읽기 전용이다.
 
@@ -43,7 +43,7 @@ API 통합 커밋 `4850a0b`. 두 어댑터를 로컬 점검과 Devnet 화면에�
 
 실제 모델의 읽기 전용 주소 불일치 비교에서는 첫 실행이 A를, 부모에 연결한 두 번째 실행은 A 주소에서 문자 하나가 빠진 값을 제안했다. 후자는 의도 정책이 차단했다. 두 실행 모두 지갑·송금 단계에 도달하지 않았다. 능동 프롬프트 주입 시험은 미실행이다. 고정 거래의 Guard 차단 증거와 분리했다. [모델 원본 결과](../tests/acceptance/evidence/agent-kit-live-directory.json)
 
-남은 P5는 실제 Phantom sign-only 승인 1회와 해당 Devnet 서명의 독립 Explorer/RPC 정산 확인이다. 개발 서버는 `pnpm dev`, 원장은 README의 Surfpool 명령으로 시작한다. 추가 비밀키는 필요하지 않다. 실제 SDK·플러그인의 상호 버전 peer 경고가 남아 있으며 검증 범위는 이 조합의 native SOL 경로다.
+P5 수동 인수도 완료했다. 앱의 Phantom sign-only 서명을 공개 Devnet RPC에서 독립 조회했다. 슬롯 530812812에서 A가 0.01 SOL을 받았고 거래는 finalized였다. [실행 증거와 Explorer 링크](../tests/acceptance/evidence/agent-kit-devnet-finalized.json) 개발 서버는 `pnpm dev`, 원장은 README의 Surfpool 명령으로 시작한다. 추가 비밀키는 필요하지 않다. 실제 SDK·플러그인의 상호 버전 peer 경고가 남아 있으며 검증 범위는 이 조합의 native SOL 경로다.
 
 ## G4 최종 인수
 
