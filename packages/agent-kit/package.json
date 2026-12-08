@@ -1,0 +1,13 @@
+{
+  "name": "@lab/agent-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "solana-agent-kit": "2.0.10",
+    "@solana-agent-kit/plugin-token": "2.0.9",
+    "@solana/web3.js": "1.98.4",
+    "@lab/guard": "workspace:*"
+  }
+}

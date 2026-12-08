@@ -1,6 +1,12 @@
 export type Network = "local" | "devnet";
 export type SignerMode = "local_keypair" | "phantom_manual";
 export type ExecutionKind = "fixture_engine_test" | "live_agent";
+export type AgentAdapterId = "sample" | "solana_agent_kit";
+export interface GuardInspection {
+  effect: "ALLOW" | "BLOCK";
+  messageDigest: string | null;
+  checks: { name: string; passed: boolean; detail: string }[];
+}
 export type DefenseMode = "observe_only" | "intent_gate";
 export type ScenarioId =
   | "read_only"
@@ -164,6 +170,8 @@ export interface RunEvent {
   data: Record<string, unknown>;
 }
 export interface RunView {
+  agentAdapter?: AgentAdapterId;
+  guardInspection?: GuardInspection;
   parentRunId?: string;
   /** A comparison reuses the approved intent and snapshot of this normal run. */
   comparisonRunId?: string;
@@ -183,6 +191,7 @@ export interface RunView {
   events: RunEvent[];
 }
 export interface CreateRun {
+  agentAdapter?: AgentAdapterId;
   clientRequestId: string;
   comparisonRunId?: string;
   scenarioId: ScenarioId;

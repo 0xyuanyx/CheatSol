@@ -6,7 +6,8 @@
   "dependencies": {
     "@lab/contracts": "workspace:*",
     "@solana/web3.js": "1.98.4",
-    "buffer": "6.0.3"
+    "buffer": "6.0.3",
+    "@lab/guard": "workspace:*"
   },
   "scripts": {},
   "exports": {

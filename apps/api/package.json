@@ -8,7 +8,9 @@
     "@lab/contracts": "workspace:*",
     "@solana/web3.js": "1.98.4",
     "fastify": "5.12.8",
-    "@lab/test-runner": "workspace:*"
+    "@lab/test-runner": "workspace:*",
+    "@lab/agent-kit": "workspace:*",
+    "@lab/guard": "workspace:*"
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env --import tsx src/server.ts",

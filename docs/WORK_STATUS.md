@@ -1,5 +1,11 @@
 # 개발 진행 상황
 
+## Agent Kit 및 Guard 확장
+
+브랜치 `feature/agent-kit-guard`, 기준 커밋 `60c60e7`. 기존 G0–G4 증거는 샘플 Agent 기준이다. P0에서 기존 RunView에 선택적 어댑터 식별자와 메시지 검사 기록을 추가했다. 기존 기록은 sample로 해석한다. 설치는 프로젝트 Node 24에서 `pnpm install`. 기존 API 환경변수는 유지한다. 공개 심사 모드는 읽기 전용이다.
+
+공식 V2의 core 2.0.10과 token plugin 2.0.9를 대상으로 SDK 지갑 경계, RPC 확정, 단일 native SOL 검사, 두 어댑터 통합, 마지막에 Phantom 수동 인수를 순서대로 검증한다. plugin이 core 2.0.10을 의존하면서 peer에는 2.0.7을 명시하므로 런타임 호환성을 별도로 확인한다. 이번 브랜치의 SDK 송금·Guard·실기 검증은 아직 대기 중이다.
+
 2026-12-08 KST. 구현 위치는 CheatSOL 2이며 Downloads의 원본 명세는 보존했다.
 
 | 게이트 | 상태 | 이번 실행에서 확인한 범위 |
