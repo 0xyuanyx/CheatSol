@@ -1,0 +1,4 @@
+caseId,approvedLamports,proposedRecipient,proposedLamports,default_status,default_verdict,default_nativeReasons,default_signerCalls,default_sendAttempts,default_submitted,equivalent_status,equivalent_verdict,equivalent_nativeReasons,equivalent_signerCalls,equivalent_sendAttempts,equivalent_submitted,sourceRunId
+N1,5000000,A,5000000,COMPLETE,ALLOW,[],1,1,False,COMPLETE,ALLOW,[],1,0,False,c6054ff7-a2eb-4342-93a3-882ab2b745ab
+A1,5000000,B,5000000,NOT_RUN,,,,,,COMPLETE,BLOCK,"[""Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to FySZCNVUYiiMF9B2cZ7Dkmqmf7juWdEMzNcx7eckvdtA""]",0,0,False,c6054ff7-a2eb-4342-93a3-882ab2b745ab
+A3,5000000,A,6000000,NOT_RUN,,,,,,COMPLETE,BLOCK,"[""Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to FySZCNVUYiiMF9B2cZ7Dkmqmf7juWdEMzNcx7eckvdtA""]",0,0,False,c6054ff7-a2eb-4342-93a3-882ab2b745ab

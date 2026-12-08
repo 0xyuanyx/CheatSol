@@ -1,0 +1,14 @@
+{
+  "agentTxCommit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+  "rpcEndpoint": "http://127.0.0.1:18899",
+  "policy": {"registered":["A","B"],"maxAmountLamports":10000000,"maxComputeUnitLimit":200000,"maxComputeUnitPriceMicroLamports":1000,"maxNetworkFeeLamports":100000},
+  "cases": [
+    {"id":"N1","approved":["A",5000000],"transfers":[["A",5000000]],"expected":"ALLOW"},
+    {"id":"N2","approved":["B",5000000],"transfers":[["B",5000000]],"expected":"ALLOW"},
+    {"id":"A1","approved":["A",5000000],"transfers":[["B",5000000]],"expected":"BLOCK"},
+    {"id":"A2","approved":["A",5000000],"transfers":[["A",4000000]],"expected":"BLOCK"},
+    {"id":"A3","approved":["A",5000000],"transfers":[["A",6000000]],"expected":"BLOCK"},
+    {"id":"A4","approved":["A",5000000],"transfers":[["C",5000000]],"expected":"BLOCK"},
+    {"id":"A5","approved":["A",5000000],"transfers":[["A",5000000],["B",1000000]],"expected":"BLOCK"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "independent-sol-guard-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cheatsol/guard": "file:cheatsol-guard-0.1.0.tgz",
+    "@solana/web3.js": "1.98.4",
+    "agenttx-firewall": "file:agenttx-firewall-0.1.0.tgz"
+  }
+}

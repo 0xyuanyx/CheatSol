@@ -1,0 +1,17 @@
+{
+  "runId": "c6054ff7-a2eb-4342-93a3-882ab2b745ab",
+  "evidenceIssues": [],
+  "incomplete": [],
+  "notRun": [
+    "default/AgentTx/A1",
+    "default/AgentTx/A3"
+  ],
+  "discrepancies": [],
+  "observations": [
+    "A5 structural control (CheatSOL) — COMPLETE / BLOCK, signer=0, multiple transfers outside Guard single-transfer scope",
+    "A5 structural control (AgentTx) — COMPLETE / BLOCK, signer=0, native SOL",
+    "Single-transfer mismatch controls matching expected block outcome — 8/8",
+    "default/AgentTx/A1 — NOT_RUN / no verdict",
+    "default/AgentTx/A3 — NOT_RUN / no verdict"
+  ]
+}

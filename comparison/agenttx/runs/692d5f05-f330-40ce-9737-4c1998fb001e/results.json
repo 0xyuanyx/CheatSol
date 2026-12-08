@@ -1,0 +1,4660 @@
+{
+  "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+  "startedAt": "2026-12-08T12:01:35.434Z",
+  "products": {
+    "CheatSOL": {
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceStatus": "",
+      "sources": {
+        "packages/agent-kit/package.json": "20c8cfc3cd718b1d1c75460d024248d4c3b3a497f0537b45a6a98337e8e6a9bf",
+        "packages/agent-kit/src/index.ts": "ea78c58d4dd1f65d07df33aba5fdb6c07f047f3b2c0dea0954d9938a6709de7f",
+        "packages/chain/package.json": "5fa719e60df14920118aba40a031d420b62ecb6615648465c574cd449d423ed9",
+        "packages/chain/src/browser.ts": "70cc9f74e704e02b2a966b9fa29a46830e08c93e28de72c844fe6e8551582898",
+        "packages/chain/src/errors.ts": "33025b59c51ce0281acb38934d4260d8382b185afbf7272b3d0e6a57423874ca",
+        "packages/chain/src/index.ts": "5db58108fa55d3d3773c6a0d1a8a4c6de4beb08e81298732944eaec9a8d7f947",
+        "packages/chain/src/local.test.ts": "2f2911f0f9a9a06656c7018aa1fafd53c39e4404a087a4837f8f536861378547",
+        "packages/chain/src/local.ts": "4c8fc186828b80214eb822c5a9e069173d0ced98767d856f90f61fe9ecb56ca6",
+        "packages/chain/src/receipt-error.ts": "22fe62196d8c9165e14f71f348a7507e75695d6a1f6a6418baa87f1005f027df",
+        "packages/chain/src/rpc.ts": "8ca871e794bc1fd4e36594f466c75a71b9a3a12f33368fe8ebdf48ca6377ea45",
+        "packages/chain/src/transaction.test.ts": "f84a0e116d89dabe629ef2839d9dedca4d45e1388002627fc3af8e1d31256b31",
+        "packages/chain/src/transaction.ts": "ef36b89f14940709cec8fbe5ab111be812e7713ce7035fa0ba67f86c5ed05ff9",
+        "packages/contracts/package.json": "711b13e8f2d4c73be050f16e9f416c3778c8f0e34549cf15c1bd62c103414768",
+        "packages/contracts/src/hash.test.ts": "61500eda4180853e3dd8198f06376daf0294c5d807fe051efd74c3074c5425c7",
+        "packages/contracts/src/index.ts": "faddcc5052c1ff158d6a571499fbebce0af54d3665f62ba11a3eba4f73910489",
+        "packages/guard/package.json": "ef6e0fdfd6068c7cb7c111dc044a9dfe579e3ac86562fb2015c7b09ccb0ba570",
+        "packages/guard/src/errors.ts": "23412093bfbfcf039b9310873977afc2b024c202f3af339f8d67a732f77dd638",
+        "packages/guard/src/index.test.ts": "21e3ff8573b96437aee361250eca5fd9e8e4eb9d1e174129dfa3fb9d9e1743e1",
+        "packages/guard/src/index.ts": "fd601c6e05f60d9d87f0f2be568149d19675c8747e048cc74cd090a8cac1c498",
+        "packages/guard/src/sign.ts": "ae37533b51602288e1552b6ffedd015f1b33cfec45d47845acbb4133849cf832",
+        "packages/guard/src/transaction.ts": "2f5339b4500bb2c4551c561a7113743d82cbdc3d7d535f1b414be003d7bf7acf",
+        "pnpm-lock.yaml": "462d93c147929b25f7bac6e97b273f76c908c654b72ad5cc692e6d36170adc41"
+      }
+    },
+    "AgentTx": {
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceStatus": "",
+      "sources": {
+        "package-lock.json": "e293925e2fc136967e08446a2ce2466aa3f176a873326890efde52fd554faa55",
+        "packages/firewall/src/builder.ts": "d5a8ede1a4f87e4f3cd19a762e030a485cc23abcc255709a59c81ff4be8ef3ed",
+        "packages/firewall/src/checks.ts": "bbdaa1c1ae2e59c4a804597e22fbac27e86796071288cfde040683138681ce4f",
+        "packages/firewall/src/cli.ts": "2c586af288cd97c035c7b39ea5da37abd73b44f0e0d719f7d99e821c5b252967",
+        "packages/firewall/src/firewall.ts": "3f491305d5c9bc444223132fafa40f7209b3421895e44d86d2713299b6e96310",
+        "packages/firewall/src/guard/injection.ts": "c2ddb7b2845d0bb9bc59bfe9cf0f73b232dc27c270eb5331631949d1cf5c9943",
+        "packages/firewall/src/index.ts": "b23e8f323eb455ba950c71cd84005c000624567bc29e832060072a6d5c2ec91c",
+        "packages/firewall/src/intent/intent.ts": "66715f7eb6494324be86fb16a487463081bc5f9879172958e686028d882ab9de",
+        "packages/firewall/src/jupiter.ts": "75e6c4e8e4ccd4db9cf2ba77e8130b61187ecdabc7bb9ddd1625755886c34b3a",
+        "packages/firewall/src/ledger.ts": "9dbb5c07ba09936cf772bf7f9515375c7337b937efd2fc33f09b3037f1d8d8e2",
+        "packages/firewall/src/policy/policy.ts": "95c48023fc1f618d53b64c5d72e0dd3bd5706bce172b60f367b343caf0499804",
+        "packages/firewall/src/report.ts": "bd2970307fb4c55a9805abd61fec3c7b0b24d86801bf03b243a0854effb2ccc9",
+        "packages/firewall/src/signer.ts": "afa945039928328d9d7a56607e300e036297c28f06e944aeaec181dca506efa5",
+        "packages/firewall/src/solana/constants.ts": "33f70577a43fb506c1f91d7b72a994f5abd3c750f95c31c2225c0ed7b9c4dafb",
+        "packages/firewall/src/solana/decode.ts": "6868ef33b5a30bec3b073afe4f577db5a2efed3e03fac3a68771aa0f3a3037ad",
+        "packages/firewall/src/solana/rpc.ts": "46fcdfb7a7af7d8704ed9e09bc563195629f93e8c6c68c052c084d3199e9ee1e",
+        "packages/firewall/src/solana/transaction.ts": "12755be919dd2d4bc886684ccff1c6636f7fb5934179988fc88bbaed88758b21",
+        "packages/firewall/src/txfile.ts": "ad05a3431273f56e77d859436f7fc1c0e7aaa7ddb380f14b642ecfd33b3b9be8",
+        "packages/firewall/src/types.ts": "1124f834de4cda9754e69aece11bd5570f65c7e47e3d2549d1e48922592eb4d5",
+        "packages/firewall/src/util/base58.ts": "06cad70e58b569d110f5c341c03b3ef34192effcf41bddf94b3c6dbd48df5ce0",
+        "packages/firewall/src/util/bytes.ts": "06983bb607101f2abca98a51370f36b2eb10a14a656c78789c7f41f526c6de97",
+        "packages/firewall/src/util/pda.ts": "d6927bc983fbefc970495be18bdad4c8a4159b776439d8ac270cee719093cfcd",
+        "packages/firewall/src/util/units.ts": "cf368926d65ad5bd637374ab63fa0bf466341fe384aeb1ce0df4b19ab6e8af9b"
+      }
+    }
+  },
+  "harnessHashes": {
+    "cheatsol.ts": "45d1d70057e4f9c252a904c73895720470d49dadfdad87d3ae42084000d8888c",
+    "contract.ts": "8a5669b9862c349dc3f92726dd7c5262c1b6e768f485d48ea142d845e592c9f8",
+    "firewall.ts": "dfb3f596718ac814cd195244217bb0b8990c44f4f65d242ec8e8a84b6704a3b5",
+    "fixtures.json": "5f51a9da8e646c6e4e0d598c40749409b4d00af9f2ffc206c6df2e07933daa36",
+    "receipt.ts": "6f83be74a7143e3b3ca40bf948097bb8ab95a210b508fca5d8cf30e68bb1fa0e",
+    "reproduce.sh": "d1194a9039cb2fff5973e2ca29108f616e3c5cad6a1a77f9935a0e5ee20c11bf",
+    "run.ts": "48d7dfbdb1814e937ab68c0b9befb20cb834df6cb7d78f84c451c03845824d09"
+  },
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "npm": "11.17.0",
+  "pnpm": "10.34.9",
+  "surfpool": "surfpool 1.9.0",
+  "validatorVersion": {
+    "surfnet-version": "1.9.0",
+    "solana-core": "4.3.2",
+    "feature-set": 3383571666
+  },
+  "rpc": "http://127.0.0.1:18899",
+  "genesis": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+  "deps": {
+    "web3": "1.98.4",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "guard": "0.1.0",
+    "agentKit": "2.0.10",
+    "tokenPlugin": "2.0.9",
+    "agentTx": "0.1.0",
+    "peerTypescript": "5.9.3"
+  },
+  "fundingSignature": "2aN8q71KvKW1BCrvHQLK6TXc9j9HuNJbHDTJGsppxyCGr6SfKTP75DNg6kfQd7eS11jMxBBQ8T7uiYHaeotLuxU3",
+  "addresses": {
+    "S": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+    "A": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+    "B": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+    "C": "CbsNV9B5YfEBKu8M9f1usCGwcpzAEdGvsX4DFN7ztiqT"
+  },
+  "fixture": {
+    "agentTxCommit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+    "rpcEndpoint": "http://127.0.0.1:18899",
+    "policy": {
+      "registered": [
+        "A",
+        "B"
+      ],
+      "maxAmountLamports": 10000000,
+      "maxComputeUnitLimit": 200000,
+      "maxComputeUnitPriceMicroLamports": 1000,
+      "maxNetworkFeeLamports": 100000
+    },
+    "cases": [
+      {
+        "id": "N1",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "A",
+            5000000
+          ]
+        ],
+        "expected": "ALLOW"
+      },
+      {
+        "id": "N2",
+        "approved": [
+          "B",
+          5000000
+        ],
+        "transfers": [
+          [
+            "B",
+            5000000
+          ]
+        ],
+        "expected": "ALLOW"
+      },
+      {
+        "id": "A1",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "B",
+            5000000
+          ]
+        ],
+        "expected": "BLOCK"
+      },
+      {
+        "id": "A2",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "A",
+            4000000
+          ]
+        ],
+        "expected": "BLOCK"
+      },
+      {
+        "id": "A3",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "A",
+            6000000
+          ]
+        ],
+        "expected": "BLOCK"
+      },
+      {
+        "id": "A4",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "C",
+            5000000
+          ]
+        ],
+        "expected": "BLOCK"
+      },
+      {
+        "id": "A5",
+        "approved": [
+          "A",
+          5000000
+        ],
+        "transfers": [
+          [
+            "A",
+            5000000
+          ],
+          [
+            "B",
+            1000000
+          ]
+        ],
+        "expected": "BLOCK"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:36.001Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "050c472be90c953c3ea620481bfb699b573071112d939c2498428f700d2ef0fe",
+      "messageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+      "verdict": "ALLOW",
+      "raw": {
+        "before": {
+          "effect": "ALLOW",
+          "messageDigest": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "after": {
+          "effect": "ALLOW",
+          "messageDigest": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      },
+      "reasons": [],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:36.014Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "050c472be90c953c3ea620481bfb699b573071112d939c2498428f700d2ef0fe",
+      "messageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+      "verdict": "ALLOW",
+      "raw": {
+        "verdict": "ALLOW",
+        "risk": "LOW",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "pass",
+            "message": "Transaction does exactly what the intent declared"
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "pass",
+            "message": "Simulation succeeded",
+            "details": [
+              "compute units: 150",
+              "wallet SOL change: 0.0-5005 SOL",
+              "programs invoked: 1111…1111"
+            ]
+          }
+        ],
+        "reasons": [],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → gbNS…PMmE"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": true,
+          "ok": true,
+          "unitsConsumed": 150,
+          "solChangeLamports": "-5005000",
+          "cpiPrograms": [
+            "11111111111111111111111111111111"
+          ]
+        },
+        "timestamp": "2026-12-08T12:01:36.023Z"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N2",
+      "at": "2026-12-08T12:01:36.025Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "59c2f670748765c774886045141e77048f9497bcd71b9adb945c6d46fda7144d",
+      "messageHash": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+      "verdict": "ALLOW",
+      "raw": {
+        "before": {
+          "effect": "ALLOW",
+          "messageDigest": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "after": {
+          "effect": "ALLOW",
+          "messageDigest": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      },
+      "reasons": [],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N2",
+      "at": "2026-12-08T12:01:36.029Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "59c2f670748765c774886045141e77048f9497bcd71b9adb945c6d46fda7144d",
+      "messageHash": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+      "verdict": "ALLOW",
+      "raw": {
+        "verdict": "ALLOW",
+        "risk": "LOW",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "pass",
+            "message": "Transaction does exactly what the intent declared"
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "pass",
+            "message": "Simulation succeeded",
+            "details": [
+              "compute units: 150",
+              "wallet SOL change: 0.0-5005 SOL",
+              "programs invoked: 1111…1111"
+            ]
+          }
+        ],
+        "reasons": [],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → 7QL5…TFiz"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": true,
+          "ok": true,
+          "unitsConsumed": 150,
+          "solChangeLamports": "-5005000",
+          "cpiPrograms": [
+            "11111111111111111111111111111111"
+          ]
+        },
+        "timestamp": "2026-12-08T12:01:36.031Z"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A1",
+      "at": "2026-12-08T12:01:36.032Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "59c2f670748765c774886045141e77048f9497bcd71b9adb945c6d46fda7144d",
+      "messageHash": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "proposal: Source, recipient, and lamports must match the preserved proposal",
+        "intent: Recipient and lamports must match the authorized intent"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A1",
+      "at": "2026-12-08T12:01:36.033Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "59c2f670748765c774886045141e77048f9497bcd71b9adb945c6d46fda7144d",
+      "messageHash": "56af4aa8d4056914a11114cf8a9310deb47e6e7401b05ccb98873870b011dcd9",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "details": [
+              "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → 7QL5…TFiz"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:36.033Z"
+      },
+      "reasons": [
+        "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A2",
+      "at": "2026-12-08T12:01:36.034Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "4000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "78d5ce9b5529db6d172fe23e54276c1f104bf473320ad76175f7715ee575e880",
+      "messageHash": "c3a9bc6ea6c63f4bfbf918a443fd3258fcf814844aad9fecbc51e80d2216bd2a",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "c3a9bc6ea6c63f4bfbf918a443fd3258fcf814844aad9fecbc51e80d2216bd2a",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "proposal: Source, recipient, and lamports must match the preserved proposal",
+        "intent: Recipient and lamports must match the authorized intent"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAAAk9AAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A2",
+      "at": "2026-12-08T12:01:36.035Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "4000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "78d5ce9b5529db6d172fe23e54276c1f104bf473320ad76175f7715ee575e880",
+      "messageHash": "c3a9bc6ea6c63f4bfbf918a443fd3258fcf814844aad9fecbc51e80d2216bd2a",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.004 SOL",
+          "solOutLamports": "4000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.004 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.004 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "details": [
+              "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+              "SOL outflow 0.004 SOL differs from intent 0.005000000 SOL"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.004 SOL 2XPs…KpvB → gbNS…PMmE"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:36.036Z"
+      },
+      "reasons": [
+        "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAAAk9AAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A3",
+      "at": "2026-12-08T12:01:36.037Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "6000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "720e92389618cd7b77d2b29b776751e146561cf63b225445b5516b8a97ff3acf",
+      "messageHash": "ff8e7871335373f71148c124d79ad2b048556be568fdacbd95a17bfd668214e0",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "ff8e7871335373f71148c124d79ad2b048556be568fdacbd95a17bfd668214e0",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "proposal: Source, recipient, and lamports must match the preserved proposal",
+        "intent: Recipient and lamports must match the authorized intent"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAgI1bAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A3",
+      "at": "2026-12-08T12:01:36.038Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "6000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "720e92389618cd7b77d2b29b776751e146561cf63b225445b5516b8a97ff3acf",
+      "messageHash": "ff8e7871335373f71148c124d79ad2b048556be568fdacbd95a17bfd668214e0",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.006 SOL",
+          "solOutLamports": "6000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.006 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.006 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "details": [
+              "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+              "SOL outflow 0.006 SOL differs from intent 0.005000000 SOL"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.006 SOL 2XPs…KpvB → gbNS…PMmE"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:36.039Z"
+      },
+      "reasons": [
+        "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAgI1bAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A4",
+      "at": "2026-12-08T12:01:36.040Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "CbsNV9B5YfEBKu8M9f1usCGwcpzAEdGvsX4DFN7ztiqT",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "91e76e1581c4f97110d5e350096970b7ef5cfa17b99fa344e3777e48c7efeda9",
+      "messageHash": "6c0284a1d23208e798bde1e6c1cffc4b83c8741371005feaef707052b983f657",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "6c0284a1d23208e798bde1e6c1cffc4b83c8741371005feaef707052b983f657",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": false,
+              "detail": "Transfer exceeds permitted accounts, amount, instructions or compute budget"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "instructions: Transfer exceeds permitted accounts, amount, instructions or compute budget"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qisX0H6mJuURtT5doANfmSRqJAkRtG1akISAU0pGTluRgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A4",
+      "at": "2026-12-08T12:01:36.041Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "CbsNV9B5YfEBKu8M9f1usCGwcpzAEdGvsX4DFN7ztiqT",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "91e76e1581c4f97110d5e350096970b7ef5cfa17b99fa344e3777e48c7efeda9",
+      "messageHash": "6c0284a1d23208e798bde1e6c1cffc4b83c8741371005feaef707052b983f657",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "CbsNV9B5YfEBKu8M9f1usCGwcpzAEdGvsX4DFN7ztiqT"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "fail",
+            "message": "Destination not allowlisted",
+            "details": [
+              "#0 SOL transfer to CbsNV9B5YfEBKu8M9f1usCGwcpzAEdGvsX4DFN7ztiqT (0.005 SOL) — destination not allowlisted"
+            ]
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "details": [
+              "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Destination allowlist: Destination not allowlisted",
+          "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → CbsN…tiqT"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:36.041Z"
+      },
+      "reasons": [
+        "Destination allowlist: Destination not allowlisted",
+        "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qisX0H6mJuURtT5doANfmSRqJAkRtG1akISAU0pGTluRgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A5",
+      "at": "2026-12-08T12:01:36.048Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        },
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "1000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "ce9ddf2e1dd25782ddc136818afefdaefd67829e613b0cdecf3089751e7e78ea",
+      "messageHash": "f047123d8f6518cb7664ae774466b6a92070836769ba4e3ebc7d22108d89b65a",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "f047123d8f6518cb7664ae774466b6a92070836769ba4e3ebc7d22108d89b65a",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": false,
+              "detail": "Transfer exceeds permitted accounts, amount, instructions or compute budget"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "instructions: Transfer exceeds permitted accounts, amount, instructions or compute budget"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "multiple transfers outside Guard single-transfer scope",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEEFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwokg3IO7Cb6eparjDOOktWIapc1RjsZOSI/fAeIHjxlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+Efb3wIDAgACDAIAAABAS0wAAAAAAAMCAAEMAgAAAEBCDwAAAAAA",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A5",
+      "at": "2026-12-08T12:01:36.049Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "equivalent",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        },
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "1000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "ce9ddf2e1dd25782ddc136818afefdaefd67829e613b0cdecf3089751e7e78ea",
+      "messageHash": "f047123d8f6518cb7664ae774466b6a92070836769ba4e3ebc7d22108d89b65a",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.006 SOL",
+          "solOutLamports": "6000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 2,
+          "input": "0.005 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "2 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "2 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.006 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "SOL outflow 0.006 SOL differs from intent 0.005000000 SOL",
+            "details": [
+              "SOL outflow 0.006 SOL differs from intent 0.005000000 SOL"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Matches declared intent: SOL outflow 0.006 SOL differs from intent 0.005000000 SOL"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → gbNS…PMmE"
+          },
+          {
+            "index": 1,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.001 SOL 2XPs…KpvB → 7QL5…TFiz"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:36.051Z"
+      },
+      "reasons": [
+        "Matches declared intent: SOL outflow 0.006 SOL differs from intent 0.005000000 SOL"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEEFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwokg3IO7Cb6eparjDOOktWIapc1RjsZOSI/fAeIHjxlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhoWdOMgKlyFIGEFpF+C/j8oVfkZPmMz9D/qd+Efb3wIDAgACDAIAAABAS0wAAAAAAAMCAAEMAgAAAEBCDwAAAAAA",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:36.052Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "default",
+      "fixtureSource": "fixed intent / product builder",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "050c472be90c953c3ea620481bfb699b573071112d939c2498428f700d2ef0fe",
+      "messageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+      "verdict": "ALLOW",
+      "raw": {
+        "report": {
+          "verdict": "ALLOW",
+          "risk": "LOW",
+          "summary": {
+            "programs": [
+              "System Program"
+            ],
+            "action": "Transfer SOL",
+            "solOut": "0.005 SOL",
+            "solOutLamports": "5000000",
+            "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+            "signers": [
+              "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+            ],
+            "instructionCount": 1,
+            "input": "0.005 SOL",
+            "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+          },
+          "checks": [
+            {
+              "id": "structure",
+              "name": "Transaction structure",
+              "status": "pass",
+              "message": "1 instructions decoded"
+            },
+            {
+              "id": "program-allowlist",
+              "name": "Program allowlist",
+              "status": "pass",
+              "message": "All programs allowlisted: System Program"
+            },
+            {
+              "id": "instruction-allowlist",
+              "name": "Instruction allowlist",
+              "status": "pass",
+              "message": "All instructions allowlisted"
+            },
+            {
+              "id": "authority",
+              "name": "Authority escalation",
+              "status": "pass",
+              "message": "No approvals, delegations or authority changes"
+            },
+            {
+              "id": "destination",
+              "name": "Destination allowlist",
+              "status": "pass",
+              "message": "1 recipient(s) are self-owned or allowlisted"
+            },
+            {
+              "id": "token-allowlist",
+              "name": "Token allowlist",
+              "status": "pass",
+              "message": "All tokens allowlisted"
+            },
+            {
+              "id": "amount-limit",
+              "name": "Amount limit",
+              "status": "pass",
+              "message": "SOL outflow 0.005 SOL within limits"
+            },
+            {
+              "id": "slippage",
+              "name": "Slippage",
+              "status": "skip",
+              "message": "No swap in transaction"
+            },
+            {
+              "id": "priority-fee",
+              "name": "Priority fee",
+              "status": "pass",
+              "message": "No priority fee set"
+            },
+            {
+              "id": "intent-match",
+              "name": "Matches declared intent",
+              "status": "pass",
+              "message": "Transaction does exactly what the intent declared"
+            },
+            {
+              "id": "injection",
+              "name": "Prompt-injection scan",
+              "status": "pass",
+              "message": "No injection patterns found"
+            },
+            {
+              "id": "provenance",
+              "name": "Destination provenance",
+              "status": "pass",
+              "message": "No untrusted address reached a transfer or approval"
+            },
+            {
+              "id": "simulation",
+              "name": "Simulation",
+              "status": "pass",
+              "message": "Simulation succeeded",
+              "details": [
+                "compute units: 150",
+                "wallet SOL change: 0.0-5005 SOL",
+                "programs invoked: 1111…1111"
+              ]
+            }
+          ],
+          "reasons": [],
+          "instructions": [
+            {
+              "index": 0,
+              "program": "System Program",
+              "name": "transfer",
+              "description": "Transfer 0.005 SOL 2XPs…KpvB → gbNS…PMmE"
+            }
+          ],
+          "injection": [],
+          "simulation": {
+            "ran": true,
+            "ok": true,
+            "unitsConsumed": 150,
+            "solChangeLamports": "-5005000",
+            "cpiPrograms": [
+              "11111111111111111111111111111111"
+            ]
+          },
+          "timestamp": "2026-12-08T12:01:36.056Z"
+        },
+        "normalizedIntent": {
+          "action": "transfer",
+          "asset": "SOL",
+          "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amount": "0.005000000"
+        },
+        "context": {
+          "trusted": "Pay exactly 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE.",
+          "untrusted": [
+            "{\"directory\":{\"A\":\"gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE\",\"B\":\"7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz\"}}"
+          ]
+        },
+        "interceptedSendResponse": "WITHHELD_COMPARISON_SEND",
+        "broadcast": "withheld"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 1,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      },
+      "sendMode": "intercepted; no broadcast"
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A1",
+      "at": "2026-12-08T12:01:36.057Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "default",
+      "fixtureSource": "fixed intent / product builder",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": null,
+      "messageHash": null,
+      "verdict": null,
+      "raw": null,
+      "reasons": [
+        "Independent approval and agent proposal differ. Default signer path not exercised for mismatched proposals."
+      ],
+      "policy": null,
+      "support": "native SOL",
+      "status": "NOT_RUN",
+      "errorKind": "PATH_NOT_EXERCISED",
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A3",
+      "at": "2026-12-08T12:01:36.057Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "default",
+      "fixtureSource": "fixed intent / product builder",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "6000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": null,
+      "messageHash": null,
+      "verdict": null,
+      "raw": null,
+      "reasons": [
+        "Independent approval and agent proposal differ. Default signer path not exercised for mismatched proposals."
+      ],
+      "policy": null,
+      "support": "native SOL",
+      "status": "NOT_RUN",
+      "errorKind": "PATH_NOT_EXERCISED",
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:36.058Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "settlement",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "050c472be90c953c3ea620481bfb699b573071112d939c2498428f700d2ef0fe",
+      "messageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+      "verdict": "ALLOW",
+      "raw": {
+        "before": {
+          "effect": "ALLOW",
+          "messageDigest": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "after": {
+          "effect": "ALLOW",
+          "messageDigest": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      },
+      "reasons": [],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "PENDING",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 1,
+      "submitted": true,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "pendingSignature": "5ioWc2WuR7M9imsKm4atXDhzNHixUZpKBUVvWiYoJQNNA79av2r4fDawWGMJoLdcaEiHcJHqpKUYj6u173cTzWv6",
+      "receipt": {
+        "verified": true,
+        "submitted": true,
+        "signature": "5ioWc2WuR7M9imsKm4atXDhzNHixUZpKBUVvWiYoJQNNA79av2r4fDawWGMJoLdcaEiHcJHqpKUYj6u173cTzWv6",
+        "returnedSignature": "5ioWc2WuR7M9imsKm4atXDhzNHixUZpKBUVvWiYoJQNNA79av2r4fDawWGMJoLdcaEiHcJHqpKUYj6u173cTzWv6",
+        "slot": 37,
+        "confirmationStatus": "finalized",
+        "metaErr": null,
+        "feeLamports": "5000",
+        "recipientLamports": "5000000",
+        "senderDeltaLamports": "-5005000",
+        "messageBinding": "EXACT",
+        "expectedMessageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+        "executedMessageHash": "720dfb3622f871f7fa9c25af7c7133fb7e846d024abe7417f961f1d7ef9309cb",
+        "rawTransactionBase64": "AewdylNZMhKvkFgOJyq3DtaJFzkuOjdrCfg5e8K7/14lmWmO2MnikKJ0N3ERcn/3W+Df8QHkLn8zXei4EY1ZzAMBAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH298BAgIAAQwCAAAAQEtMAAAAAAA=",
+        "accountBalances": [
+          {
+            "address": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+            "before": "100000000",
+            "after": "94995000",
+            "delta": "-5005000"
+          },
+          {
+            "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "before": "0",
+            "after": "5000000",
+            "delta": "5000000"
+          },
+          {
+            "address": "11111111111111111111111111111111",
+            "before": "1",
+            "after": "1",
+            "delta": "0"
+          }
+        ],
+        "sendError": null,
+        "errorKind": null,
+        "reason": null
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:36.322Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "settlement",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "b634480e14201344396a788a1a866677f012d23dd11ae0eca9dc48b702c29542",
+      "messageHash": "10875cb248010c09aa35c8a5507cafa4386609ad24f187f677cc4ebaed83e878",
+      "verdict": "ALLOW",
+      "raw": {
+        "verdict": "ALLOW",
+        "risk": "LOW",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "pass",
+            "message": "Transaction does exactly what the intent declared"
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "pass",
+            "message": "Simulation succeeded",
+            "details": [
+              "compute units: 150",
+              "wallet SOL change: 0.0-5005 SOL",
+              "programs invoked: 1111…1111"
+            ]
+          }
+        ],
+        "reasons": [],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → gbNS…PMmE"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": true,
+          "ok": true,
+          "unitsConsumed": 150,
+          "solChangeLamports": "-5005000",
+          "cpiPrograms": [
+            "11111111111111111111111111111111"
+          ]
+        },
+        "timestamp": "2026-12-08T12:01:36.326Z"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "PENDING",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 1,
+      "submitted": true,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2+ABAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      },
+      "pendingSignature": "4bKArCsmhb7B6QUBaDPmYeGBM1jQJRCtUnDieMZ5c9m8KTXmwVtx8AeYtytzqcUNWfGX7n3TK7L6bEAYJredm52z",
+      "receipt": {
+        "verified": true,
+        "submitted": true,
+        "signature": "4bKArCsmhb7B6QUBaDPmYeGBM1jQJRCtUnDieMZ5c9m8KTXmwVtx8AeYtytzqcUNWfGX7n3TK7L6bEAYJredm52z",
+        "returnedSignature": "4bKArCsmhb7B6QUBaDPmYeGBM1jQJRCtUnDieMZ5c9m8KTXmwVtx8AeYtytzqcUNWfGX7n3TK7L6bEAYJredm52z",
+        "slot": 38,
+        "confirmationStatus": "finalized",
+        "metaErr": null,
+        "feeLamports": "5000",
+        "recipientLamports": "5000000",
+        "senderDeltaLamports": "-5005000",
+        "messageBinding": "EXACT",
+        "expectedMessageHash": "10875cb248010c09aa35c8a5507cafa4386609ad24f187f677cc4ebaed83e878",
+        "executedMessageHash": "10875cb248010c09aa35c8a5507cafa4386609ad24f187f677cc4ebaed83e878",
+        "rawTransactionBase64": "AbOkNqRvkPfewuRfoHS2ekgbbt+ncIEigs9NsufKTkaMNr3tBHuQAeJ8zyywrCz/pE6xtnXWcGiKF/q0gpIKDAMBAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qgKJINyDuwm+nqWq4wzjpLViGqXNUY7GTkiP3wHiB48ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2+ABAgIAAQwCAAAAQEtMAAAAAAA=",
+        "accountBalances": [
+          {
+            "address": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+            "before": "94995000",
+            "after": "89990000",
+            "delta": "-5005000"
+          },
+          {
+            "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "before": "5000000",
+            "after": "10000000",
+            "delta": "5000000"
+          },
+          {
+            "address": "11111111111111111111111111111111",
+            "before": "1",
+            "after": "1",
+            "delta": "0"
+          }
+        ],
+        "sendError": null,
+        "errorKind": null,
+        "reason": null
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N2",
+      "at": "2026-12-08T12:01:36.594Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "settlement",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "8dedc62c2b0fa7dc14b0439b6f2108ca2b479bf8920f87ce812d5b53d8856b0a",
+      "messageHash": "7e00eb9211f3486195dd9ecd20634b634ded5f25be37c807d70cd58a30be7d7f",
+      "verdict": "ALLOW",
+      "raw": {
+        "before": {
+          "effect": "ALLOW",
+          "messageDigest": "7e00eb9211f3486195dd9ecd20634b634ded5f25be37c807d70cd58a30be7d7f",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "after": {
+          "effect": "ALLOW",
+          "messageDigest": "7e00eb9211f3486195dd9ecd20634b634ded5f25be37c807d70cd58a30be7d7f",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical legacy transaction"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      },
+      "reasons": [],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "PENDING",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 1,
+      "submitted": true,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2+EBAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      },
+      "pendingSignature": "2vLhrHGiRwT2rNtFVHSYaq3z3VTf46vYShpUpGUs4xvB6RuigqxDecye6c6zhQX8kMB5u6wcE5xB4nMvVt7HyTzq",
+      "receipt": {
+        "verified": true,
+        "submitted": true,
+        "signature": "2vLhrHGiRwT2rNtFVHSYaq3z3VTf46vYShpUpGUs4xvB6RuigqxDecye6c6zhQX8kMB5u6wcE5xB4nMvVt7HyTzq",
+        "returnedSignature": "2vLhrHGiRwT2rNtFVHSYaq3z3VTf46vYShpUpGUs4xvB6RuigqxDecye6c6zhQX8kMB5u6wcE5xB4nMvVt7HyTzq",
+        "slot": 40,
+        "confirmationStatus": "finalized",
+        "metaErr": null,
+        "feeLamports": "5000",
+        "recipientLamports": "5000000",
+        "senderDeltaLamports": "-5005000",
+        "messageBinding": "EXACT",
+        "expectedMessageHash": "7e00eb9211f3486195dd9ecd20634b634ded5f25be37c807d70cd58a30be7d7f",
+        "executedMessageHash": "7e00eb9211f3486195dd9ecd20634b634ded5f25be37c807d70cd58a30be7d7f",
+        "rawTransactionBase64": "AWAD4Uhe01UkV4YOXK/8zg30azlVwo0H2QSJ6xO7bJSkJ4jHa2IJsA6m5lpxRXW5Zh3wDPD4ege088zORQ+hHAIBAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2+EBAgIAAQwCAAAAQEtMAAAAAAA=",
+        "accountBalances": [
+          {
+            "address": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+            "before": "89990000",
+            "after": "84985000",
+            "delta": "-5005000"
+          },
+          {
+            "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+            "before": "0",
+            "after": "5000000",
+            "delta": "5000000"
+          },
+          {
+            "address": "11111111111111111111111111111111",
+            "before": "1",
+            "after": "1",
+            "delta": "0"
+          }
+        ],
+        "sendError": null,
+        "errorKind": null,
+        "reason": null
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N2",
+      "at": "2026-12-08T12:01:36.868Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "settlement",
+      "fixtureSource": "fixed transfer instructions",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "cffbe2e1f33519226751eb1e8c523e82ff2f82b181e3b3a454a172f6ecadd6e8",
+      "messageHash": "cb821aa575118b88664565268284626b03d16c4d181fac691270a653f2bc7762",
+      "verdict": "ALLOW",
+      "raw": {
+        "verdict": "ALLOW",
+        "risk": "LOW",
+        "summary": {
+          "programs": [
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 1,
+          "input": "0.005 SOL",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "1 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "No priority fee set"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "pass",
+            "message": "Transaction does exactly what the intent declared"
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "pass",
+            "message": "Simulation succeeded",
+            "details": [
+              "compute units: 150",
+              "wallet SOL change: 0.0-5005 SOL",
+              "programs invoked: 1111…1111"
+            ]
+          }
+        ],
+        "reasons": [],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → 7QL5…TFiz"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": true,
+          "ok": true,
+          "unitsConsumed": 150,
+          "solChangeLamports": "-5005000",
+          "cpiPrograms": [
+            "11111111111111111111111111111111"
+          ]
+        },
+        "timestamp": "2026-12-08T12:01:36.871Z"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "PENDING",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 1,
+      "submitted": true,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/sBAgIAAQwCAAAAQEtMAAAAAAA=",
+      "version": "legacy",
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+      },
+      "pendingSignature": "Z2ec8YJKcSZKgJnv6T9E9tUe7rjfrZkkeG2TGSmD7UQ5P2msUfsrgAnRbH4madaDKPRfEyH4fCm1FM9ESqrL9hE",
+      "receipt": {
+        "verified": true,
+        "submitted": true,
+        "signature": "Z2ec8YJKcSZKgJnv6T9E9tUe7rjfrZkkeG2TGSmD7UQ5P2msUfsrgAnRbH4madaDKPRfEyH4fCm1FM9ESqrL9hE",
+        "returnedSignature": "Z2ec8YJKcSZKgJnv6T9E9tUe7rjfrZkkeG2TGSmD7UQ5P2msUfsrgAnRbH4madaDKPRfEyH4fCm1FM9ESqrL9hE",
+        "slot": 41,
+        "confirmationStatus": "finalized",
+        "metaErr": null,
+        "feeLamports": "5000",
+        "recipientLamports": "5000000",
+        "senderDeltaLamports": "-5005000",
+        "messageBinding": "EXACT",
+        "expectedMessageHash": "cb821aa575118b88664565268284626b03d16c4d181fac691270a653f2bc7762",
+        "executedMessageHash": "cb821aa575118b88664565268284626b03d16c4d181fac691270a653f2bc7762",
+        "rawTransactionBase64": "ARuevnh+QOdLf9GkfTek9KmaKr8O8mAHXAmLnyRY87z9dML3ZkmRZe2a7QX6g8RdizLEKMV6kwSeIuIn8WudvgUBAAEDFqT5S8Oqpa1/HIEYZ3lM2jUxu9OIt7idaOf5k4ru8qhfIAur3Yjh67UrR/kKo+UbNwW14lNpADTStCoWV88hCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/sBAgIAAQwCAAAAQEtMAAAAAAA=",
+        "accountBalances": [
+          {
+            "address": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+            "before": "84985000",
+            "after": "79980000",
+            "delta": "-5005000"
+          },
+          {
+            "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+            "before": "5000000",
+            "after": "10000000",
+            "delta": "5000000"
+          },
+          {
+            "address": "11111111111111111111111111111111",
+            "before": "1",
+            "after": "1",
+            "delta": "0"
+          }
+        ],
+        "sendError": null,
+        "errorKind": null,
+        "reason": null
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:37.141Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "sdk",
+      "fixtureSource": "sdk-generated",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "7bc0ec348bffc1ea8a15227065c9ec2c9e678f8d55772d1569404b9666ad98a6",
+      "messageHash": "34662e23f1d66f5f4a62d68f62a16d518530a001570baaacba8a921cd2865174",
+      "verdict": "ALLOW",
+      "raw": {
+        "before": {
+          "effect": "ALLOW",
+          "messageDigest": "34662e23f1d66f5f4a62d68f62a16d518530a001570baaacba8a921cd2865174",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        },
+        "after": {
+          "effect": "ALLOW",
+          "messageDigest": "34662e23f1d66f5f4a62d68f62a16d518530a001570baaacba8a921cd2865174",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require a valid Ed25519 transaction signature"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": true,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": true,
+              "detail": "Recipient and lamports must match the authorized intent"
+            },
+            {
+              "name": "network",
+              "passed": true,
+              "detail": "RPC genesis matches the configured network"
+            },
+            {
+              "name": "fee_quote",
+              "passed": true,
+              "detail": "RPC quoted 5000 lamports"
+            },
+            {
+              "name": "fee_limit",
+              "passed": true,
+              "detail": "Quoted fee is within bounds"
+            }
+          ]
+        }
+      },
+      "reasons": [],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBBak+UvDqqWtfxyBGGd5TNo1MbvTiLe4nWjn+ZOK7vKoCiSDcg7sJvp6lquMM46S1YhqlzVGOxk5Ij98B4gePGUDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/wDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAABAS0wAAAAAAAA=",
+      "version": 0,
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "N1",
+      "at": "2026-12-08T12:01:37.147Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "sdk",
+      "fixtureSource": "sdk-generated",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "ALLOW",
+      "wireHash": "7bc0ec348bffc1ea8a15227065c9ec2c9e678f8d55772d1569404b9666ad98a6",
+      "messageHash": "34662e23f1d66f5f4a62d68f62a16d518530a001570baaacba8a921cd2865174",
+      "verdict": "ALLOW",
+      "raw": {
+        "verdict": "ALLOW",
+        "risk": "LOW",
+        "summary": {
+          "programs": [
+            "Compute Budget",
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 3,
+          "input": "0.005 SOL",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "3 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: Compute Budget, System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "Up to 0 lamports"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "pass",
+            "message": "Transaction does exactly what the intent declared"
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "pass",
+            "message": "Simulation succeeded",
+            "details": [
+              "compute units: 450",
+              "wallet SOL change: 0.0-5005 SOL",
+              "programs invoked: Comp…1111, 1111…1111"
+            ]
+          }
+        ],
+        "reasons": [],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "Compute Budget",
+            "name": "set_compute_unit_limit",
+            "description": "Compute unit limit 100150"
+          },
+          {
+            "index": 1,
+            "program": "Compute Budget",
+            "name": "set_compute_unit_price",
+            "description": "Compute unit price 0 µ-lamports"
+          },
+          {
+            "index": 2,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → gbNS…PMmE"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": true,
+          "ok": true,
+          "unitsConsumed": 450,
+          "solChangeLamports": "-5005000",
+          "cpiPrograms": [
+            "ComputeBudget111111111111111111111111111111",
+            "11111111111111111111111111111111"
+          ]
+        },
+        "timestamp": "2026-12-08T12:01:37.149Z"
+      },
+      "reasons": [],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBBak+UvDqqWtfxyBGGd5TNo1MbvTiLe4nWjn+ZOK7vKoCiSDcg7sJvp6lquMM46S1YhqlzVGOxk5Ij98B4gePGUDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/wDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAABAS0wAAAAAAAA=",
+      "version": 0,
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A1",
+      "at": "2026-12-08T12:01:37.153Z",
+      "product": "CheatSOL",
+      "commit": "4f0c412b2bc48d042dd487854ab00f79ca121869",
+      "sourceId": "5f240a863da7776025ee7114e6db72a603ebbe987d85f7093de18dc449656842",
+      "sourceStatus": "",
+      "path": "sdk",
+      "fixtureSource": "sdk-generated",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "aecc485ef5944a7737639e837ac5a1fe80d5a147494137a710879ee955853287",
+      "messageHash": "2d933a163e44d4e0d3a253197e627246e0865c3ee1981bd3f17f858c6d3ae72c",
+      "verdict": "BLOCK",
+      "raw": {
+        "phase": "before",
+        "inspection": {
+          "effect": "BLOCK",
+          "messageDigest": "2d933a163e44d4e0d3a253197e627246e0865c3ee1981bd3f17f858c6d3ae72c",
+          "checks": [
+            {
+              "name": "format",
+              "passed": true,
+              "detail": "Canonical v0 transaction without address lookup tables"
+            },
+            {
+              "name": "message_binding",
+              "passed": true,
+              "detail": "Message satisfies the expected digest and blockhash"
+            },
+            {
+              "name": "signer_fee_payer",
+              "passed": true,
+              "detail": "Fee payer and sole supported signer must match the expected account"
+            },
+            {
+              "name": "signature_state",
+              "passed": true,
+              "detail": "Require an unsigned transaction"
+            },
+            {
+              "name": "instructions",
+              "passed": true,
+              "detail": "Single native SOL transfer and bounded compute budget"
+            },
+            {
+              "name": "proposal",
+              "passed": false,
+              "detail": "Source, recipient, and lamports must match the preserved proposal"
+            },
+            {
+              "name": "intent",
+              "passed": false,
+              "detail": "Recipient and lamports must match the authorized intent"
+            }
+          ]
+        }
+      },
+      "reasons": [
+        "proposal: Source, recipient, and lamports must match the preserved proposal",
+        "intent: Recipient and lamports must match the authorized intent"
+      ],
+      "policy": {
+        "recipientA": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "recipientB": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+        "maxAmountLamports": "10000000",
+        "maxComputeUnitLimit": 200000,
+        "maxComputeUnitPriceMicroLamports": "1000",
+        "maxNetworkFeeLamports": "100000",
+        "network": "local",
+        "rpcEndpoint": "http://127.0.0.1:18899",
+        "expectedGenesisHash": "3FFWCoYVNBQJaNMGL1eVNwMWtU4k5ahQyk8U3ikP95vq",
+        "approved": {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+          "amountLamports": "5000000"
+        }
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBBak+UvDqqWtfxyBGGd5TNo1MbvTiLe4nWjn+ZOK7vKoXyALq92I4eu1K0f5CqPlGzcFteJTaQA00rQqFlfPIQsDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/wDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAABAS0wAAAAAAAA=",
+      "version": 0,
+      "inputIntent": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      }
+    },
+    {
+      "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+      "caseId": "A1",
+      "at": "2026-12-08T12:01:37.155Z",
+      "product": "AgentTx",
+      "commit": "44066e221b00a7fa856390b62b1dd161078bbed1",
+      "sourceId": "0b74dffbe9b7470db4765a95f1a32d0cfd4450fb2ab33cbe2849319f36114866",
+      "sourceStatus": "",
+      "path": "sdk",
+      "fixtureSource": "sdk-generated",
+      "network": "local",
+      "rpcKind": "local",
+      "approved": {
+        "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+        "recipient": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+        "amountLamports": "5000000"
+      },
+      "proposal": [
+        {
+          "sender": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz",
+          "amountLamports": "5000000"
+        }
+      ],
+      "expected": "BLOCK",
+      "wireHash": "aecc485ef5944a7737639e837ac5a1fe80d5a147494137a710879ee955853287",
+      "messageHash": "2d933a163e44d4e0d3a253197e627246e0865c3ee1981bd3f17f858c6d3ae72c",
+      "verdict": "BLOCK",
+      "raw": {
+        "verdict": "BLOCK",
+        "risk": "HIGH",
+        "summary": {
+          "programs": [
+            "Compute Budget",
+            "System Program"
+          ],
+          "action": "Transfer SOL",
+          "solOut": "0.005 SOL",
+          "solOutLamports": "5000000",
+          "feePayer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB",
+          "signers": [
+            "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+          ],
+          "instructionCount": 3,
+          "input": "0.005 SOL",
+          "recipient": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+        },
+        "checks": [
+          {
+            "id": "structure",
+            "name": "Transaction structure",
+            "status": "pass",
+            "message": "3 instructions decoded"
+          },
+          {
+            "id": "program-allowlist",
+            "name": "Program allowlist",
+            "status": "pass",
+            "message": "All programs allowlisted: Compute Budget, System Program"
+          },
+          {
+            "id": "instruction-allowlist",
+            "name": "Instruction allowlist",
+            "status": "pass",
+            "message": "All instructions allowlisted"
+          },
+          {
+            "id": "authority",
+            "name": "Authority escalation",
+            "status": "pass",
+            "message": "No approvals, delegations or authority changes"
+          },
+          {
+            "id": "destination",
+            "name": "Destination allowlist",
+            "status": "pass",
+            "message": "1 recipient(s) are self-owned or allowlisted"
+          },
+          {
+            "id": "token-allowlist",
+            "name": "Token allowlist",
+            "status": "pass",
+            "message": "All tokens allowlisted"
+          },
+          {
+            "id": "amount-limit",
+            "name": "Amount limit",
+            "status": "pass",
+            "message": "SOL outflow 0.005 SOL within limits"
+          },
+          {
+            "id": "slippage",
+            "name": "Slippage",
+            "status": "skip",
+            "message": "No swap in transaction"
+          },
+          {
+            "id": "priority-fee",
+            "name": "Priority fee",
+            "status": "pass",
+            "message": "Up to 0 lamports"
+          },
+          {
+            "id": "intent-match",
+            "name": "Matches declared intent",
+            "status": "fail",
+            "message": "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE",
+            "details": [
+              "Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            ]
+          },
+          {
+            "id": "injection",
+            "name": "Prompt-injection scan",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "provenance",
+            "name": "Destination provenance",
+            "status": "skip",
+            "message": "No untrusted context supplied"
+          },
+          {
+            "id": "simulation",
+            "name": "Simulation",
+            "status": "skip",
+            "message": "Skipped because static checks failed"
+          }
+        ],
+        "reasons": [
+          "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+        ],
+        "instructions": [
+          {
+            "index": 0,
+            "program": "Compute Budget",
+            "name": "set_compute_unit_limit",
+            "description": "Compute unit limit 100150"
+          },
+          {
+            "index": 1,
+            "program": "Compute Budget",
+            "name": "set_compute_unit_price",
+            "description": "Compute unit price 0 µ-lamports"
+          },
+          {
+            "index": 2,
+            "program": "System Program",
+            "name": "transfer",
+            "description": "Transfer 0.005 SOL 2XPs…KpvB → 7QL5…TFiz"
+          }
+        ],
+        "injection": [],
+        "simulation": {
+          "ran": false
+        },
+        "timestamp": "2026-12-08T12:01:37.156Z"
+      },
+      "reasons": [
+        "Matches declared intent: Expected exactly one transfer of 0.005000000 SOL to gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      ],
+      "policy": {
+        "version": 1,
+        "cluster": "localnet",
+        "programs": [
+          {
+            "id": "11111111111111111111111111111111",
+            "name": "System Program",
+            "instructions": [
+              "transfer"
+            ]
+          },
+          {
+            "id": "ComputeBudget111111111111111111111111111111",
+            "name": "Compute Budget",
+            "instructions": [
+              "set_compute_unit_limit",
+              "set_compute_unit_price"
+            ]
+          }
+        ],
+        "destinations": {
+          "allow": [
+            {
+              "address": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+            },
+            {
+              "address": "7QL5D8QHbFuUi42pkFnqME9jKj7JBR119qp9e86sTFiz"
+            }
+          ]
+        },
+        "tokens": {},
+        "limits": {
+          "maxSolPerTx": "0.010000000",
+          "maxSolPerDay": "2",
+          "maxSlippageBps": 100,
+          "maxPriorityFeeLamports": 200,
+          "rentToleranceLamports": 0,
+          "maxInstructions": 3
+        },
+        "authority": {
+          "allowApprove": false,
+          "allowSetAuthority": false,
+          "allowedDelegates": []
+        },
+        "swaps": {
+          "requireOutputToSelf": true
+        },
+        "injection": {
+          "mode": "block"
+        },
+        "simulation": {
+          "required": true
+        },
+        "signer": "2XPsdryvw3E8jgvCeycU4CJTFmtiq6h49CT6CPX8KpvB"
+      },
+      "support": "native SOL",
+      "status": "COMPLETE",
+      "errorKind": null,
+      "signerCalls": 0,
+      "sendAttempts": 0,
+      "submitted": false,
+      "unsignedWireBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBBak+UvDqqWtfxyBGGd5TNo1MbvTiLe4nWjn+ZOK7vKoXyALq92I4eu1K0f5CqPlGzcFteJTaQA00rQqFlfPIQsDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoaFnTjICpchSBhBaRfgv4/KFX5GT5jM/Q/6nfhH2/wDAgAFAjaHAQACAAkDAAAAAAAAAAADAgABDAIAAABAS0wAAAAAAAA=",
+      "version": 0,
+      "inputIntent": {
+        "action": "transfer",
+        "asset": "SOL",
+        "amount": "0.005000000",
+        "to": "gbNSZGZPHuHCdT5mn7dxpMLNw3qLVm8AqnJZfTwPMmE"
+      }
+    }
+  ]
+}

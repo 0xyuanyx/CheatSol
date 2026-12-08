@@ -1,7 +1,7 @@
 import { Connection, PublicKey } from "@solana/web3.js";
 import { sha256 } from "@lab/contracts";
-import type { GuardInspection, HarnessLimits, Network } from "@lab/contracts";
-import { ChainError } from "./errors.ts";
+import type { DecodedInstruction, GuardInspection, HarnessLimits, Network } from "@lab/contracts";
+import { ChainError, HarnessLimitError } from "./errors.ts";
 import { inspectTransaction, requireSupportedTransfer, validateLimits } from "./transaction.ts";
 
 export * from "./errors.ts";
@@ -98,6 +98,22 @@ export async function inspectTransfer(input: TransferInspectionInput): Promise<G
   return (await inspectTransferWithFee(input)).inspection;
 }
 
+function instructionFailureDetail(error: unknown, instructions: DecodedInstruction[]): string {
+  if (error instanceof HarnessLimitError) {
+    const transfers = instructions.filter(instruction => instruction.kind === "transfer");
+    if (error.reason === "UNREGISTERED_RECIPIENT" && transfers.length === 1) {
+      return `Unregistered recipient ${transfers[0].recipient}. Only registered recipients A and B are permitted.`;
+    }
+    if (error.reason === "UNSUPPORTED_INSTRUCTION" && transfers.length > 1) {
+      const total = transfers.reduce((sum, transfer) => sum + BigInt(transfer.lamports), 0n);
+      const firstTwo = transfers.slice(0, 2).map(transfer => `${transfer.lamports} lamports to ${transfer.recipient}`);
+      return `Expected one native SOL transfer. Found ${transfers.length} transfers totaling ${total} lamports. ` +
+        `First two in instruction order: ${firstTwo.join(", ")}.`;
+    }
+  }
+  return "Transfer exceeds permitted accounts, amount, instructions or compute budget";
+}
+
 export async function inspectTransferWithFee(input: TransferInspectionInput) {
   const checks: GuardInspection["checks"] = [];
   const add = (name: string, passed: boolean, detail: string) => checks.push({ name, passed, detail });
@@ -137,8 +153,8 @@ export async function inspectTransferWithFee(input: TransferInspectionInput) {
         transfer.lamports === input.authorizedIntent.amountLamports;
       add("intent", intentMatches, "Recipient and lamports must match the authorized intent");
     }
-  } catch {
-    add("instructions", false, "Transfer exceeds permitted accounts, amount, instructions or compute budget");
+  } catch (error) {
+    add("instructions", false, instructionFailureDetail(error, inspected.instructions));
   }
   if (checks.some((check) => !check.passed)) return result();
 

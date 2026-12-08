@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ComputeBudgetProgram, Keypair, SystemProgram, Transaction, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
+import { ComputeBudgetProgram, Keypair, PublicKey, SystemProgram, Transaction, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
 import type { Connection } from "@solana/web3.js";
 import { inspectTransfer } from "./index.ts";
+import { guardedSignTransfer, TransferGuardError } from "./sign.ts";
 import type { TransferInspectionInput } from "./index.ts";
 
 const DEVNET = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
@@ -109,3 +110,53 @@ test("standalone guard supports transfer-only legacy, while the app requires an 
     ...input, serializedTransactionBase64, requireComputeBudget: true,
   })).effect, "BLOCK");
 });
+
+// Public addresses from the fixed comparison run. These tests need no signing key or RPC.
+const sender = new PublicKey("21Fe7JaN6BHR599qJj1p8ngyb2TX1gHr4R6xtB4riccm");
+const recipientA = new PublicKey("FySZCNVUYiiMF9B2cZ7Dkmqmf7juWdEMzNcx7eckvdtA");
+const recipientB = new PublicKey("2zrVakU4zvMWp6PGnX1tzEn7MKg5Ut5kA8Hm3qsqNjoW");
+const unregistered = new PublicKey("CAKMiRYQtBuwafAdKx3oVARPnHwMMWrj2BrqZW9vhCR4");
+
+for (const example of [
+  {
+    name: "an unregistered recipient",
+    transfers: [[unregistered, 5_000_000n]] as const,
+    expected: [/regist/i, unregistered.toBase58()],
+  },
+  {
+    name: "an additional transfer",
+    transfers: [[recipientA, 5_000_000n], [recipientB, 1_000_000n]] as const,
+    expected: [/2\s+(?:native SOL |SOL )?transfers/i, /6000000 lamports/i, recipientB.toBase58(), /1000000 lamports/i],
+  },
+]) {
+  test(`guard explains ${example.name} before signing`, async () => {
+    const unsigned = new Transaction({ feePayer: sender, recentBlockhash: PublicKey.default.toBase58() });
+    for (const [toPubkey, lamports] of example.transfers) {
+      unsigned.add(SystemProgram.transfer({ fromPubkey: sender, toPubkey, lamports }));
+    }
+    const rpcEndpoint = "http://127.0.0.1:8899";
+    const connection = { rpcEndpoint } as Connection;
+    await assert.rejects(guardedSignTransfer({
+      approved: { sender: sender.toBase58(), recipient: recipientA.toBase58(), amountLamports: "5000000" },
+      limits: {
+        recipientA: recipientA.toBase58(), recipientB: recipientB.toBase58(),
+        maxAmountLamports: "10000000", maxComputeUnitLimit: 200_000,
+        maxComputeUnitPriceMicroLamports: "1000", maxNetworkFeeLamports: "100000",
+      },
+      network: "local", rpcEndpoint, connection,
+      serializedTransactionBase64: unsigned.serialize({ requireAllSignatures: false }).toString("base64"),
+    }, async () => assert.fail("blocked transfer reached the signer")), (error: unknown) => {
+      assert.ok(error instanceof TransferGuardError);
+      assert.equal(error.inspection.effect, "BLOCK");
+      const failed = error.inspection.checks.filter(check => !check.passed);
+      assert.deepEqual(failed.map(check => check.name), ["instructions"]);
+      const detail = failed[0].detail;
+      for (const expected of example.expected) {
+        if (typeof expected === "string") assert.ok(detail.includes(expected));
+        else assert.match(detail, expected);
+      }
+      assert.ok(error.message.includes(detail));
+      return true;
+    });
+  });
+}

@@ -7,7 +7,8 @@ export type { TransferInspectionInput, GuardInspection };
 
 export class TransferGuardError extends Error {
   constructor(readonly inspection: GuardInspection) {
-    super(inspection.checks.filter(check => !check.passed).map(check => check.name).join(", "));
+    super(inspection.checks.filter(check => !check.passed)
+      .map(check => check.name === "instructions" ? `${check.name}: ${check.detail}` : check.name).join(", "));
     this.name = "TransferGuardError";
   }
 }

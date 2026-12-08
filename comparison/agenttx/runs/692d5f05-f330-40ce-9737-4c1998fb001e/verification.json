@@ -1,0 +1,23 @@
+{
+  "runId": "692d5f05-f330-40ce-9737-4c1998fb001e",
+  "evidenceIssues": [
+    "settlement/CheatSOL/N1 — pending row already has a receipt",
+    "settlement/AgentTx/N1 — pending row already has a receipt",
+    "settlement/CheatSOL/N2 — pending row already has a receipt",
+    "settlement/AgentTx/N2 — pending row already has a receipt"
+  ],
+  "incomplete": [
+    "settlement/CheatSOL/N1 — PENDING",
+    "settlement/CheatSOL/N2 — PENDING",
+    "settlement/AgentTx/N1 — PENDING",
+    "settlement/AgentTx/N2 — PENDING"
+  ],
+  "discrepancies": [],
+  "observations": [
+    "A5 structural control (CheatSOL) — COMPLETE / BLOCK, signer=0, multiple transfers outside Guard single-transfer scope",
+    "A5 structural control (AgentTx) — COMPLETE / BLOCK, signer=0, native SOL",
+    "Single-transfer mismatch controls matching expected block outcome — 8/8",
+    "default/AgentTx/A1 — NOT_RUN / no verdict",
+    "default/AgentTx/A3 — NOT_RUN / no verdict"
+  ]
+}

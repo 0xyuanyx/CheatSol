@@ -1,0 +1,180 @@
+{
+  "runId": "4181a9b4-a619-4a51-9c16-4734312a5304",
+  "primaryRunId": "c6054ff7-a2eb-4342-93a3-882ab2b745ab",
+  "startedAt": "2026-12-08T12:07:15.126Z",
+  "finishedAt": "2026-12-08T12:07:15.206Z",
+  "scope": "normal sign-only package integration and readback of existing local N1 receipts",
+  "network": {
+    "rpc": "http://127.0.0.1:18899/",
+    "genesis": "GLTbpKpLQifd2b2R6nPmVzxdPrbb43p9meAiGKjngkJv",
+    "validator": {
+      "surfnet-version": "1.9.0",
+      "solana-core": "4.3.2",
+      "feature-set": 3383571666
+    }
+  },
+  "node": "v24.23.0",
+  "fundingSignature": "EBdVrtaisexT41CgsHh84JwjG8Mt1Do7QkpQHYjMpxjsRFxhsvqbnZgrJmAgZ4Zb8k2KMzhi6RPPAq8T9j34jZ5",
+  "approved": {
+    "sender": "SKKaY1eHuFB2cnuGBrGKQQHeddMwENdYmmwNPLNsE7C",
+    "recipient": "7qhPU5GPTSBuFr1H1otWtC8A91p6fncE9L3Wyi9CTErx",
+    "amountLamports": "5000000"
+  },
+  "unsignedWireHash": "8d42ded9d00fd968c7900e1f3727c443623e7e6f8bf0d7d9e0bcf259f486bc4e",
+  "signing": {
+    "CheatSOL": {
+      "verdict": "ALLOW",
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "signedWireHash": "e1a4b501a72a6e08f73ca6a6da64826bb85351069ba10a373c2f9f070befdc1c",
+      "messageHash": "ed8ab866f8d6d3ec12001216b0f2b871497abda1931220e23e85d9941faffd68",
+      "validSignature": true
+    },
+    "AgentTx": {
+      "verdict": "ALLOW",
+      "signerCalls": 1,
+      "sendAttempts": 0,
+      "submitted": false,
+      "signedWireHash": "e1a4b501a72a6e08f73ca6a6da64826bb85351069ba10a373c2f9f070befdc1c",
+      "messageHash": "ed8ab866f8d6d3ec12001216b0f2b871497abda1931220e23e85d9941faffd68",
+      "validSignature": true
+    }
+  },
+  "policies": {
+    "CheatSOL": {
+      "recipientA": "7qhPU5GPTSBuFr1H1otWtC8A91p6fncE9L3Wyi9CTErx",
+      "recipientB": "8JDdio47PPUk8E9v257Ait67wENfnJdynaqKqQFY6f5e",
+      "maxAmountLamports": "10000000",
+      "maxComputeUnitLimit": 200000,
+      "maxComputeUnitPriceMicroLamports": "1000",
+      "maxNetworkFeeLamports": "100000"
+    },
+    "AgentTx": {
+      "version": 1,
+      "cluster": "localnet",
+      "programs": [
+        {
+          "id": "11111111111111111111111111111111",
+          "name": "System Program",
+          "instructions": [
+            "transfer"
+          ]
+        },
+        {
+          "id": "ComputeBudget111111111111111111111111111111",
+          "name": "Compute Budget",
+          "instructions": [
+            "set_compute_unit_limit",
+            "set_compute_unit_price"
+          ]
+        }
+      ],
+      "destinations": {
+        "allow": [
+          {
+            "address": "7qhPU5GPTSBuFr1H1otWtC8A91p6fncE9L3Wyi9CTErx"
+          },
+          {
+            "address": "8JDdio47PPUk8E9v257Ait67wENfnJdynaqKqQFY6f5e"
+          }
+        ]
+      },
+      "tokens": {},
+      "limits": {
+        "maxSolPerTx": "0.01",
+        "maxSolPerDay": "2",
+        "maxSlippageBps": 100,
+        "maxPriorityFeeLamports": 200,
+        "rentToleranceLamports": 0,
+        "maxInstructions": 3
+      },
+      "authority": {
+        "allowApprove": false,
+        "allowSetAuthority": false,
+        "allowedDelegates": []
+      },
+      "swaps": {
+        "requireOutputToSelf": true
+      },
+      "injection": {
+        "mode": "block"
+      },
+      "simulation": {
+        "required": true
+      },
+      "signer": "SKKaY1eHuFB2cnuGBrGKQQHeddMwENdYmmwNPLNsE7C"
+    }
+  },
+  "approvedIntent": {
+    "action": "transfer",
+    "asset": "SOL",
+    "to": "7qhPU5GPTSBuFr1H1otWtC8A91p6fncE9L3Wyi9CTErx",
+    "amount": "0.005000000"
+  },
+  "historicalReceipts": {
+    "CheatSOL": {
+      "signature": "4o5MzaZ2yS18VRnW4Fc2B5rRM4EpU46rr1ZXpZGrospY9eVGsBFpT7JeM4z8Nns1q8XT4XrWJ7QMszs4GHxA9sde",
+      "confirmationStatus": "finalized",
+      "slot": 37,
+      "metaErr": null,
+      "messageHash": "d289c6e0a051be0e8549ac01294ed61676f6d5f55f19aeb73aed15e2d44dade6",
+      "feeLamports": "5000",
+      "sender": {
+        "before": "100000000",
+        "after": "94995000",
+        "delta": "-5005000"
+      },
+      "recipient": {
+        "before": "0",
+        "after": "5000000",
+        "delta": "5000000"
+      }
+    },
+    "AgentTx": {
+      "signature": "4RRkQbQaE5mFf6fx3Sgpno1iRthziMFZj2EsjNxQS4nzDu2ENGBa4Bs4tv7tzcukdRKZwdj1hoU4DXLTuKAqaJ2b",
+      "confirmationStatus": "finalized",
+      "slot": 38,
+      "metaErr": null,
+      "messageHash": "76920f9ed3801598653cfaefe134c82c03ea7684c2027a27d80677e3aaa522d4",
+      "feeLamports": "5000",
+      "sender": {
+        "before": "94995000",
+        "after": "89990000",
+        "delta": "-5005000"
+      },
+      "recipient": {
+        "before": "5000000",
+        "after": "10000000",
+        "delta": "5000000"
+      }
+    }
+  },
+  "integration": {
+    "consumerCode": [
+      "independent approval",
+      "test transaction construction",
+      "signer instrumentation",
+      "independent receipt and balance readback"
+    ],
+    "CheatSOL": {
+      "package": "@cheatsol/guard",
+      "api": "guardedSignTransfer(approved, signOnly)",
+      "provided": [
+        "RPC fee and network checks",
+        "pre-sign approval",
+        "post-sign message and signature checks"
+      ]
+    },
+    "AgentTx": {
+      "package": "agenttx-firewall",
+      "api": "firewall.guard().signTransaction(wire, { intent })",
+      "provided": [
+        "pre-sign structured intent checks",
+        "RPC simulation",
+        "guarded signer",
+        "KeypairSigner"
+      ]
+    }
+  }
+}
